@@ -51,7 +51,9 @@ export async function setSession(userId: string) {
   store.set(COOKIE_NAME, makeToken(userId), {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    // Set COOKIE_SECURE=true on an HTTPS deployment. Keeping it false locally
+    // makes `npm start` work over http://localhost as well as `npm run dev`.
+    secure: process.env.COOKIE_SECURE === "true",
     path: "/",
     maxAge: SESSION_DAYS * 24 * 60 * 60,
   });

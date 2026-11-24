@@ -81,7 +81,7 @@ Optional environment file:
 cp .env.example .env.local
 ```
 
-`AUTH_SECRET` should be a long random string in production. `DEMO_MODE=false` hides demo login and the demo switcher.
+`AUTH_SECRET` should be a long random string in production. `DEMO_MODE=false` hides demo login and the demo switcher. Set `COOKIE_SECURE=true` when the app is served over HTTPS; keep it `false` for `http://localhost`.
 
 ## Architecture
 
@@ -136,6 +136,7 @@ A `Dockerfile` is included. Deploy to a platform that supports a persistent volu
 ```env
 AUTH_SECRET=<long-random-string>
 DEMO_MODE=true
+COOKIE_SECURE=true
 NODE_ENV=production
 ```
 
