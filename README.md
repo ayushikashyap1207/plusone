@@ -45,7 +45,6 @@ For a public deployment, set `DEMO_MODE=false` so the one-click admin shortcut i
 - Rate limits on login, signup, messages, requests, and reports
 - Security headers
 - Health endpoint at `/api/health`
-- GitHub Actions build check
 - Local SQLite fallback for development
 
 ## Run locally
@@ -238,7 +237,6 @@ components/          UI and client interactions
 lib/                 db, seed, auth, queries, rate limits, Pusher, email
 data/                local libSQL database (ignored by git)
 public/              icon
-.github/workflows/   CI build
 Dockerfile           optional container deployment
 ```
 
