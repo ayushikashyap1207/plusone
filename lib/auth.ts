@@ -91,6 +91,11 @@ export async function requireAdmin(): Promise<User> {
   return user;
 }
 
+export async function getAdminUser(): Promise<User | null> {
+  const user = await getCurrentUser();
+  return user?.role === "admin" ? user : null;
+}
+
 export function toPublicUser(user: User): PublicUser {
   const { password_hash: _password, email: _email, ...publicUser } = user;
   return publicUser;
