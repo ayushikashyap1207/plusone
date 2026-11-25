@@ -25,7 +25,7 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   const user = await requireUser();
   const plan = getPlanById(id, user.id);
-  if (!plan) notFound();
+  if (!plan || plan.city !== user.city) notFound();
 
   const host = getPublicProfile(plan.host_id);
   const prompts = host ? parsePrompts(host.prompts) : [];

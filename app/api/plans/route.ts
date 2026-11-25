@@ -46,7 +46,7 @@ export async function POST(request: Request) {
       data.category,
       data.venue,
       data.area,
-      data.city,
+      user.city,
       data.starts_at,
       data.budget,
       new Date().toISOString(),

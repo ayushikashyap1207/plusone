@@ -18,6 +18,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const db = getDb();
   const plan = db.prepare("SELECT * FROM plans WHERE id = ?").get(id) as Plan | undefined;
   if (!plan) return NextResponse.json({ error: "That plan no longer exists." }, { status: 404 });
+  if (plan.city !== user.city) return NextResponse.json({ error: "That plan is in another city." }, { status: 403 });
   if (plan.host_id === user.id) return NextResponse.json({ error: "That is your own plan." }, { status: 400 });
   if (plan.status !== "open") return NextResponse.json({ error: "That plan is already matched." }, { status: 409 });
   if (new Date(plan.starts_at).getTime() < Date.now()) {
