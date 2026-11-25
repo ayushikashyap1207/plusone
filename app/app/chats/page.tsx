@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function ChatsPage() {
   const user = await requireUser();
-  const conversations = getConversations(user.id);
+  const conversations = await getConversations(user.id);
 
   return (
     <div>

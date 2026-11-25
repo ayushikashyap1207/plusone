@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function DatesPage() {
   const user = await requireUser();
-  const dates = getMyDates(user.id);
+  const dates = await getMyDates(user.id);
   const upcoming = dates.filter((date) => new Date(date.starts_at).getTime() >= Date.now() - 24 * 60 * 60 * 1000);
   const past = dates.filter((date) => !upcoming.includes(date));
 

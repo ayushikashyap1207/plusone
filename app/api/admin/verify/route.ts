@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getAdminUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbRun } from "@/lib/db";
 
 const schema = z.object({
   userId: z.string().min(1),
@@ -15,9 +15,11 @@ export async function POST(request: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Invalid verification update." }, { status: 400 });
 
   const verified = parsed.data.status === "verified" ? 1 : 0;
-  getDb()
-    .prepare("UPDATE users SET verified = ?, verification_status = ? WHERE id = ?")
-    .run(verified, parsed.data.status, parsed.data.userId);
+  await dbRun("UPDATE users SET verified = ?, verification_status = ? WHERE id = ?", [
+    verified,
+    parsed.data.status,
+    parsed.data.userId,
+  ]);
 
   return NextResponse.json({ ok: true });
 }

@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { getDb } from "./db";
+import { dbGet } from "./db";
 import type { PublicUser, User } from "./types";
 
 const COOKIE_NAME = "plusone_session";
@@ -71,10 +71,7 @@ export async function getCurrentUser(): Promise<User | null> {
   const userId = readToken(token);
   if (!userId) return null;
 
-  const user = getDb()
-    .prepare("SELECT * FROM users WHERE id = ?")
-    .get(userId) as User | undefined;
-
+  const user = await dbGet<User>("SELECT * FROM users WHERE id = ?", [userId]);
   if (!user || user.suspended) return null;
   return user;
 }

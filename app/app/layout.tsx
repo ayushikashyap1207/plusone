@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const pendingCount = getIncomingRequests(user.id).length;
+  const pendingCount = (await getIncomingRequests(user.id)).length;
 
   return (
     <div className="min-h-screen bg-paper-100">

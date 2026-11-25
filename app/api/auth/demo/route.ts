@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getDb } from "@/lib/db";
+import { dbGet } from "@/lib/db";
 import { setSession } from "@/lib/auth";
 import { demoAccounts, isDemoMode } from "@/lib/demo";
 import type { User } from "@/lib/types";
@@ -17,9 +17,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unknown demo account." }, { status: 400 });
   }
 
-  const user = getDb()
-    .prepare("SELECT * FROM users WHERE email = ?")
-    .get(parsed.data.email) as User | undefined;
+  const user = await dbGet<User>("SELECT * FROM users WHERE email = ?", [parsed.data.email]);
 
   if (!user) return NextResponse.json({ error: "Demo account not found." }, { status: 404 });
   if (user.suspended) return NextResponse.json({ error: "This demo account is suspended." }, { status: 403 });

@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 
 export default async function RequestsPage() {
   const user = await requireUser();
-  const incoming = getIncomingRequests(user.id);
-  const outgoing = getOutgoingRequests(user.id);
+  const incoming = await getIncomingRequests(user.id);
+  const outgoing = await getOutgoingRequests(user.id);
 
   return (
     <div>

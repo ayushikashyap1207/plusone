@@ -19,8 +19,8 @@ function parsePrefs(value: string): { verified_only?: boolean; video_call?: bool
 export default async function ProfilePage() {
   const user = await requireUser();
   const prompts = parsePrompts(user.prompts);
-  const hosted = getMyHostedPlans(user.id);
-  const dates = getMyDates(user.id);
+  const hosted = await getMyHostedPlans(user.id);
+  const dates = await getMyDates(user.id);
   const prefs = parsePrefs(user.safety_prefs);
 
   return (

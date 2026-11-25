@@ -1,21 +1,43 @@
-import Database from "better-sqlite3";
+import { createClient, type Client, type InValue } from "@libsql/client";
 import fs from "node:fs";
 import path from "node:path";
 import { seedDatabase } from "./seed";
 
 const globalForDb = globalThis as unknown as {
-  __plusoneDb?: Database.Database;
+  __plusoneClient?: Client;
+  __plusoneInit?: Promise<void>;
 };
 
-function createDb() {
+function createDbClient() {
+  const remoteUrl = process.env.TURSO_DATABASE_URL;
+  if (remoteUrl) {
+    return createClient({
+      url: remoteUrl,
+      authToken: process.env.TURSO_AUTH_TOKEN,
+    });
+  }
+
   const dataDir = path.join(process.cwd(), "data");
   fs.mkdirSync(dataDir, { recursive: true });
+  return createClient({
+    url: `file:${path.join(dataDir, "plusone.db")}`,
+  });
+}
 
-  const db = new Database(path.join(dataDir, "plusone.db"));
-  db.pragma("journal_mode = WAL");
-  db.pragma("foreign_keys = ON");
+export function getDb(): Client {
+  if (!globalForDb.__plusoneClient) {
+    globalForDb.__plusoneClient = createDbClient();
+  }
+  return globalForDb.__plusoneClient;
+}
 
-  db.exec(`
+async function migrateAndSeed(client: Client) {
+  try {
+    await client.execute("PRAGMA foreign_keys = ON");
+  } catch {
+    // Some remote libSQL configurations do not expose PRAGMA support.
+  }
+  await client.executeMultiple(`
     CREATE TABLE IF NOT EXISTS users (
       id TEXT PRIMARY KEY,
       email TEXT UNIQUE NOT NULL,
@@ -114,19 +136,47 @@ function createDb() {
       created_at TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS rate_limits (
+      key TEXT PRIMARY KEY,
+      count INTEGER NOT NULL DEFAULT 1,
+      window_start INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS app_meta (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_plans_city_starts ON plans(city, starts_at, status);
     CREATE INDEX IF NOT EXISTS idx_requests_plan ON requests(plan_id, status);
     CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_reports_status ON reports(status, created_at);
   `);
 
-  seedDatabase(db);
-  return db;
+  await seedDatabase(client);
 }
 
-export function getDb() {
-  if (!globalForDb.__plusoneDb) {
-    globalForDb.__plusoneDb = createDb();
+export async function ensureDb(): Promise<Client> {
+  const client = getDb();
+  if (!globalForDb.__plusoneInit) {
+    globalForDb.__plusoneInit = migrateAndSeed(client);
   }
-  return globalForDb.__plusoneDb;
+  await globalForDb.__plusoneInit;
+  return client;
+}
+
+export async function dbAll<T>(sql: string, args: InValue[] = []): Promise<T[]> {
+  const client = await ensureDb();
+  const result = await client.execute({ sql, args });
+  return result.rows as unknown as T[];
+}
+
+export async function dbGet<T>(sql: string, args: InValue[] = []): Promise<T | undefined> {
+  const rows = await dbAll<T>(sql, args);
+  return rows[0];
+}
+
+export async function dbRun(sql: string, args: InValue[] = []) {
+  const client = await ensureDb();
+  return client.execute({ sql, args });
 }

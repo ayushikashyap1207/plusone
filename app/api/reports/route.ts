@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbGet, dbRun } from "@/lib/db";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const schema = z.object({
   reported_user_id: z.string().min(1),
@@ -17,20 +18,19 @@ export async function POST(request: Request) {
 
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Tell us briefly what happened." }, { status: 400 });
+
+  const limit = await checkRateLimit(request, "report", 10, 3600, user.id);
+  if (!limit.ok) return NextResponse.json({ error: "Too many reports. Try again later." }, { status: 429 });
   if (parsed.data.reported_user_id === user.id) {
     return NextResponse.json({ error: "You cannot report yourself." }, { status: 400 });
   }
 
-  const reported = getDb()
-    .prepare("SELECT id FROM users WHERE id = ?")
-    .get(parsed.data.reported_user_id);
+  const reported = await dbGet<{ id: string }>("SELECT id FROM users WHERE id = ?", [parsed.data.reported_user_id]);
   if (!reported) return NextResponse.json({ error: "That profile no longer exists." }, { status: 404 });
 
-  getDb()
-    .prepare(
-      "INSERT INTO reports (id, reporter_id, reported_user_id, plan_id, reason, details, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'open', ?)",
-    )
-    .run(
+  await dbRun(
+    "INSERT INTO reports (id, reporter_id, reported_user_id, plan_id, reason, details, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'open', ?)",
+    [
       `rep_${randomUUID()}`,
       user.id,
       parsed.data.reported_user_id,
@@ -38,7 +38,8 @@ export async function POST(request: Request) {
       parsed.data.reason,
       parsed.data.details,
       new Date().toISOString(),
-    );
+    ],
+  );
 
   return NextResponse.json({ ok: true });
 }

@@ -21,9 +21,9 @@ export default async function DiscoverPage({
 }) {
   const params = await searchParams;
   const user = await requireUser();
-  const plans = getFeedPlans(user, params);
-  const incoming = getIncomingRequests(user.id);
-  const dates = getMyDates(user.id);
+  const plans = await getFeedPlans(user, params);
+  const incoming = await getIncomingRequests(user.id);
+  const dates = await getMyDates(user.id);
   const firstName = user.name.split(" ")[0];
 
   return (

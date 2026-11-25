@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbRun } from "@/lib/db";
 
 const schema = z.object({
   title: z.string().trim().min(5).max(90),
@@ -31,14 +31,12 @@ export async function POST(request: Request) {
   }
 
   const id = `p_${randomUUID()}`;
-  getDb()
-    .prepare(
-      `INSERT INTO plans (
-        id, host_id, title, description, category, venue, area, city,
-        starts_at, budget, group_size, is_public, status, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 2, 1, 'open', ?)`,
-    )
-    .run(
+  await dbRun(
+    `INSERT INTO plans (
+      id, host_id, title, description, category, venue, area, city,
+      starts_at, budget, group_size, is_public, status, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 2, 1, 'open', ?)`,
+    [
       id,
       user.id,
       data.title,
@@ -50,7 +48,8 @@ export async function POST(request: Request) {
       data.starts_at,
       data.budget,
       new Date().toISOString(),
-    );
+    ],
+  );
 
   return NextResponse.json({ ok: true, planId: id });
 }

@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
-import { getDb } from "@/lib/db";
+import { dbGet, dbRun } from "@/lib/db";
+import { checkRateLimit } from "@/lib/rate-limit";
 import type { Plan } from "@/lib/types";
 
 const schema = z.object({ note: z.string().trim().max(240).optional().default("") });
@@ -15,8 +16,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   const parsed = schema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) return NextResponse.json({ error: "That note is a little too long." }, { status: 400 });
 
-  const db = getDb();
-  const plan = db.prepare("SELECT * FROM plans WHERE id = ?").get(id) as Plan | undefined;
+  const limit = await checkRateLimit(request, "plan-request", 20, 3600, user.id);
+  if (!limit.ok) return NextResponse.json({ error: "You have sent too many requests. Try again later." }, { status: 429 });
+
+  const plan = await dbGet<Plan>("SELECT * FROM plans WHERE id = ?", [id]);
   if (!plan) return NextResponse.json({ error: "That plan no longer exists." }, { status: 404 });
   if (plan.city !== user.city) return NextResponse.json({ error: "That plan is in another city." }, { status: 403 });
   if (plan.host_id === user.id) return NextResponse.json({ error: "That is your own plan." }, { status: 400 });
@@ -25,9 +28,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     return NextResponse.json({ error: "That plan has already passed." }, { status: 409 });
   }
 
-  const existing = db
-    .prepare("SELECT id, status FROM requests WHERE plan_id = ? AND requester_id = ?")
-    .get(id, user.id) as { id: string; status: string } | undefined;
+  const existing = await dbGet<{ id: string; status: string }>(
+    "SELECT id, status FROM requests WHERE plan_id = ? AND requester_id = ?",
+    [id, user.id],
+  );
 
   if (existing) {
     return NextResponse.json(
@@ -36,9 +40,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     );
   }
 
-  db.prepare(
+  await dbRun(
     "INSERT INTO requests (id, plan_id, requester_id, note, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)",
-  ).run(`r_${randomUUID()}`, id, user.id, parsed.data.note, new Date().toISOString());
+    [`r_${randomUUID()}`, id, user.id, parsed.data.note, new Date().toISOString()],
+  );
 
   return NextResponse.json({ ok: true });
 }

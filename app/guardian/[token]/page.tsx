@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function GuardianPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  const date = getGuardianDate(token);
+  const date = await getGuardianDate(token);
   if (!date) notFound();
 
   return (

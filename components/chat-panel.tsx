@@ -11,12 +11,19 @@ import {
   Send,
   ShieldAlert,
   ShieldCheck,
+  Wifi,
 } from "lucide-react";
 import { Avatar } from "./avatar";
 import { formatDate, formatTime, cn } from "@/lib/utils";
 import type { Message } from "@/lib/types";
 
 const riskyPattern = /(otp|one[- ]time password|bank account|account number|upi|transfer money|send money|home address|phone number|whatsapp|instagram|snapchat)/i;
+
+function mergeMessages(current: Message[], incoming: Message[]) {
+  const map = new Map(current.map((message) => [message.id, message]));
+  for (const message of incoming) map.set(message.id, message);
+  return Array.from(map.values()).sort((a, b) => a.created_at.localeCompare(b.created_at));
+}
 
 export function ChatPanel({
   conversationId,
@@ -31,6 +38,8 @@ export function ChatPanel({
   otherId,
   initialMessages,
   dateId,
+  pusherKey,
+  pusherCluster,
 }: {
   conversationId: string;
   currentUserId: string;
@@ -44,6 +53,8 @@ export function ChatPanel({
   otherId: string;
   initialMessages: Message[];
   dateId?: string | null;
+  pusherKey?: string;
+  pusherCluster?: string;
 }) {
   const router = useRouter();
   const [messages, setMessages] = useState(initialMessages);
@@ -52,16 +63,43 @@ export function ChatPanel({
   const [creatingDate, setCreatingDate] = useState(false);
   const [error, setError] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const realtime = Boolean(pusherKey && pusherCluster);
+
+  useEffect(() => {
+    if (!realtime) return;
+    let pusher: any = null;
+    let channel: any = null;
+    let cancelled = false;
+
+    import("pusher-js").then(({ default: Pusher }) => {
+      if (cancelled) return;
+      pusher = new Pusher(pusherKey!, {
+        cluster: pusherCluster!,
+        authEndpoint: "/api/pusher/auth",
+        forceTLS: true,
+      });
+      channel = pusher.subscribe(`private-conversation-${conversationId}`);
+      channel.bind("new-message", (message: Message) => {
+        setMessages((current) => mergeMessages(current, [message]));
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      channel?.unbind_all();
+      pusher?.disconnect();
+    };
+  }, [conversationId, pusherCluster, pusherKey, realtime]);
 
   useEffect(() => {
     const timer = setInterval(async () => {
       const res = await fetch(`/api/conversations/${conversationId}/messages`, { cache: "no-store" });
       if (!res.ok) return;
       const data = await res.json();
-      setMessages(data.messages);
-    }, 3000);
+      setMessages((current) => mergeMessages(current, data.messages));
+    }, realtime ? 20000 : 3000);
     return () => clearInterval(timer);
-  }, [conversationId]);
+  }, [conversationId, realtime]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -85,7 +123,7 @@ export function ChatPanel({
       setError(data.error || "Message could not be sent.");
       return;
     }
-    setMessages(data.messages);
+    setMessages((current) => mergeMessages(current, data.messages));
     setText("");
   }
 
@@ -129,7 +167,12 @@ export function ChatPanel({
             <Avatar name={otherName} photo={otherPhoto} size="md" verified={otherVerified} />
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">{otherName}</p>
-              <p className="mt-0.5 flex items-center gap-1 text-[10px] text-ink-500"><LockKeyhole className="h-3 w-3" /> Private conversation</p>
+              <p className="mt-0.5 flex items-center gap-1 text-[10px] text-ink-500">
+                <LockKeyhole className="h-3 w-3" /> Private conversation
+                <span className="mx-1 text-ink-300">·</span>
+                <Wifi className={cn("h-3 w-3", realtime ? "text-sage-700" : "text-ink-400")} />
+                {realtime ? "Live" : "Updating every 3s"}
+              </p>
             </div>
           </div>
           <button onClick={report} className="btn-ghost p-2 text-ink-500" title="Report this person"><Flag className="h-4 w-4" /></button>

@@ -1,4 +1,4 @@
-import type Database from "better-sqlite3";
+import type { Client, InStatement } from "@libsql/client";
 import { hashSync } from "bcryptjs";
 
 const DEMO_PASSWORD = "demo1234";
@@ -497,61 +497,31 @@ const reports = [
   },
 ];
 
-export function seedDatabase(db: Database.Database) {
-  const row = db.prepare("SELECT COUNT(*) AS count FROM users").get() as { count: number };
-  if (row.count > 0) return;
+export async function seedDatabase(client: Client) {
+  const existing = await client.execute("SELECT COUNT(*) AS count FROM users");
+  const count = Number(existing.rows[0]?.count ?? 0);
+  if (count > 0) return;
 
-  const insertUser = db.prepare(`
-    INSERT INTO users (
-      id, email, password_hash, name, age, gender, interested_in, city, area,
-      bio, prompts, intent, photo, verified, verification_status, role, premium,
-      safety_prefs, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+  // A tiny database-level lock makes concurrent cold starts safe.
+  const lock = await client.execute(
+    "INSERT OR IGNORE INTO app_meta (key, value) VALUES ('seed', 'in_progress')",
+  );
+  if (Number(lock.rowsAffected) === 0) return;
 
   const passwordHash = hashSync(DEMO_PASSWORD, 10);
   const safetyPrefs = JSON.stringify({ verified_only: true, video_call: false, group_only: false });
+  const statements: InStatement[] = [];
 
-  const insertPlan = db.prepare(`
-    INSERT INTO plans (
-      id, host_id, title, description, category, venue, area, city,
-      starts_at, budget, group_size, is_public, status, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+  const push = (sql: string, args: Array<string | number | null>) => statements.push({ sql, args });
 
-  const insertRequest = db.prepare(`
-    INSERT INTO requests (id, plan_id, requester_id, note, status, created_at)
-    VALUES (?, ?, ?, ?, ?, ?)
-  `);
-
-  const insertConversation = db.prepare(`
-    INSERT INTO conversations (id, plan_id, host_id, guest_id, created_at)
-    VALUES (?, ?, ?, ?, ?)
-  `);
-
-  const insertMessage = db.prepare(`
-    INSERT INTO messages (id, conversation_id, sender_id, body, created_at)
-    VALUES (?, ?, ?, ?, ?)
-  `);
-
-  const insertDate = db.prepare(`
-    INSERT INTO dates (
-      id, conversation_id, plan_id, host_id, guest_id, venue, starts_at,
-      host_confirmed, guest_confirmed, guardian_name, guardian_contact,
-      guardian_token, safety_complete, checkin, host_meet_again,
-      guest_meet_again, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-
-  const insertReport = db.prepare(`
-    INSERT INTO reports (
-      id, reporter_id, reported_user_id, plan_id, reason, details, status, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-  `);
-
-  db.transaction(() => {
-    for (const user of users) {
-      insertUser.run(
+  for (const user of users) {
+    push(
+      `INSERT INTO users (
+        id, email, password_hash, name, age, gender, interested_in, city, area,
+        bio, prompts, intent, photo, verified, verification_status, role, premium,
+        safety_prefs, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
         user.id,
         user.email,
         passwordHash,
@@ -571,11 +541,17 @@ export function seedDatabase(db: Database.Database) {
         user.premium,
         safetyPrefs,
         nowMinus(30),
-      );
-    }
+      ],
+    );
+  }
 
-    for (const plan of plans) {
-      insertPlan.run(
+  for (const plan of plans) {
+    push(
+      `INSERT INTO plans (
+        id, host_id, title, description, category, venue, area, city,
+        starts_at, budget, group_size, is_public, status, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
         plan.id,
         plan.host_id,
         plan.title,
@@ -590,42 +566,40 @@ export function seedDatabase(db: Database.Database) {
         1,
         plan.status,
         nowMinus(6),
-      );
-    }
+      ],
+    );
+  }
 
-    for (const request of requests) {
-      insertRequest.run(
-        request.id,
-        request.plan_id,
-        request.requester_id,
-        request.note,
-        request.status,
-        request.created_at,
-      );
-    }
+  for (const request of requests) {
+    push(
+      "INSERT INTO requests (id, plan_id, requester_id, note, status, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+      [request.id, request.plan_id, request.requester_id, request.note, request.status, request.created_at],
+    );
+  }
 
-    for (const conversation of conversations) {
-      insertConversation.run(
-        conversation.id,
-        conversation.plan_id,
-        conversation.host_id,
-        conversation.guest_id,
-        conversation.created_at,
-      );
-    }
+  for (const conversation of conversations) {
+    push(
+      "INSERT INTO conversations (id, plan_id, host_id, guest_id, created_at) VALUES (?, ?, ?, ?, ?)",
+      [conversation.id, conversation.plan_id, conversation.host_id, conversation.guest_id, conversation.created_at],
+    );
+  }
 
-    for (const message of messages) {
-      insertMessage.run(
-        message.id,
-        message.conversation_id,
-        message.sender_id,
-        message.body,
-        message.created_at,
-      );
-    }
+  for (const message of messages) {
+    push(
+      "INSERT INTO messages (id, conversation_id, sender_id, body, created_at) VALUES (?, ?, ?, ?, ?)",
+      [message.id, message.conversation_id, message.sender_id, message.body, message.created_at],
+    );
+  }
 
-    for (const date of dates) {
-      insertDate.run(
+  for (const date of dates) {
+    push(
+      `INSERT INTO dates (
+        id, conversation_id, plan_id, host_id, guest_id, venue, starts_at,
+        host_confirmed, guest_confirmed, guardian_name, guardian_contact,
+        guardian_token, safety_complete, checkin, host_meet_again,
+        guest_meet_again, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
         date.id,
         date.conversation_id,
         date.plan_id,
@@ -643,11 +617,14 @@ export function seedDatabase(db: Database.Database) {
         date.host_meet_again,
         date.guest_meet_again,
         date.created_at,
-      );
-    }
+      ],
+    );
+  }
 
-    for (const report of reports) {
-      insertReport.run(
+  for (const report of reports) {
+    push(
+      "INSERT INTO reports (id, reporter_id, reported_user_id, plan_id, reason, details, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      [
         report.id,
         report.reporter_id,
         report.reported_user_id,
@@ -656,7 +633,15 @@ export function seedDatabase(db: Database.Database) {
         report.details,
         report.status,
         report.created_at,
-      );
-    }
-  })();
+      ],
+    );
+  }
+
+  try {
+    await client.batch(statements, "write");
+    await client.execute("UPDATE app_meta SET value = 'done' WHERE key = 'seed'");
+  } catch (error) {
+    await client.execute("DELETE FROM app_meta WHERE key = 'seed'");
+    throw error;
+  }
 }

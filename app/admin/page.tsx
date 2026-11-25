@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   await requireAdmin();
-  const { users, reports, stats } = getAdminData();
-  const plans = getAdminPlans();
+  const { users, reports, stats } = await getAdminData();
+  const plans = await getAdminPlans();
   const pendingUsers = users.filter((user) => user.verification_status === "pending");
 
   return (

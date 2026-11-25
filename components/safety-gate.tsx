@@ -173,7 +173,7 @@ export function SafetyGate({
           {!date.guardian_name ? (
             <div className="mt-6 rounded-2xl border border-ink-950/10 p-4">
               <p className="text-xs font-bold">Add a guardian</p>
-              <p className="mt-1 text-[11px] leading-5 text-ink-500">A friend, roommate, or sibling who gets the plan details and check-in status. No live location tracking.</p>
+              <p className="mt-1 text-[11px] leading-5 text-ink-500">A friend, roommate, or sibling who gets the plan details and check-in status. No live location tracking. Use an email address if you want PlusOne to send the invite automatically.</p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 <input className="input" placeholder="Their name" value={guardianName} onChange={(event) => setGuardianName(event.target.value)} />
                 <input className="input" placeholder="Email or phone" value={guardianContact} onChange={(event) => setGuardianContact(event.target.value)} />

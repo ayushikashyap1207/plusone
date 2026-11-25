@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function DatePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await requireUser();
-  const date = getDateById(id, user.id);
+  const date = await getDateById(id, user.id);
   if (!date) notFound();
 
   return (

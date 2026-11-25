@@ -24,14 +24,14 @@ export const dynamic = "force-dynamic";
 export default async function PlanDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await requireUser();
-  const plan = getPlanById(id, user.id);
+  const plan = await getPlanById(id, user.id);
   if (!plan || plan.city !== user.city) notFound();
 
-  const host = getPublicProfile(plan.host_id);
+  const host = await getPublicProfile(plan.host_id);
   const prompts = host ? parsePrompts(host.prompts) : [];
   const meta = categoryMetaFor(plan.category);
   const isOwn = plan.host_id === user.id;
-  const requests = isOwn ? getIncomingRequests(user.id).filter((request) => request.plan_id === plan.id) : [];
+  const requests = isOwn ? (await getIncomingRequests(user.id)).filter((request) => request.plan_id === plan.id) : [];
   const isAccepted = plan.request_status === "accepted";
 
   return (

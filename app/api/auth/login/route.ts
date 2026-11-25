@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { compare } from "bcryptjs";
-import { getDb } from "@/lib/db";
+import { dbGet } from "@/lib/db";
 import { setSession } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 import type { User } from "@/lib/types";
 
 const schema = z.object({
@@ -16,9 +17,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Enter a valid email and password." }, { status: 400 });
   }
 
-  const user = getDb()
-    .prepare("SELECT * FROM users WHERE email = ?")
-    .get(parsed.data.email) as User | undefined;
+  const limit = await checkRateLimit(request, "login", 10, 60, parsed.data.email);
+  if (!limit.ok) {
+    return NextResponse.json(
+      { error: "Too many login attempts. Try again in a minute." },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfter) } },
+    );
+  }
+
+  const user = await dbGet<User>("SELECT * FROM users WHERE email = ?", [parsed.data.email]);
 
   if (!user || !(await compare(parsed.data.password, user.password_hash))) {
     return NextResponse.json({ error: "Email or password is incorrect." }, { status: 401 });

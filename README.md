@@ -2,34 +2,13 @@
 
 **Don’t swipe. Do something.**
 
-PlusOne is a plan-first dating app for early-career people building a life in a new city. Instead of browsing an endless stack of faces, you find a real plan—pottery, a food walk, a comedy open mic—and meet the person through the activity. Before any first date, both people pass a safety gate.
+PlusOne is a plan-first dating app for early-career people building a life in a new city. Instead of an endless stack of profiles, users find a real plan—pottery, a food walk, a comedy open mic—and meet through the activity. Before any first date, both people pass a safety gate.
 
-This repository is a working product demo built around one complete two-user loop:
+The core loop is a real two-user flow:
 
 > sign up → create/browse a plan → request → accept → chat → safety gate → confirmed date → check-in → feedback → admin review
 
-## What is implemented
-
-- Email/password auth with signed session cookies
-- Seeded demo accounts and one-click demo login
-- Profiles, images as deterministic gradient avatars, three profile prompts
-- Plan feed with category, budget, and search filters
-- Create plan with a curated **Plan Copilot v0** idea picker
-- Requests: send, accept, decline, expiry state, matched conversation
-- Realtime-ish chat using polling (3 seconds) with persisted messages
-- Chat safety coach that flags OTP/money/address/phone-number language
-- **Safety gate** enforced on the server:
-  - Both people ID-verified
-  - Public venue
-  - Guardian added
-  - Mutual confirmation
-- Guardian share page (read-only, tokenized, no login)
-- Check-in: “I’m here” / “I’m safe”
-- Private post-date feedback: “meet again” / “not for me”
-- Admin trust desk: verification queue, reports, user table, plan moderation
-- Simulated Plus membership (no real charges)
-- Safety centre, legal/privacy notes, responsive mobile navigation
-- SQLite database with automatic schema creation and seed data
+This version is prepared for a **Vercel + Turso + Pusher + Resend** deployment. It keeps a local SQLite fallback so the demo runs with zero setup.
 
 ## Demo accounts
 
@@ -39,22 +18,35 @@ This repository is a working product demo built around one complete two-user loo
 | Meera — host with a plan | `meera@demo.com` | `demo1234` |
 | Admin — trust desk | `admin@demo.com` | `demo1234` |
 
-The login page also has one-click demo buttons. The header has a **Switch to…** demo account selector.
+The login page has one-click demo buttons when `DEMO_MODE=true`. The header also has a demo account switcher.
 
-### Recommended 3-minute walkthrough
+For a public deployment, set `DEMO_MODE=false` so the one-click admin shortcut is disabled. The seeded password accounts still work.
 
-1. Log in as **Aarav**.
-2. Open **Make something lopsided at a pottery class**.
-3. Send a request with a note.
-4. Switch to **Meera** and accept the request.
-5. Chat opens. Send a message. Try a message containing “OTP” to see the safety coach.
-6. Click **Start safety gate**.
-7. As Meera, confirm, add a guardian, and copy the guardian link.
-8. Switch to **Aarav** and confirm. The gate reaches 4/4.
-9. Check in with **I’m safe**; leave private feedback.
-10. Switch to **Admin** and open `/admin` to see verification, reports, and plan moderation.
+## What is implemented
 
-The seeded account `naina@demo.com` is pending verification. `dev@demo.com` is unverified. No demo account is suspended initially; the admin trust desk can suspend or restore an account.
+- Email/password auth, bcrypt hashes, signed HttpOnly sessions
+- Profiles with verification status
+- Plan feed, filters, create-plan flow
+- Plan Copilot v0: curated plan idea prompts
+- Requests: send, accept, decline, matched conversation
+- **Realtime chat** with Pusher Channels and automatic polling fallback
+- Chat safety coach for OTP/money/address/phone-number language
+- **Guardian email invitations** through Resend
+- Server-enforced safety gate:
+  - Both people ID-verified
+  - Public venue
+  - Guardian added
+  - Mutual confirmation
+- Tokenized guardian read-only page
+- Check-in: “I’m here” / “I’m safe”
+- Private post-date feedback
+- Admin trust desk: verification, reports, users, plan moderation, suspend/restore
+- Simulated Plus membership
+- Rate limits on login, signup, messages, requests, and reports
+- Security headers
+- Health endpoint at `/api/health`
+- GitHub Actions build check
+- Local SQLite fallback for development
 
 ## Run locally
 
@@ -67,10 +59,12 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The database is created automatically at `data/plusone.db` and seeded on the first request. To reset the demo:
+No database setup is required. The app uses `data/plusone.db` via libSQL when `TURSO_DATABASE_URL` is empty. The schema is created and seeded on the first request.
+
+Reset the local demo:
 
 ```bash
-# Stop the dev server first, then:
+# Stop the dev server first
 npm run db:reset
 npm run dev
 ```
@@ -81,97 +75,197 @@ Optional environment file:
 cp .env.example .env.local
 ```
 
-`AUTH_SECRET` should be a long random string in production. `DEMO_MODE=false` hides demo login and the demo switcher. Set `COOKIE_SECURE=true` when the app is served over HTTPS; keep it `false` for `http://localhost`.
+Without Pusher or Resend keys:
+
+- Chat falls back to 3-second polling.
+- Guardian emails are logged to the server console with the share link.
+- The app remains fully usable locally.
+
+## Deploy on Vercel
+
+Vercel Functions do not provide a persistent local filesystem. For production, use **Turso** (libSQL) for the database, **Pusher Channels** for realtime, and **Resend** for email.
+
+### 1. Create a Turso database
+
+Install the Turso CLI and sign in, then:
+
+```bash
+turso db create plusone
+turso db show plusone --url
+turso db tokens create plusone
+```
+
+Set:
+
+```env
+TURSO_DATABASE_URL=libsql://...
+TURSO_AUTH_TOKEN=...
+```
+
+The schema and demo data are created automatically on the first request. The seed is protected by a database-level lock for concurrent cold starts.
+
+### 2. Create a Pusher Channels app
+
+Create a free Pusher Channels app and choose a cluster. Set:
+
+```env
+PUSHER_APP_ID=...
+PUSHER_KEY=...
+PUSHER_SECRET=...
+PUSHER_CLUSTER=ap2
+NEXT_PUBLIC_PUSHER_KEY=...
+NEXT_PUBLIC_PUSHER_CLUSTER=ap2
+```
+
+The server publishes new messages to:
+
+```text
+private-conversation-{conversationId}
+```
+
+`/api/pusher/auth` verifies that the logged-in user is a participant before authorizing a private channel. If Pusher is not configured, the chat UI falls back to polling.
+
+### 3. Create a Resend key
+
+Create a Resend account, verify a sending domain (or use the onboarding address for testing), and set:
+
+```env
+RESEND_API_KEY=re_...
+EMAIL_FROM=PlusOne <hello@yourdomain.com>
+```
+
+Guardian emails are sent:
+
+- When a guardian email is added to a safety plan
+- When someone checks in as “arrived” or “safe”
+
+If `RESEND_API_KEY` is missing, the email is skipped and the link is written to the server log.
+
+### 4. Set the remaining Vercel environment variables
+
+```env
+AUTH_SECRET=<long-random-string>
+COOKIE_SECURE=true
+DEMO_MODE=false
+NEXT_PUBLIC_APP_URL=https://your-project.vercel.app
+```
+
+- `AUTH_SECRET` must be long and random. Never use the local fallback in production.
+- `COOKIE_SECURE=true` is required for HTTPS.
+- `DEMO_MODE=false` disables the demo admin bypass. Use the seeded credentials for evaluation.
+- `NEXT_PUBLIC_APP_URL` is used in guardian emails and share links.
+
+### 5. Import and deploy
+
+Push the repository to GitHub and import it into Vercel. Vercel detects Next.js automatically. Add the environment variables for **Production, Preview, and Development**, then deploy.
+
+After deployment, check:
+
+```text
+https://your-project.vercel.app/api/health
+```
+
+It returns:
+
+```json
+{
+  "ok": true,
+  "database": "turso",
+  "realtime": true,
+  "email": true
+}
+```
+
+## Environment variables
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `AUTH_SECRET` | Production | HMAC secret for session cookies |
+| `COOKIE_SECURE` | Production | Set `true` on HTTPS |
+| `DEMO_MODE` | Yes | Set `false` in production |
+| `NEXT_PUBLIC_APP_URL` | Production | Guardian link base URL |
+| `TURSO_DATABASE_URL` | Vercel | Remote libSQL database |
+| `TURSO_AUTH_TOKEN` | Vercel | Turso auth token |
+| `PUSHER_APP_ID` | Optional | Pusher server app ID |
+| `PUSHER_KEY` | Optional | Pusher server key |
+| `PUSHER_SECRET` | Optional | Pusher server secret |
+| `PUSHER_CLUSTER` | Optional | Pusher cluster |
+| `NEXT_PUBLIC_PUSHER_KEY` | Optional | Pusher browser key |
+| `NEXT_PUBLIC_PUSHER_CLUSTER` | Optional | Pusher browser cluster |
+| `RESEND_API_KEY` | Optional | Guardian email delivery |
+| `EMAIL_FROM` | Optional | Verified Resend sender |
 
 ## Architecture
 
 ```text
-Next.js App Router (mobile-first PWA)
-  ├── Server Components read SQLite through lib/queries.ts
-  ├── Route Handlers for auth, plans, requests, chat, safety, admin
-  ├── lib/auth.ts — HMAC-signed cookie sessions
-  ├── lib/db.ts — schema bootstrap + seed
-  └── data/plusone.db — local SQLite database
+Next.js App Router on Vercel
+  ├── Server Components → lib/queries.ts → libSQL/Turso
+  ├── Route Handlers → auth, plans, requests, chat, safety, admin
+  ├── Pusher Channels → private realtime chat
+  ├── Resend → guardian email
+  └── Local fallback → data/plusone.db via libSQL file mode
 ```
 
-- **Framework:** Next.js 15, React 19, TypeScript
-- **UI:** Tailwind CSS with custom design tokens
-- **Database:** SQLite via `better-sqlite3`
-- **Auth:** bcrypt password hashes + signed HttpOnly cookie
-- **Chat:** persisted messages + 3-second polling. A production build would use WebSockets or Supabase Realtime.
-- **Deployment:** designed for a single Node.js container with a persistent disk. SQLite is intentionally chosen for a zero-configuration demo.
+### Why this stack
 
-### Key tables
+- **Next.js** keeps the product, API, auth, and landing page in one deployable app.
+- **libSQL/Turso** keeps the SQLite developer experience but works across Vercel serverless instances.
+- **Pusher Channels** provides realtime without running a custom WebSocket server.
+- **Resend** provides transactional email without adding an email service.
+- **Zod** validates every request boundary.
+- **bcrypt** protects passwords.
+- **Signed HttpOnly cookies** keep the session stateless and server-verified.
 
-`users`, `plans`, `requests`, `conversations`, `messages`, `dates`, `reports`
+### Authorization
 
-The safety gate is re-computed server-side in `app/api/dates/[id]/route.ts`; the UI cannot simply toggle a “complete” flag.
+Authentication is a signed session cookie. Authorization is checked on every server route:
 
-## Product decisions
+- `/app` requires a session.
+- `/admin` and `/api/admin/*` require the admin role.
+- Chat and Pusher channel auth require conversation membership.
+- Date actions require host/guest membership.
+- Plan requests are city-scoped, cannot target your own plan, and are rate-limited.
+- The safety gate is recomputed server-side; the client cannot toggle it directly.
+- Admin APIs return `401`/`403` JSON, not redirects.
 
-- **Plan-first, not profile-first.** The plan is the icebreaker and the filter.
-- **No blind meets.** The plan is a reason to meet, not a reason to skip verification.
-- **No endless chat.** Chat exists to coordinate a real date, then gets a natural endpoint.
-- **Safety is free.** Plus buys convenience, not access to a safety checklist.
-- **One city first.** The demo is Bengaluru-first. Density matters more than national coverage.
-- **No payments between users.** A payment should never look like paying for a date.
-- **Verification ≠ background check.** The copy says what the badge means and does not mean.
+See `lib/auth.ts`, `lib/queries.ts`, and the route handlers under `app/api/`.
 
-## Limitations (intentional for the demo)
-
-- SQLite is local; a multi-instance deployment needs Postgres/Supabase/Neon.
-- Verification and payments are simulated. No real ID vendor or Razorpay integration is wired.
-- Chat is polling, not true realtime.
-- No email or SMS is sent. Guardian links are local, tokenized pages.
-- Plan Copilot v0 is curated; it does not call an LLM and has no external API dependency.
-- No block table yet; reporting is functional, blocking is a next step.
-- No production-grade moderation, rate limiting, or incident response. Those are launch requirements, not demo requirements.
-
-## Deploying
-
-### Option A — single container with a persistent disk
-
-A `Dockerfile` is included. Deploy to a platform that supports a persistent volume, mount it at `/app/data`, and set:
-
-```env
-AUTH_SECRET=<long-random-string>
-DEMO_MODE=true
-COOKIE_SECURE=true
-NODE_ENV=production
-```
-
-Then run `npm run build` and `npm start`. This keeps the SQLite demo data across restarts.
-
-### Option B — production database
-
-Swap `lib/db.ts` for a Postgres client (Neon/Supabase), migrate the schema, and keep the same query layer. This is the path for a real launch.
-
-## Repository layout
+## Project layout
 
 ```text
-app/                 routes and API handlers
-  app/               authenticated product
-  admin/             trust desk
-  guardian/[token]/  public guardian view
+app/                 pages, API routes, guardian view, admin
 components/          UI and client interactions
-lib/                 db, seed, auth, queries, types, utils
-data/                local SQLite database (ignored by git)
+lib/                 db, seed, auth, queries, rate limits, Pusher, email
+data/                local libSQL database (ignored by git)
 public/              icon
+.github/workflows/   CI build
+Dockerfile           optional container deployment
 ```
 
-## Submission notes
+## Current limitations
 
-- Test accounts are listed above.
-- The live URL is the running Next.js app.
-- Source code: this repository.
-- Demo data is fictional. No real identity documents, payments, emails, or meetings are used.
-- The product is not a safety guarantee. See `/safety` and `/legal`.
+- ID verification and Plus payments are simulated.
+- Guardian emails require a verified Resend sender/domain.
+- No scheduled check-in reminder cron yet; emails are sent on guardian save and check-in.
+- Chat falls back to polling if Pusher is not configured.
+- No block-list table yet.
+- No real admin audit log yet.
+- No end-to-end browser test suite yet.
+- Demo accounts use shared passwords. Disable demo mode and rotate credentials before any real launch.
 
 ## Next steps
 
-1. Move to Postgres and realtime chat.
-2. Add verified ID review with a real vendor and delete documents after review.
-3. Add block lists, device bans, and a moderation playbook.
-4. Add email/SMS guardian invites and scheduled check-in reminders.
-5. Add a production Plan Copilot with a constrained LLM + curated venue retrieval, and an evaluation dashboard.
-6. Launch one city with 1,000 verified users, 100 founding hosts, and 10 venue partners.
+1. Add block lists, device bans, and admin audit logs.
+2. Add scheduled check-in reminders and escalation.
+3. Replace simulated verification with a licensed ID vendor.
+4. Add Razorpay/Stripe subscriptions and venue payouts.
+5. Add Playwright tests for the two-user flow.
+6. Add Plan Copilot with a constrained LLM + RAG and evaluation.
+7. Launch one city with 1,000 verified users, 100 founding hosts, and 10 venue partners.
+
+## Submission notes
+
+- The app is a working product demo, not a production safety guarantee.
+- Seed profiles, plans, messages, and reports are fictional.
+- No real ID documents, payments, emails, or meetings are used in the local demo.
+- See `/safety` and `/legal` for the product’s safety and privacy position.

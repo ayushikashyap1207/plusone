@@ -2,8 +2,9 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { hash } from "bcryptjs";
-import { getDb } from "@/lib/db";
+import { dbGet, dbRun } from "@/lib/db";
 import { setSession } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const schema = z.object({
   name: z.string().trim().min(2).max(60),
@@ -27,9 +28,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please complete every field. You must be 18 or older." }, { status: 400 });
   }
 
+  const limit = await checkRateLimit(request, "signup", 5, 600);
+  if (!limit.ok) {
+    return NextResponse.json({ error: "Too many signup attempts. Try again later." }, { status: 429 });
+  }
+
   const data = parsed.data;
-  const db = getDb();
-  const existing = db.prepare("SELECT id FROM users WHERE email = ?").get(data.email);
+  const existing = await dbGet<{ id: string }>("SELECT id FROM users WHERE email = ?", [data.email]);
   if (existing) {
     return NextResponse.json({ error: "An account with this email already exists." }, { status: 409 });
   }
@@ -42,27 +47,28 @@ export async function POST(request: Request) {
     "A first I want to have: Something I will still be talking about next week.",
   ]);
 
-  db.prepare(
+  await dbRun(
     `INSERT INTO users (
       id, email, password_hash, name, age, gender, interested_in, city, area, bio,
       prompts, intent, photo, verified, verification_status, role, premium, safety_prefs, created_at
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'unverified', 'user', 0, ?, ?)`,
-  ).run(
-    id,
-    data.email,
-    await hash(data.password, 10),
-    data.name,
-    data.age,
-    data.gender,
-    data.interested_in,
-    data.city,
-    data.area,
-    data.bio,
-    prompts,
-    data.intent,
-    photo,
-    safetyPrefs,
-    new Date().toISOString(),
+    [
+      id,
+      data.email,
+      await hash(data.password, 10),
+      data.name,
+      data.age,
+      data.gender,
+      data.interested_in,
+      data.city,
+      data.area,
+      data.bio,
+      prompts,
+      data.intent,
+      photo,
+      safetyPrefs,
+      new Date().toISOString(),
+    ],
   );
 
   await setSession(id);

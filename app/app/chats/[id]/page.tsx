@@ -10,11 +10,11 @@ export const dynamic = "force-dynamic";
 export default async function ChatPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await requireUser();
-  const conversation = getConversationById(id, user.id);
+  const conversation = await getConversationById(id, user.id);
   if (!conversation) notFound();
 
-  const messages = getMessages(conversation.id);
-  const date = getDateByConversation(conversation.id);
+  const messages = await getMessages(conversation.id);
+  const date = await getDateByConversation(conversation.id);
 
   return (
     <div>
@@ -32,6 +32,8 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
         planId={conversation.plan_id}
         initialMessages={messages}
         dateId={date?.id}
+        pusherKey={process.env.NEXT_PUBLIC_PUSHER_KEY}
+        pusherCluster={process.env.NEXT_PUBLIC_PUSHER_CLUSTER}
       />
     </div>
   );
