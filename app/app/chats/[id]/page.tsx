@@ -32,8 +32,6 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
         planId={conversation.plan_id}
         initialMessages={messages}
         dateId={date?.id}
-        pusherKey={process.env.NEXT_PUBLIC_PUSHER_KEY}
-        pusherCluster={process.env.NEXT_PUBLIC_PUSHER_CLUSTER}
       />
     </div>
   );

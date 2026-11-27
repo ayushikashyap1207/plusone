@@ -2,11 +2,9 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
-import { dbGet, dbRun } from "@/lib/db";
+import { dbRun } from "@/lib/db";
 import { getConversationById, getMessages } from "@/lib/queries";
 import { checkRateLimit } from "@/lib/rate-limit";
-import { triggerRealtime } from "@/lib/realtime";
-import type { Message } from "@/lib/types";
 
 const schema = z.object({ body: z.string().trim().min(1).max(1000) });
 
@@ -41,17 +39,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     "INSERT INTO messages (id, conversation_id, sender_id, body, created_at) VALUES (?, ?, ?, ?, ?)",
     [messageId, id, access.user.id, parsed.data.body, new Date().toISOString()],
   );
-
-  const message = await dbGet<Message>(
-    `SELECT m.*, u.name AS sender_name
-     FROM messages m JOIN users u ON u.id = m.sender_id
-     WHERE m.id = ?`,
-    [messageId],
-  );
-
-  if (message) {
-    await triggerRealtime(`private-conversation-${id}`, "new-message", message);
-  }
 
   return NextResponse.json({ ok: true, messages: await getMessages(id) });
 }

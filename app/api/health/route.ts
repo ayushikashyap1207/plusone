@@ -7,8 +7,7 @@ export async function GET() {
     return NextResponse.json({
       ok: true,
       database: process.env.TURSO_DATABASE_URL ? "turso" : "local-sqlite",
-      realtime: Boolean(process.env.PUSHER_KEY),
-      email: Boolean(process.env.RESEND_API_KEY),
+      chat: "polling",
     });
   } catch (error) {
     console.error("[PlusOne] Health check failed", error);

@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { dbGet, dbRun } from "@/lib/db";
-import { sendGuardianEmail } from "@/lib/email";
 import type { DateRecord } from "@/lib/types";
 
 const schema = z.discriminatedUnion("action", [
@@ -72,14 +71,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       parsed.data.contact,
       id,
     ]);
-    if (parsed.data.contact.includes("@")) {
-      await sendGuardianEmail({
-        to: parsed.data.contact,
-        guardianName: parsed.data.name,
-        dateId: id,
-        token: date.guardian_token,
-      });
-    }
   }
 
   if (parsed.data.action === "checkin") {
@@ -87,15 +78,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       return NextResponse.json({ error: "Complete the safety gate before checking in." }, { status: 409 });
     }
     await dbRun("UPDATE dates SET checkin = ? WHERE id = ?", [parsed.data.status, id]);
-    if (date.guardian_contact.includes("@")) {
-      await sendGuardianEmail({
-        to: date.guardian_contact,
-        guardianName: date.guardian_name,
-        dateId: id,
-        token: date.guardian_token,
-        checkin: parsed.data.status,
-      });
-    }
   }
 
   if (parsed.data.action === "feedback") {
