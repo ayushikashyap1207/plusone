@@ -2,35 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2, MapPin, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Loader2, ShieldCheck } from "lucide-react";
+import { PlanCopilot } from "./plan-copilot";
 import { categoryMeta } from "@/lib/utils";
-
-const ideas = [
-  {
-    title: "Pottery class + filter coffee",
-    description: "A beginner-friendly studio slot, then coffee nearby. We can be bad at art together.",
-    category: "Creative",
-    venue: "Clay & Cup Studio",
-    area: "Indiranagar",
-    budget: 450,
-  },
-  {
-    title: "Bookstore browse + chai",
-    description: "Find a book with a terrible cover and a great first page. Chai after.",
-    category: "Books",
-    venue: "Blossom Book House",
-    area: "Church Street",
-    budget: 200,
-  },
-  {
-    title: "Comedy open mic, low stakes",
-    description: "A tiny room, six comics, one drink. We can leave after the first set if it is bad.",
-    category: "Music",
-    venue: "The Laughing Door",
-    area: "Koramangala",
-    budget: 300,
-  },
-];
+import type { AiPlanIdea } from "@/lib/ai/types";
 
 function tomorrowTime() {
   const date = new Date();
@@ -74,7 +49,7 @@ export function CreatePlanForm({
     setForm((current) => ({ ...current, [key]: value }));
   }
 
-  function useIdea(idea: (typeof ideas)[number]) {
+  function useIdea(idea: AiPlanIdea) {
     setForm((current) => ({
       ...current,
       title: idea.title,
@@ -243,24 +218,7 @@ export function CreatePlanForm({
       </form>
 
       <aside className="space-y-4">
-        <div className="rounded-[26px] border border-ink-950/10 bg-paper-200/70 p-5">
-          <div className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-coral-600" />
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink-600">Plan Copilot</p>
-              <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-ink-400">Curated v0</p>
-            </div>
-          </div>
-          <p className="mt-2 text-xs leading-5 text-ink-600">Start with a plan prompt, then make it yours. The best plan is specific, public, and a little bit honest.</p>
-          <div className="mt-4 grid gap-2">
-            {ideas.map((idea) => (
-              <button key={idea.title} type="button" onClick={() => useIdea(idea)} className="rounded-xl border border-ink-950/10 bg-white p-3 text-left transition hover:border-ink-950/25">
-                <span className="block text-[11px] font-bold">{idea.title}</span>
-                <span className="mt-1 flex items-center gap-1 text-[10px] text-ink-500"><MapPin className="h-3 w-3" /> {idea.area} · ₹{idea.budget}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        <PlanCopilot area={form.area} budget={form.budget} onUse={useIdea} />
         <div className="rounded-[26px] border border-ink-950/10 bg-ink-950 p-5 text-paper-50">
           <p className="text-xs font-bold">A good first plan has three things</p>
           <div className="mt-3 grid gap-2 text-[11px] leading-5 text-paper-200/70">

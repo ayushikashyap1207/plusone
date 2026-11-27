@@ -27,7 +27,7 @@ For a public deployment, set `DEMO_MODE=false` so the one-click admin shortcut i
 - Email/password auth, bcrypt hashes, signed HttpOnly sessions
 - Profiles with verification status
 - Plan feed, filters, create-plan flow
-- Plan Copilot v0: curated plan idea prompts
+- **Plan Copilot:** real AI-assisted planning with prompt parsing, curated retrieval, structured output, validation, and a curated fallback
 - **Same Page** game: ten low-stakes cards, shared-answer profiles, guess rounds, and plan ideas
 - Requests: send, accept, decline, matched conversation
 - Chat with 3-second polling and a safety coach for OTP/money/address/phone-number language
@@ -185,6 +185,20 @@ Next.js App Router on Vercel
    - three date plans to turn into a real PlusOne plan
 
 The game is deterministic and explainable. It is an icebreaker, not a personality test or a safety guarantee. The normal plan request, chat, safety gate, guardian, and check-in flow still applies.
+
+### Plan Copilot
+
+`/app/plans/new` includes a Plan Copilot:
+
+1. The user describes a mood, area, and budget.
+2. It retrieves from a curated Bengaluru date catalogue.
+3. An LLM generates three structured plans using only those candidate venues.
+4. The server validates the venue, category, area, and budget.
+5. If the model fails or returns invalid output, it falls back to curated plans.
+
+By default it uses the free Pollinations text endpoint, so the assignment does not require a paid API key. If `OPENAI_API_KEY` or `GROQ_API_KEY` is set, the provider layer uses that instead. `AI_MODEL` can override the model name.
+
+The AI never invents a venue or changes the candidate metadata. It suggests; the user edits and publishes.
 
 ### Why this stack
 
