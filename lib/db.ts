@@ -142,6 +142,33 @@ async function migrateAndSeed(client: Client) {
       window_start INTEGER NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS game_answers (
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      question_id TEXT NOT NULL,
+      answer TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (user_id, question_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS game_sessions (
+      id TEXT PRIMARY KEY,
+      host_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      guest_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT NOT NULL,
+      completed_at TEXT,
+      UNIQUE(host_id, guest_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS game_guesses (
+      session_id TEXT NOT NULL REFERENCES game_sessions(id) ON DELETE CASCADE,
+      guesser_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      question_id TEXT NOT NULL,
+      guess TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (session_id, guesser_id, question_id)
+    );
+
     CREATE TABLE IF NOT EXISTS app_meta (
       key TEXT PRIMARY KEY,
       value TEXT NOT NULL
@@ -151,6 +178,9 @@ async function migrateAndSeed(client: Client) {
     CREATE INDEX IF NOT EXISTS idx_requests_plan ON requests(plan_id, status);
     CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_reports_status ON reports(status, created_at);
+    CREATE INDEX IF NOT EXISTS idx_game_answers_user ON game_answers(user_id);
+    CREATE INDEX IF NOT EXISTS idx_game_sessions_host ON game_sessions(host_id, status);
+    CREATE INDEX IF NOT EXISTS idx_game_sessions_guest ON game_sessions(guest_id, status);
   `);
 
   await seedDatabase(client);

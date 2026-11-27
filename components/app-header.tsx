@@ -6,11 +6,11 @@ import { useState } from "react";
 import {
   CalendarHeart,
   Compass,
+  Gamepad2,
   Inbox,
   LogOut,
   MessageCircle,
   Shield,
-  Sparkles,
 } from "lucide-react";
 import { Brand } from "./brand";
 import { Avatar } from "./avatar";
@@ -20,6 +20,7 @@ import type { PublicUser } from "@/lib/types";
 
 const navItems = [
   { href: "/app", label: "Discover", icon: Compass },
+  { href: "/app/play", label: "Play", icon: Gamepad2 },
   { href: "/app/requests", label: "Requests", icon: Inbox },
   { href: "/app/chats", label: "Chats", icon: MessageCircle },
   { href: "/app/dates", label: "Dates", icon: CalendarHeart },
@@ -145,7 +146,7 @@ export function AppHeader({
 
       <nav className="fixed bottom-0 left-0 right-0 z-40 border-t border-ink-950/10 bg-paper-50/95 px-2 pb-[max(8px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl md:hidden">
         <div className="mx-auto grid max-w-md grid-cols-5">
-          {[...navItems, { href: "/app/premium", label: "Plus", icon: Sparkles }].map((item) => {
+          {navItems.map((item) => {
             const active = isActive(item.href);
             return (
               <Link

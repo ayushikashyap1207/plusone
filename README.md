@@ -28,6 +28,7 @@ For a public deployment, set `DEMO_MODE=false` so the one-click admin shortcut i
 - Profiles with verification status
 - Plan feed, filters, create-plan flow
 - Plan Copilot v0: curated plan idea prompts
+- **Same Page** game: ten low-stakes cards, shared-answer profiles, guess rounds, and plan ideas
 - Requests: send, accept, decline, matched conversation
 - Chat with 3-second polling and a safety coach for OTP/money/address/phone-number language
 - Copyable guardian link
@@ -149,6 +150,22 @@ Next.js App Router on Vercel
   └── Local fallback → data/plusone.db via libSQL file mode
 ```
 
+### Same Page game
+
+`/app/play` adds a lightweight compatibility game:
+
+1. A user answers ten `This or That` cards.
+2. PlusOne compares their answers with other people in the same city.
+3. It shows only the signals they share—never a public compatibility score.
+4. Each match comes with three plan ideas built from the overlap.
+5. Two people can start a five-question guess round.
+6. When both have guessed, the app reveals:
+   - how many answers each person guessed correctly
+   - what they share
+   - three date plans to turn into a real PlusOne plan
+
+The game is deterministic and explainable. It is an icebreaker, not a personality test or a safety guarantee. The normal plan request, chat, safety gate, guardian, and check-in flow still applies.
+
 ### Why this stack
 
 - **Next.js** keeps the product, API, auth, and landing page in one deployable app.
@@ -176,7 +193,7 @@ See `lib/auth.ts`, `lib/queries.ts`, and the route handlers under `app/api/`.
 ```text
 app/                 pages, API routes, guardian view, admin
 components/          UI and client interactions
-lib/                 db, seed, auth, queries, rate limits
+lib/                 db, seed, auth, queries, rate limits, game logic
 data/                local libSQL database (ignored by git)
 public/              icon
 Dockerfile           optional container deployment
@@ -188,6 +205,7 @@ Dockerfile           optional container deployment
 - Chat uses 3-second polling rather than WebSockets.
 - Guardian emails are not sent; the guardian link is copyable from the safety gate.
 - No block-list table yet.
+- Same Page uses seeded answers for demo profiles. New users start with an empty deck.
 - No admin audit log yet.
 - No end-to-end browser test suite yet.
 - Demo accounts use shared passwords. Disable demo mode and rotate credentials before any real launch.

@@ -38,20 +38,35 @@ function tomorrowTime() {
   return date.toISOString().slice(0, 10);
 }
 
-export function CreatePlanForm({ city, area }: { city: string; area: string }) {
+export function CreatePlanForm({
+  city,
+  area,
+  initial,
+}: {
+  city: string;
+  area: string;
+  initial?: {
+    title?: string;
+    description?: string;
+    category?: string;
+    venue?: string;
+    area?: string;
+    budget?: string;
+  };
+}) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({
-    title: "",
-    description: "",
-    category: "Creative",
-    venue: "",
-    area: area || "",
+    title: initial?.title || "",
+    description: initial?.description || "",
+    category: initial?.category || "Creative",
+    venue: initial?.venue || "",
+    area: initial?.area || area || "",
     city,
     date: tomorrowTime(),
     time: "17:00",
-    budget: "300",
+    budget: initial?.budget || "300",
     isPublic: true,
   });
 

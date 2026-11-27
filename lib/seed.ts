@@ -250,6 +250,16 @@ const daysFromNow = (offset: number, hour: number, minute = 0) => {
 
 const nowMinus = (days: number) => daysFromNow(-days, 10, 0);
 
+const gameSessions = [
+  {
+    id: "gs_demo_aarav_meera",
+    host_id: "u_aarav",
+    guest_id: "u_meera",
+    status: "pending",
+    created_at: nowMinus(1),
+  },
+];
+
 const plans = [
   {
     id: "p_meera_pottery",
@@ -497,6 +507,144 @@ const reports = [
   },
 ];
 
+const gameAnswers: Array<{ userId: string; answers: Record<string, string> }> = [
+  {
+    userId: "u_aarav",
+    answers: {
+      sunday: "bookstore",
+      movie: "comedy",
+      games: "catan",
+      first_date: "cafe",
+      food: "coffee",
+      texting: "memes",
+      planning: "balanced",
+      crowd: "quiet",
+      energy: "playful",
+      greenflag: "playlist",
+    },
+  },
+  {
+    userId: "u_meera",
+    answers: {
+      sunday: "bookstore",
+      movie: "romcom",
+      games: "catan",
+      first_date: "cafe",
+      food: "coffee",
+      texting: "voice",
+      planning: "balanced",
+      crowd: "quiet",
+      energy: "deep",
+      greenflag: "pets",
+    },
+  },
+  {
+    userId: "u_ananya",
+    answers: {
+      sunday: "bookstore",
+      movie: "romcom",
+      games: "none",
+      first_date: "cafe",
+      food: "coffee",
+      texting: "slow",
+      planning: "itinerary",
+      crowd: "quiet",
+      energy: "deep",
+      greenflag: "punctuality",
+    },
+  },
+  {
+    userId: "u_kabir",
+    answers: {
+      sunday: "trek",
+      movie: "comedy",
+      games: "fifa",
+      first_date: "music",
+      food: "street",
+      texting: "memes",
+      planning: "spontaneous",
+      crowd: "comedy",
+      energy: "playful",
+      greenflag: "sarcasm",
+    },
+  },
+  {
+    userId: "u_riya",
+    answers: {
+      sunday: "cooking",
+      movie: "romcom",
+      games: "catan",
+      first_date: "cafe",
+      food: "street",
+      texting: "voice",
+      planning: "balanced",
+      crowd: "party",
+      energy: "adventurous",
+      greenflag: "pets",
+    },
+  },
+  {
+    userId: "u_arjun",
+    answers: {
+      sunday: "trek",
+      movie: "scifi",
+      games: "chess",
+      first_date: "walk",
+      food: "home",
+      texting: "calls",
+      planning: "itinerary",
+      crowd: "walk",
+      energy: "cosy",
+      greenflag: "punctuality",
+    },
+  },
+  {
+    userId: "u_naina",
+    answers: {
+      sunday: "bookstore",
+      movie: "comedy",
+      games: "none",
+      first_date: "cafe",
+      food: "coffee",
+      texting: "memes",
+      planning: "balanced",
+      crowd: "quiet",
+      energy: "cosy",
+      greenflag: "pets",
+    },
+  },
+  {
+    userId: "u_dev",
+    answers: {
+      sunday: "games",
+      movie: "scifi",
+      games: "catan",
+      first_date: "arcade",
+      food: "street",
+      texting: "memes",
+      planning: "spontaneous",
+      crowd: "party",
+      energy: "playful",
+      greenflag: "sarcasm",
+    },
+  },
+  {
+    userId: "u_isha",
+    answers: {
+      sunday: "trek",
+      movie: "scifi",
+      games: "chess",
+      first_date: "walk",
+      food: "coffee",
+      texting: "slow",
+      planning: "balanced",
+      crowd: "walk",
+      energy: "deep",
+      greenflag: "playlist",
+    },
+  },
+];
+
 export async function seedDatabase(client: Client) {
   const existing = await client.execute("SELECT COUNT(*) AS count FROM users");
   const count = Number(existing.rows[0]?.count ?? 0);
@@ -542,6 +690,23 @@ export async function seedDatabase(client: Client) {
         safetyPrefs,
         nowMinus(30),
       ],
+    );
+  }
+
+  for (const entry of gameAnswers) {
+    for (const [questionId, answer] of Object.entries(entry.answers)) {
+      push(
+        `INSERT INTO game_answers (user_id, question_id, answer, updated_at)
+         VALUES (?, ?, ?, ?)`,
+        [entry.userId, questionId, answer, nowMinus(2)],
+      );
+    }
+  }
+
+  for (const session of gameSessions) {
+    push(
+      "INSERT INTO game_sessions (id, host_id, guest_id, status, created_at) VALUES (?, ?, ?, ?, ?)",
+      [session.id, session.host_id, session.guest_id, session.status, session.created_at],
     );
   }
 
