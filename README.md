@@ -139,6 +139,26 @@ It returns:
 | `TURSO_DATABASE_URL` | Vercel | Remote libSQL database |
 | `TURSO_AUTH_TOKEN` | Vercel | Turso auth token |
 
+## Visual system
+
+The interface uses the supplied palette:
+
+- **Grapefruit** `#da6c81`
+- **Vanilla** `#f5e9d0`
+- **Raspberry** `#bf2b54`
+
+Date cards and date plans use one of seven category covers in `public/date-types/`:
+
+- Food
+- Creative
+- Outdoors
+- Books
+- Music
+- Games
+- Film
+
+The AI-generated covers were produced with Pollinations from category-specific editorial still-life prompts. Palette-matched SVG fallbacks are included so the cards still render if an image is unavailable.
+
 ## Architecture
 
 ```text

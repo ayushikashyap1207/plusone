@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, CalendarHeart, Check, ShieldCheck } from "lucide-react";
 import { Avatar } from "@/components/avatar";
+import { dateTypeImage } from "@/lib/date-images";
 import { requireUser } from "@/lib/auth";
 import { getMyDates } from "@/lib/queries";
 import { formatDate, formatTime } from "@/lib/utils";
@@ -31,6 +32,9 @@ export default async function DatesPage() {
         <div className="mt-4 grid gap-3">
           {upcoming.length ? upcoming.map((date) => (
             <Link key={date.id} href={`/app/dates/${date.id}`} className="card group flex items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:border-ink-950/25 sm:p-5">
+              <span className="relative hidden h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-paper-200 sm:block">
+                <img src={dateTypeImage(date.plan_category)} alt="" className="h-full w-full object-cover" loading="lazy" />
+              </span>
               <Avatar name={date.other_name} photo={date.other_photo} size="md" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-bold">{date.plan_title}</p>

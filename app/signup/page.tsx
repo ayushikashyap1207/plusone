@@ -14,7 +14,7 @@ export default async function SignupPage() {
   return (
     <main className="min-h-screen bg-paper-100">
       <div className="mx-auto grid min-h-screen max-w-[1280px] lg:grid-cols-[0.82fr_1.18fr]">
-        <section className="relative hidden overflow-hidden bg-[#e8ddd0] p-10 lg:flex lg:flex-col lg:justify-between">
+        <section className="relative hidden overflow-hidden bg-paper-200 p-10 lg:flex lg:flex-col lg:justify-between">
           <div className="relative">
             <Brand />
             <div className="mt-24 max-w-[420px]">

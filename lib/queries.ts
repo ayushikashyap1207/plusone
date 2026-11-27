@@ -28,6 +28,7 @@ export type DateView = DateRecord & {
   plan_title: string;
   plan_description: string;
   plan_area: string;
+  plan_category: string;
   plan_is_public: number;
 };
 
@@ -187,7 +188,7 @@ export async function getDateById(id: string, userId: string): Promise<DateView 
   return dbGet<DateView>(
     `SELECT d.*, h.name AS host_name, h.photo AS host_photo, h.verified AS host_verified,
       g.name AS guest_name, g.photo AS guest_photo, g.verified AS guest_verified,
-      p.title AS plan_title, p.description AS plan_description, p.area AS plan_area, p.is_public AS plan_is_public
+      p.title AS plan_title, p.description AS plan_description, p.area AS plan_area, p.category AS plan_category, p.is_public AS plan_is_public
      FROM dates d
      JOIN users h ON h.id = d.host_id
      JOIN users g ON g.id = d.guest_id
@@ -201,7 +202,7 @@ export async function getGuardianDate(token: string): Promise<DateView | undefin
   return dbGet<DateView>(
     `SELECT d.*, h.name AS host_name, h.photo AS host_photo, h.verified AS host_verified,
       g.name AS guest_name, g.photo AS guest_photo, g.verified AS guest_verified,
-      p.title AS plan_title, p.description AS plan_description, p.area AS plan_area, p.is_public AS plan_is_public
+      p.title AS plan_title, p.description AS plan_description, p.area AS plan_area, p.category AS plan_category, p.is_public AS plan_is_public
      FROM dates d
      JOIN users h ON h.id = d.host_id
      JOIN users g ON g.id = d.guest_id
@@ -212,8 +213,8 @@ export async function getGuardianDate(token: string): Promise<DateView | undefin
 }
 
 export async function getMyDates(userId: string) {
-  return dbAll<DateRecord & { plan_title: string; other_name: string; other_photo: string }>(
-    `SELECT d.*, p.title AS plan_title,
+  return dbAll<DateRecord & { plan_title: string; plan_category: string; other_name: string; other_photo: string }>(
+    `SELECT d.*, p.title AS plan_title, p.category AS plan_category,
       CASE WHEN d.host_id = ? THEN g.name ELSE h.name END AS other_name,
       CASE WHEN d.host_id = ? THEN g.photo ELSE h.photo END AS other_photo
      FROM dates d

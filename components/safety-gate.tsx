@@ -17,6 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import { Avatar } from "./avatar";
+import { dateTypeImage } from "@/lib/date-images";
 import { formatDate, formatTime, cn } from "@/lib/utils";
 import type { DateView } from "@/lib/queries";
 
@@ -99,6 +100,9 @@ export function SafetyGate({
     <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <div className="space-y-5">
         <section className={cn("overflow-hidden rounded-[28px] border p-6 sm:p-8", complete ? "border-sage-300 bg-sage-100" : "border-ink-950/10 bg-white shadow-card")}>
+          <div className="-mx-6 -mt-6 mb-6 h-36 overflow-hidden sm:-mx-8 sm:-mt-8">
+            <img src={dateTypeImage(date.plan_category)} alt="" className="h-full w-full object-cover" loading="lazy" />
+          </div>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="kicker">{complete ? "You’re cleared to meet" : "Before you meet"}</p>

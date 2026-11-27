@@ -80,7 +80,7 @@ export default async function PlayPage({
         <section className="mt-9">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 font-display text-3xl tracking-[-0.03em]"><Gamepad2 className="h-5 w-5 text-coral-500" /> Guess rounds</h2>
-            <span className="pill text-[10px]">{sessions.length} rounds</span>
+            <span className="pill text-[10px]">{sessions.length} round{sessions.length === 1 ? "" : "s"}</span>
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {sessions.map((session) => {

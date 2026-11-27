@@ -16,6 +16,7 @@ import {
   UserRoundCheck,
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { dateTypeImage } from "@/lib/date-images";
 import { SiteFooter } from "@/components/site-footer";
 
 const demoPlans = [
@@ -25,9 +26,10 @@ const demoPlans = [
     area: "Indiranagar",
     when: "Sun, 4:00 pm",
     price: "₹450",
-    tint: "bg-[#f8e3dc]",
-    accent: "text-coral-600",
+    tint: "bg-[#f0d9d1]",
+    accent: "text-[#9e1f43]",
     emoji: "◌",
+    category: "Creative",
   },
   {
     title: "Comedy open mic, terrible seats",
@@ -35,9 +37,10 @@ const demoPlans = [
     area: "Koramangala",
     when: "Fri, 7:30 pm",
     price: "₹300",
-    tint: "bg-[#e8e2f2]",
-    accent: "text-[#5d4b7d]",
+    tint: "bg-[#f0d9df]",
+    accent: "text-[#9e1f43]",
     emoji: "♫",
+    category: "Music",
   },
   {
     title: "Bookstore browse + chai",
@@ -45,9 +48,10 @@ const demoPlans = [
     area: "Church Street",
     when: "Sat, 5:00 pm",
     price: "₹200",
-    tint: "bg-[#eee4d5]",
-    accent: "text-[#6b5338]",
+    tint: "bg-[#eadbc0]",
+    accent: "text-[#623744]",
     emoji: "▤",
+    category: "Books",
   },
 ];
 
@@ -73,7 +77,7 @@ function PlanMock({
       </div>
       <div className="mt-5 flex items-center justify-between border-t border-ink-950/10 pt-4">
         <span className="flex items-center gap-2 text-xs font-semibold text-ink-700">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#f2a37d] to-[#8f3f4f] text-[9px] text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#e7a3af] to-[#9e1f43] text-[9px] text-white">
             {plan.host[0]}
           </span>
           {plan.host} <BadgeCheck className="h-3.5 w-3.5 text-sage-700" />
@@ -275,7 +279,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative rounded-[36px] border border-ink-950/10 bg-gradient-to-br from-paper-200 via-paper-100 to-[#f6e4dc] p-5 sm:p-8">
+          <div className="relative rounded-[36px] border border-ink-950/10 bg-gradient-to-br from-paper-200 via-paper-100 to-[#f0d9df] p-5 sm:p-8">
             <div className="card p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <span className="pill"><span className="h-1.5 w-1.5 rounded-full bg-sage-500" /> This weekend in Bengaluru</span>
@@ -284,7 +288,9 @@ export default function HomePage() {
               <div className="mt-6 grid gap-3">
                 {demoPlans.map((plan) => (
                   <div key={plan.title} className="flex items-center gap-4 rounded-2xl border border-ink-950/10 bg-paper-50 p-3.5">
-                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xl ${plan.tint} ${plan.accent}`}>{plan.emoji}</span>
+                    <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-paper-200">
+                      <img src={dateTypeImage(plan.category)} alt="" className="h-full w-full object-cover" loading="lazy" />
+                    </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-bold">{plan.title}</p>
                       <p className="mt-0.5 text-[11px] text-ink-500">{plan.area} · {plan.when} · {plan.price}</p>

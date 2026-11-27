@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5e9d0"/><stop offset="1" stop-color="#f0d7c2"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#da6c81"/><stop offset="1" stop-color="#bf2b54"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#sky)"/><circle cx="625" cy="135" r="92" fill="#da6c81" opacity=".85"/><circle cx="625" cy="135" r="128" fill="#da6c81" opacity=".14"/>
+<path d="M0 390c150-105 260-112 380-35 125-92 280-82 420 35v210H0z" fill="url(#hill)" opacity=".34"/>
+<path d="M0 455c145-85 290-90 415-18 125-75 255-62 385 22v141H0z" fill="#5e654e" opacity=".65"/>
+<path d="M330 600c-22-100 20-170 80-225 55-50 83-100 88-159 40 92 4 165-44 221-43 50-63 105-54 163z" fill="#f5e9d0" opacity=".85"/>
+<g fill="#5e654e"><path d="M145 430l-45-130 35 12-30-85 45 20-15-75 55 85-6 165z"/><path d="M690 445l-40-112 33 10-28-75 44 18-14-65 48 76-7 142z"/></g>
+<path d="M95 520c80-35 150-35 230 0M475 505c90-28 165-28 245 0" stroke="#f5e9d0" stroke-width="2" opacity=".35" fill="none"/>
+<circle cx="160" cy="135" r="3" fill="#bf2b54"/><circle cx="210" cy="100" r="2" fill="#bf2b54"/><circle cx="265" cy="150" r="2" fill="#bf2b54"/>
+</svg>

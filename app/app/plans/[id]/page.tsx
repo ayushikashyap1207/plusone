@@ -15,6 +15,7 @@ import { Avatar } from "@/components/avatar";
 import { RequestActions } from "@/components/request-actions";
 import { RequestPlanForm } from "@/components/request-plan-form";
 import { ReportButton } from "@/components/report-button";
+import { dateTypeImage } from "@/lib/date-images";
 import { requireUser } from "@/lib/auth";
 import { getIncomingRequests, getPlanById, getPublicProfile } from "@/lib/queries";
 import { categoryMetaFor, formatDate, formatTime, money, parsePrompts } from "@/lib/utils";
@@ -41,11 +42,17 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <div className="space-y-6">
           <section className="card overflow-hidden">
+            <div className="relative h-48 overflow-hidden bg-paper-200 sm:h-56">
+              <img src={dateTypeImage(plan.category)} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/35 via-transparent to-transparent" />
+              <span className="absolute bottom-4 left-4 rounded-full bg-paper-50/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-ink-800 backdrop-blur">
+                {meta.emoji} {meta.label}
+              </span>
+            </div>
             <div className={`relative overflow-hidden p-6 sm:p-8 ${meta.tint}`}>
               <span className="absolute right-5 top-4 select-none text-[120px] leading-none opacity-15">{meta.emoji}</span>
               <div className="relative">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-white/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-ink-700">{meta.label}</span>
                   {plan.status === "matched" && <span className="rounded-full bg-ink-950 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-paper-50">Matched</span>}
                   {plan.status === "completed" && <span className="rounded-full bg-white/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-ink-700">Completed</span>}
                 </div>
