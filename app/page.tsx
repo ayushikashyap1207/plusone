@@ -90,7 +90,7 @@ function PlanMock({
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="heart-background">
       <SiteHeader />
 
       <section className="relative overflow-hidden pb-20 pt-10 sm:pt-16">

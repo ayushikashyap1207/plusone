@@ -13,7 +13,7 @@ export default async function GuardianPage({ params }: { params: Promise<{ token
   if (!date) notFound();
 
   return (
-    <main className="min-h-screen bg-paper-100 px-5 py-8 sm:py-14">
+    <main className="heart-background min-h-screen px-5 py-8 sm:py-14">
       <div className="mx-auto max-w-[720px]">
         <div className="flex items-center justify-between">
           <Brand />

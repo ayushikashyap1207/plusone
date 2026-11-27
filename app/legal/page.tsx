@@ -4,7 +4,7 @@ import { Brand } from "@/components/brand";
 
 export default function LegalPage() {
   return (
-    <main className="min-h-screen bg-paper-100">
+    <main className="heart-background min-h-screen">
       <div className="container-page py-8 sm:py-12">
         <div className="flex items-center justify-between">
           <Brand />

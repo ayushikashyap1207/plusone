@@ -15,7 +15,7 @@ export default async function AdminPage() {
   const pendingUsers = users.filter((user) => user.verification_status === "pending");
 
   return (
-    <main className="min-h-screen bg-paper-100">
+    <main className="heart-background min-h-screen">
       <div className="border-b border-ink-950/10 bg-white/60">
         <div className="container-page flex h-[70px] items-center justify-between">
           <div className="flex items-center gap-3">

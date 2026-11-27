@@ -13,7 +13,7 @@ export default async function LoginPage() {
   if (user) redirect("/app");
 
   return (
-    <main className="min-h-screen bg-paper-100">
+    <main className="heart-background min-h-screen">
       <div className="mx-auto grid min-h-screen max-w-[1280px] lg:grid-cols-[0.92fr_1.08fr]">
         <section className="relative hidden overflow-hidden bg-ink-950 p-10 text-paper-50 lg:flex lg:flex-col lg:justify-between">
           <div className="pointer-events-none absolute -right-32 top-20 h-[420px] w-[420px] rounded-full bg-coral-500/25 blur-3xl" />
