@@ -122,7 +122,48 @@ function short(value: unknown, max: number) {
   return typeof value === "string" && value.trim() ? value.trim().slice(0, max) : "";
 }
 
+export class InvalidPlanPromptError extends Error {
+  constructor(message = "That prompt is not understandable enough to build a date plan.") {
+    super(message);
+    this.name = "InvalidPlanPromptError";
+  }
+}
+
+const usefulWords = new Set([
+  ...DATE_CATALOG.flatMap((item) => [
+    ...item.tags.flatMap((tag) => tag.toLowerCase().split(/\s+/)),
+    item.category.toLowerCase(),
+    item.area.toLowerCase(),
+  ]),
+  "date", "plan", "meet", "someone", "first", "evening", "weekend", "day", "night",
+  "something", "anything", "fun", "nice", "good", "want", "would", "like", "near",
+  "around", "budget", "rupees", "rupee", "low", "pressure", "quiet", "creative",
+  "coffee", "book", "books", "walk", "game", "games", "film", "music", "food", "art",
+  "chai", "cafe", "café", "park", "activity", "chill", "chilled", "kuch", "shaam",
+  "romantic", "cosy", "cozy", "indoor", "outdoor", "weekday", "sunday", "saturday",
+]);
+
+function isMeaningfulPlanPrompt(value: string) {
+  const prompt = value.trim();
+  if (!prompt) return false;
+  const letters = (prompt.match(/[a-z]/gi) || []).length;
+  const vowels = (prompt.match(/[aeiou]/gi) || []).length;
+  const words = prompt.toLowerCase().match(/[a-z]+/g) || [];
+  if (letters < 3 || vowels < 1 || !words.length) return false;
+  if (letters / Math.max(prompt.length, 1) < 0.45) return false;
+  if (words.some((word) => word.length > 24)) return false;
+  if (/([a-z])\1{5,}/i.test(prompt)) return false;
+  if (new Set(words).size < Math.min(2, words.length)) return false;
+  if (words.length === 1) return usefulWords.has(words[0]);
+  if (words.some((word) => usefulWords.has(word))) return true;
+  return words.length >= 3 && letters >= 12 && vowels >= 3;
+}
+
 export async function generateDatePlans(request: PlanCopilotRequest): Promise<AiPlanResponse> {
+  if (!isMeaningfulPlanPrompt(request.prompt)) {
+    throw new InvalidPlanPromptError();
+  }
+
   const startedAt = Date.now();
   const candidates = retrieveCandidates(request);
   const budget = request.budget ?? 500;

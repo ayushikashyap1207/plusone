@@ -37,6 +37,7 @@ export function PlanCopilot({
     setPrompt(value);
     setPending(true);
     setError("");
+    setResult(null);
     try {
       const res = await fetch("/api/ai/plan", {
         method: "POST",

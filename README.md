@@ -195,6 +195,7 @@ The game is deterministic and explainable. It is an icebreaker, not a personalit
 3. An LLM generates three structured plans using only those candidate venues.
 4. The server validates the venue, category, area, and budget.
 5. If the model fails or returns invalid output, it falls back to curated plans.
+6. Gibberish or unintelligible prompts are rejected with a friendly clarification message.
 
 By default it uses the free Pollinations text endpoint, so the assignment does not require a paid API key. If `OPENAI_API_KEY` or `GROQ_API_KEY` is set, the provider layer uses that instead. `AI_MODEL` can override the model name.
 
