@@ -1,0 +1,1239 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>PlusOne Documentation</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Manrope', -apple-system, sans-serif; color: #24121C; background: #F8F1E7; font-size: 10.5pt; line-height: 1.6; margin: 0; }
+main { max-width: 900px; margin: 0 auto; padding: 20px 26px 40px; background: #fff; }
+h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: #24121C; letter-spacing: -0.02em; }
+h1 { font-size: 32pt; line-height: 1.05; margin: 0 0 14px; }
+h2 { font-size: 21pt; margin-top: 30px; margin-bottom: 10px; border-top: 1px solid #D9CBB9; padding-top: 18px; }
+h3 { font-size: 14pt; margin-top: 20px; }
+p { margin: 7px 0; }
+a { color: #C43D68; text-decoration: none; }
+code { font-family: Menlo, monospace; background: #F1E5D7; padding: 1px 5px; border-radius: 4px; font-size: 8.5pt; }
+pre { background: #24121C; color: #F8F1E7; padding: 12px; border-radius: 8px; overflow-wrap: break-word; white-space: pre-wrap; font-size: 8pt; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 8.5pt; }
+th, td { border: 1px solid #D9CBB9; padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: #F1E5D7; }
+blockquote { border-left: 3px solid #C43D68; margin: 12px 0; padding: 8px 14px; background: #F1E5D7; }
+img { max-width: 100%; height: auto; display: block; margin: 12px auto 4px; border-radius: 8px; border: 1px solid #D9CBB9; }
+p em { color: #765264; }
+hr { border: 0; border-top: 1px solid #D9CBB9; margin: 20px 0; }
+ul, ol { padding-left: 20px; }
+li { margin: 3px 0; }
+@media print { body { background: #fff; } main { padding: 0; max-width: none; } h2 { break-after: avoid; } table, pre, img { break-inside: avoid; } }
+</style></head><body><main><h1 id="plusone-complete-project-documentation">PlusOne — Complete Project Documentation</h1>
+<p><strong>Version:</strong> 1.0<br />
+<strong>Product:</strong> PlusOne — plan-first dating with a safety gate and AI-assisted planning<br />
+<strong>Current demo:</strong> <code>http://localhost:3000</code><br />
+<strong>Repository:</strong> <a href="https://github.com/ayushikashyap1207/plusone">github.com/ayushikashyap1207/plusone</a><br />
+<strong>Walkthrough deck:</strong> <code>deliverables/PlusOne-Product-Walkthrough.pptx</code></p>
+<hr />
+<h2 id="table-of-contents">Table of contents</h2>
+<ol>
+<li><a href="#1-executive-summary">Executive summary</a></li>
+<li><a href="#2-product-thesis">Product thesis</a></li>
+<li><a href="#3-target-user">Target user</a></li>
+<li><a href="#4-feature-map">Feature map</a></li>
+<li><a href="#5-user-journeys">User journeys</a></li>
+<li><a href="#6-system-architecture">System architecture</a></li>
+<li><a href="#7-technology-stack">Technology stack</a></li>
+<li><a href="#8-project-structure">Project structure</a></li>
+<li><a href="#9-data-model">Data model</a></li>
+<li><a href="#10-authentication-and-authorization">Authentication and authorization</a></li>
+<li><a href="#11-ai-plan-copilot">AI Plan Copilot</a></li>
+<li><a href="#12-same-page-game">Same Page game</a></li>
+<li><a href="#13-safety-and-trust">Safety and trust</a></li>
+<li><a href="#14-admin-trust-desk">Admin trust desk</a></li>
+<li><a href="#15-design-system">Design system</a></li>
+<li><a href="#16-local-development">Local development</a></li>
+<li><a href="#17-environment-variables">Environment variables</a></li>
+<li><a href="#18-vercel-deployment">Vercel deployment</a></li>
+<li><a href="#19-public-demo-mode">Public demo mode</a></li>
+<li><a href="#20-api-reference">API reference</a></li>
+<li><a href="#21-verification-and-testing">Verification and testing</a></li>
+<li><a href="#22-known-limitations">Known limitations</a></li>
+<li><a href="#23-roadmap">Roadmap</a></li>
+<li><a href="#24-submission-checklist">Submission checklist</a></li>
+<li><a href="#25-troubleshooting">Troubleshooting</a></li>
+</ol>
+<hr />
+<h2 id="1-executive-summary">1. Executive summary</h2>
+<p>PlusOne is a working, mobile-first dating product for early-career professionals who have recently moved to a new city.</p>
+<p>The product flips the usual dating-app order:</p>
+<blockquote>
+<p>Instead of browsing profiles and then trying to invent a reason to meet, users start with a real plan and meet through the activity.</p>
+</blockquote>
+<p>A first date must pass a server-enforced <strong>safety gate</strong>:</p>
+<ul>
+<li>Both people are ID-verified.</li>
+<li>The date is in a public venue.</li>
+<li>A guardian has the plan.</li>
+<li>Both people mutually confirm.</li>
+</ul>
+<p>The product also includes an AI-assisted <strong>Plan Copilot</strong>, a <strong>Same Page</strong> compatibility game, realtime-ish chat, check-ins, post-date feedback, and an admin trust desk.</p>
+<p>The implementation is designed to run on <strong>Vercel + Turso</strong> at zero cost for a demo. It does not require Pusher or Resend.</p>
+<hr />
+<h2 id="visual-overview">Visual overview</h2>
+<p><img alt="PlusOne landing page" src="deck-assets/01-landing.png" /></p>
+<p><em>Landing page with the Modern Romantic palette, AI-generated date imagery, and the plan-first promise.</em></p>
+<p><img alt="Plan Copilot" src="deck-assets/05-plan-copilot.png" /></p>
+<p><em>Plan Copilot: natural-language date planning with retrieval, structured output, validation, and fallback.</em></p>
+<p><img alt="Same Page" src="deck-assets/12-same-page.png" /></p>
+<p><em>Same Page: a low-stakes game that produces shared signals and real date-plan ideas.</em></p>
+<hr />
+<h2 id="2-product-thesis">2. Product thesis</h2>
+<h3 id="the-problem">The problem</h3>
+<p>Most dating apps optimise for attention:</p>
+<ul>
+<li>More swiping</li>
+<li>More matches</li>
+<li>More chatting</li>
+<li>Fewer actual dates</li>
+</ul>
+<p>For early-career users who have just moved for their first job, this is a bad fit. They are time-poor, rebuilding a social circle, and cautious about safety. They do not need another feed. They need a plan they can say yes to.</p>
+<h3 id="the-insight">The insight</h3>
+<blockquote>
+<p><strong>The date is the product. Not the profile, match, or message.</strong></p>
+</blockquote>
+<p>A plan gives people:</p>
+<ul>
+<li>A reason to meet</li>
+<li>A built-in conversation topic</li>
+<li>A budget and time boundary</li>
+<li>A public, safer location</li>
+<li>A natural endpoint</li>
+</ul>
+<p>PlusOne uses AI where it improves the planning experience, but keeps the trust-critical decisions deterministic and human-reviewed.</p>
+<hr />
+<h2 id="3-target-user">3. Target user</h2>
+<p><strong>Primary user:</strong> 22–27-year-old early-career professional who moved to a new city for their first job.</p>
+<p>Typical context:</p>
+<ul>
+<li>New to Bengaluru, Hyderabad, Pune, or another metro</li>
+<li>Has disposable income but limited time</li>
+<li>Does not have a ready social circle</li>
+<li>Is tired of status-based dating profiles</li>
+<li>Wants something more intentional than endless swiping</li>
+<li>May be more comfortable starting with a plan than a cold “hey”</li>
+</ul>
+<p><strong>Launch strategy:</strong> one city, one cohort, one density threshold. Bengaluru is the demo market.</p>
+<hr />
+<h2 id="4-feature-map">4. Feature map</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Implemented</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authentication</td>
+<td>Email/password, bcrypt hashes, HMAC-signed HttpOnly sessions</td>
+</tr>
+<tr>
+<td>Profiles</td>
+<td>Name, age, area, intent, bio, prompts, verification status, safety preferences</td>
+</tr>
+<tr>
+<td>Discover</td>
+<td>Plan feed, category filters, budget filters, search</td>
+</tr>
+<tr>
+<td>Create Plan</td>
+<td>Activity, venue, area, date/time, budget, public-place confirmation</td>
+</tr>
+<tr>
+<td>AI Plan Copilot</td>
+<td>Prompt → retrieval → LLM → structured plans → validation → fallback</td>
+</tr>
+<tr>
+<td>Plans</td>
+<td>Images by date type, host profile, safety defaults</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td>Send note, accept/decline, conversation creation</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>Persisted messages, 3-second polling, plan context, safety coach</td>
+</tr>
+<tr>
+<td>Safety gate</td>
+<td>Verification, public venue, guardian, mutual confirmation</td>
+</tr>
+<tr>
+<td>Guardian</td>
+<td>Tokenized read-only safety page</td>
+</tr>
+<tr>
+<td>Check-in</td>
+<td>“I’m here” / “I’m safe”</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Private mutual “meet again?”</td>
+</tr>
+<tr>
+<td>Same Page game</td>
+<td>10-card deck, shared-answer matches, plan ideas</td>
+</tr>
+<tr>
+<td>Guess round</td>
+<td>5-question mutual guesses, reveal, plan ideas</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>Free safety; simulated Plus membership</td>
+</tr>
+<tr>
+<td>Admin</td>
+<td>Verification, reports, users, plan moderation, suspend/restore</td>
+</tr>
+<tr>
+<td>Demo</td>
+<td>One-click Aarav/Meera/Admin entry, database reset</td>
+</tr>
+<tr>
+<td>Legal &amp; safety</td>
+<td>Safety centre, terms/privacy notes</td>
+</tr>
+<tr>
+<td>AI visuals</td>
+<td>Seven category images generated with AI</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-user-journeys">5. User journeys</h2>
+<h3 id="51-core-two-user-flow">5.1 Core two-user flow</h3>
+<ol>
+<li>Aarav logs in.</li>
+<li>He opens Meera’s pottery plan.</li>
+<li>He sends a request with a short note.</li>
+<li>Meera accepts.</li>
+<li>A conversation opens with the plan pinned.</li>
+<li>They chat to sort logistics.</li>
+<li>Either person starts the safety gate.</li>
+<li>Both confirm, add a guardian, and verify the public venue.</li>
+<li>The date is locked.</li>
+<li>Aarav checks in as “here” and then “safe.”</li>
+<li>Both leave private feedback.</li>
+<li>Admin can see reports, verification requests, and marketplace activity.</li>
+</ol>
+<h3 id="52-same-page-flow">5.2 Same Page flow</h3>
+<ol>
+<li>User answers ten playful choice cards.</li>
+<li>PlusOne compares their answers with other users in the same city.</li>
+<li>The user sees shared signals—not a public compatibility score.</li>
+<li>Three plan ideas are generated from the overlap.</li>
+<li>The user can start a five-question guess round with a match.</li>
+<li>Both users guess each other’s answers.</li>
+<li>When both finish, the app reveals:
+   - how many guesses each person got right
+   - what they share
+   - three date plans to publish</li>
+</ol>
+<h3 id="53-ai-plan-copilot-flow">5.3 AI Plan Copilot flow</h3>
+<ol>
+<li>User opens <code>/app/plans/new</code>.</li>
+<li>They describe a mood, budget, area, and activity.</li>
+<li>The server validates the prompt.</li>
+<li>The retrieval layer scores a curated Bengaluru catalogue.</li>
+<li>An LLM generates three structured plans from the candidates.</li>
+<li>The server validates venue, area, budget, category, and public-place rules.</li>
+<li>The user can edit one of the plans and publish it.</li>
+<li>If the model is unavailable, the app returns clearly labelled curated fallbacks.</li>
+</ol>
+<hr />
+<h2 id="6-system-architecture">6. System architecture</h2>
+<pre><code class="language-text">┌────────────────────────────────────────────────────────────┐
+│ Next.js App Router on Vercel                               │
+│                                                            │
+│  Public pages: / /login /signup /demo /safety /legal       │
+│  Authenticated: /app /app/plans /app/play /app/chats ...   │
+│  Admin: /admin                                             │
+│                                                            │
+│  Server Components → lib/queries.ts                        │
+│  Route Handlers → auth, plans, requests, chat, safety, AI   │
+└──────────────────────────┬─────────────────────────────────┘
+                           │
+         ┌─────────────────┼──────────────────┐
+         │                 │                  │
+         ▼                 ▼                  ▼
+   Turso / libSQL    AI provider        Static assets
+   users, plans,     Pollinations /     date images,
+   chats, dates,     OpenAI / Groq      heart pattern,
+   reports, game     + validation       icons
+</code></pre>
+<h3 id="request-lifecycle">Request lifecycle</h3>
+<ul>
+<li><strong>Reads:</strong> Next.js Server Components call async functions in <code>lib/queries.ts</code>.</li>
+<li><strong>Writes:</strong> Route Handlers validate the session and request, then write to Turso.</li>
+<li><strong>AI:</strong> <code>/api/ai/plan</code> authenticates the user, applies a rate limit, retrieves candidates, calls the AI provider, validates the result, and returns <code>AiPlanResponse</code>.</li>
+<li><strong>Realtime-ish chat:</strong> The client polls the authenticated messages endpoint every 3 seconds.</li>
+<li><strong>Guardian:</strong> A tokenized public page reads a limited date view without requiring login.</li>
+</ul>
+<hr />
+<h2 id="7-technology-stack">7. Technology stack</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Framework</td>
+<td>Next.js 15 App Router</td>
+<td>Full-stack product in one deployable codebase</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>React 19 + TypeScript</td>
+<td>Interactive screens with type safety</td>
+</tr>
+<tr>
+<td>Styling</td>
+<td>Tailwind CSS 3.4</td>
+<td>Consistent responsive design system</td>
+</tr>
+<tr>
+<td>Typography</td>
+<td>Fraunces + Manrope</td>
+<td>Editorial headings + modern interface text</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Turso / libSQL</td>
+<td>SQLite-compatible, works across Vercel serverless instances</td>
+</tr>
+<tr>
+<td>Auth</td>
+<td>Custom HMAC session cookie + bcrypt</td>
+<td>Transparent, no external auth dependency</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Zod</td>
+<td>Server-side request and AI output validation</td>
+</tr>
+<tr>
+<td>AI provider</td>
+<td>Pollinations by default; OpenAI/Groq optional</td>
+<td>Working AI without a paid key; upgrade path</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td>Persisted messages + 3-second polling</td>
+<td>Simple and reliable on Vercel</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Vercel</td>
+<td>Free hobby deployment</td>
+</tr>
+<tr>
+<td>Local fallback</td>
+<td>libSQL file database</td>
+<td>Zero-config local demo</td>
+</tr>
+<tr>
+<td>Testing</td>
+<td><code>npm run build</code>, API smoke tests, manual two-user flow</td>
+<td>Fast validation</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-project-structure">8. Project structure</h2>
+<pre><code class="language-text">plusone/
+  app/
+    page.tsx                 Landing page
+    demo/page.tsx            Public demo entry + reset
+    login/page.tsx           Split-screen login
+    signup/page.tsx          Signup
+    app/
+      layout.tsx             Authenticated app shell
+      page.tsx               Discover feed
+      plans/new/page.tsx     Create plan + Plan Copilot
+      plans/[id]/page.tsx    Plan detail
+      requests/page.tsx      Incoming/outgoing requests
+      chats/page.tsx         Conversation list
+      chats/[id]/page.tsx    Conversation
+      dates/page.tsx         Date list
+      dates/[id]/page.tsx    Safety gate + check-in
+      play/page.tsx          Same Page game
+      play/[id]/page.tsx     Guess round
+      profile/page.tsx       Profile
+      premium/page.tsx       Membership
+    admin/page.tsx           Trust desk
+    guardian/[token]/page.tsx Public guardian view
+    safety/page.tsx          Safety centre
+    legal/page.tsx           Legal/privacy notes
+    api/                     Auth, plans, requests, chat, AI, game, admin
+  components/                Shared UI + client interactions
+  lib/
+    ai/                      Catalog, provider, Plan Copilot, types
+    auth.ts                  Session authentication
+    db.ts                    Turso/libSQL adapter + schema
+    seed.ts                  Demo marketplace
+    queries.ts               Read queries
+    game.ts                  Game questions/plan logic
+    game-queries.ts          Game match/session queries
+    rate-limit.ts            Database-backed rate limits
+    demo-reset.ts            Resets and reseeds demo
+  public/
+    date-types/              AI date imagery + SVG fallbacks
+  deck-assets/               Screenshots for the walkthrough deck
+  deliverables/              PPTX + PDF walkthrough
+  data/                      Local libSQL database (ignored by git)
+</code></pre>
+<hr />
+<h2 id="9-data-model">9. Data model</h2>
+<h3 id="users"><code>users</code></h3>
+<p>Core identity and public profile data.</p>
+<p>Includes: <code>id</code>, <code>email</code>, <code>password_hash</code>, <code>name</code>, <code>age</code>, <code>gender</code>, <code>interested_in</code>, <code>city</code>, <code>area</code>, <code>bio</code>, <code>prompts</code>, <code>intent</code>, <code>photo</code>, <code>verified</code>, <code>verification_status</code>, <code>role</code>, <code>premium</code>, <code>suspended</code>, <code>safety_prefs</code>, <code>created_at</code>.</p>
+<h3 id="plans"><code>plans</code></h3>
+<p>Real-world date plans.</p>
+<p>Includes: host, title, description, category, venue, area, city, start time, budget, group size, public flag, status.</p>
+<h3 id="requests"><code>requests</code></h3>
+<p>A request to join a plan.</p>
+<p>Includes: plan, requester, note, status (<code>pending</code>, <code>accepted</code>, <code>declined</code>), created time. A unique plan/requester pair prevents duplicate requests.</p>
+<h3 id="conversations"><code>conversations</code></h3>
+<p>Created when a host accepts a request.</p>
+<p>Includes: plan, host, guest, created time. Unique per plan/guest.</p>
+<h3 id="messages"><code>messages</code></h3>
+<p>Persisted chat messages.</p>
+<p>Includes: conversation, sender, body, created time.</p>
+<h3 id="dates"><code>dates</code></h3>
+<p>The safety plan for a confirmed date.</p>
+<p>Includes: conversation, plan, host, guest, venue, time, host/guest confirmation, guardian name/contact, guardian token, safety-complete flag, check-in status, mutual feedback.</p>
+<h3 id="reports"><code>reports</code></h3>
+<p>Human-review queue.</p>
+<p>Includes: reporter, reported user, optional plan, reason, details, status.</p>
+<h3 id="game_answers"><code>game_answers</code></h3>
+<p>Each user’s answers to the ten Same Page cards.</p>
+<h3 id="game_sessions"><code>game_sessions</code></h3>
+<p>A mutual guess round between two users.</p>
+<h3 id="game_guesses"><code>game_guesses</code></h3>
+<p>One row per guessed answer per user per session.</p>
+<h3 id="rate_limits"><code>rate_limits</code></h3>
+<p>Database-backed rate limiting keys.</p>
+<h3 id="app_meta"><code>app_meta</code></h3>
+<p>Seed lock/status metadata. Prevents concurrent cold-start seed races.</p>
+<hr />
+<h2 id="10-authentication-and-authorization">10. Authentication and authorization</h2>
+<h3 id="authentication">Authentication</h3>
+<ol>
+<li>User signs up or logs in.</li>
+<li>Password is hashed with <strong>bcrypt</strong> (10 rounds).</li>
+<li>A session token is created:
+   - payload: user ID + expiry
+   - signature: HMAC-SHA256</li>
+<li>Token is stored in an HttpOnly cookie named <code>plusone_session</code>.</li>
+<li>Cookie attributes: <code>SameSite=Lax</code>, <code>Secure</code> when <code>COOKIE_SECURE=true</code>, 14-day expiry.</li>
+<li><code>getCurrentUser()</code> verifies the signature with <code>timingSafeEqual</code>, checks expiry, loads the user, and rejects suspended accounts.</li>
+</ol>
+<h3 id="authorization">Authorization</h3>
+<ul>
+<li><code>/app/*</code> pages require a valid user session.</li>
+<li><code>/admin</code> and <code>/api/admin/*</code> require an admin role.</li>
+<li>Plan requests require a different user, an open plan, and the same city.</li>
+<li>Accept/decline requires the host.</li>
+<li>Chat and messages require conversation membership.</li>
+<li>Date actions require host/guest membership.</li>
+<li>The safety gate is recomputed on the server.</li>
+<li>Admin APIs return JSON <code>401/403</code>, not redirects.</li>
+<li>The public guardian page only exposes a token-scoped read-only date view.</li>
+</ul>
+<h3 id="session-limitations">Session limitations</h3>
+<p>The session is stateless. There is no server-side session revocation list; suspension is checked against the user row. Production should add a session table, CSRF tokens, email verification, password reset, MFA for admins, and stronger rate limiting.</p>
+<hr />
+<h2 id="11-ai-plan-copilot">11. AI Plan Copilot</h2>
+<h3 id="purpose">Purpose</h3>
+<p>Turn a vague request into safe, structured, real-world date plans.</p>
+<h3 id="pipeline">Pipeline</h3>
+<pre><code class="language-text">User prompt
+   ↓
+Prompt validation
+   ↓
+Curated catalog retrieval
+   ↓
+Candidate shortlist
+   ↓
+LLM structured generation
+   ↓
+Schema + venue validation
+   ↓
+Fallback if invalid/unavailable
+   ↓
+Three plan cards
+</code></pre>
+<h3 id="provider-behavior">Provider behavior</h3>
+<p>Default:</p>
+<pre><code class="language-text">Pollinations free OpenAI-compatible endpoint
+</code></pre>
+<p>Optional overrides:</p>
+<pre><code class="language-env">OPENAI_API_KEY=
+GROQ_API_KEY=
+AI_MODEL=
+</code></pre>
+<p>The provider layer chooses OpenAI, then Groq, then Pollinations.</p>
+<h3 id="retrieval">Retrieval</h3>
+<p><code>lib/ai/catalog.ts</code> contains curated Bengaluru date ideas with:</p>
+<ul>
+<li>id</li>
+<li>title</li>
+<li>description</li>
+<li>category</li>
+<li>venue</li>
+<li>area</li>
+<li>budget</li>
+<li>duration</li>
+<li>tags</li>
+<li>safety notes</li>
+</ul>
+<p>The retrieval logic scores candidates by budget, area, category, tags, and prompt terms. It returns up to six candidates to the model.</p>
+<h3 id="generation-and-validation">Generation and validation</h3>
+<p>The model returns structured JSON with candidate IDs. The server does <strong>not</strong> trust the model’s venue, area, category, or budget. It copies those from the catalogue and validates:</p>
+<ul>
+<li>candidate ID exists</li>
+<li>venue exists</li>
+<li>plan is public</li>
+<li>budget fits the request where possible</li>
+<li>duration is reasonable</li>
+<li>output has up to three plans</li>
+<li>duplicates are removed</li>
+</ul>
+<h3 id="prompt-safety">Prompt safety</h3>
+<p>The app rejects obvious gibberish and unintelligible prompts with HTTP <code>422</code>. Examples:</p>
+<ul>
+<li>numeric strings</li>
+<li>keyboard mash</li>
+<li>strings with almost no letters</li>
+<li>prompts with no useful date-planning or general-language words</li>
+</ul>
+<p>The UI clears old results when a new prompt is invalid.</p>
+<h3 id="fallback">Fallback</h3>
+<p>If the provider:</p>
+<ul>
+<li>times out</li>
+<li>returns 402/rate limit</li>
+<li>returns invalid JSON</li>
+<li>returns no valid candidates</li>
+</ul>
+<p>the API returns the curated fallback plans, clearly labelled <strong>“Curated fallback.”</strong> The product does not pretend they are AI-generated.</p>
+<h3 id="cost-and-limits">Cost and limits</h3>
+<ul>
+<li>Default provider: free Pollinations endpoint</li>
+<li>Route rate limit: 20 Plan Copilot requests per user per hour</li>
+<li>Fallback keeps the product usable when the free tier is rate-limited</li>
+</ul>
+<h3 id="ai-generated-imagery">AI-generated imagery</h3>
+<p>Seven date-category images are stored in:</p>
+<pre><code class="language-text">public/date-types/
+</code></pre>
+<p>They were generated with an AI text-to-image workflow from category-specific editorial still-life prompts, cropped and optimized. Palette-matched SVG fallbacks are kept in the same folder.</p>
+<h3 id="what-ai-does-not-do">What AI does not do</h3>
+<ul>
+<li>It does not match people.</li>
+<li>It does not decide who is safe.</li>
+<li>It does not send messages automatically.</li>
+<li>It does not invent venues.</li>
+<li>It does not replace the safety gate.</li>
+<li>It does not rank people by attractiveness, college, income, or status.</li>
+</ul>
+<hr />
+<h2 id="12-same-page-game">12. Same Page game</h2>
+<h3 id="deck">Deck</h3>
+<p>Ten card prompts:</p>
+<ul>
+<li>Perfect Sunday</li>
+<li>Comfort movie</li>
+<li>Game night</li>
+<li>First-date format</li>
+<li>Food</li>
+<li>Texting style</li>
+<li>Plan style</li>
+<li>Crowd energy</li>
+<li>First-date energy</li>
+<li>Green flags</li>
+</ul>
+<h3 id="shared-answer-matching">Shared-answer matching</h3>
+<p>The app compares answers and shows only shared signals. It does not show a public personality score.</p>
+<h3 id="plan-ideas">Plan ideas</h3>
+<p><code>lib/game.ts</code> maps shared signals to three public plans:</p>
+<ul>
+<li>bookstore + chai</li>
+<li>filter coffee crawl</li>
+<li>board games + pizza</li>
+<li>Lalbagh walk + breakfast</li>
+<li>comedy open mic</li>
+<li>food walk</li>
+<li>arcade + street food</li>
+</ul>
+<h3 id="guess-round">Guess round</h3>
+<ul>
+<li>A user starts a session with a Same Page match.</li>
+<li>Both users guess five answers.</li>
+<li>Guesses remain private until both have played.</li>
+<li>The reveal shows each person’s correct count, shared signals, and plan ideas.</li>
+<li>Plan ideas prefill the existing create-plan form.</li>
+</ul>
+<p>The game is deterministic and explainable. AI may later help generate plan copy, but should not decide compatibility.</p>
+<hr />
+<h2 id="13-safety-and-trust">13. Safety and trust</h2>
+<h3 id="safety-gate">Safety gate</h3>
+<p>Required before confirming a first date:</p>
+<ol>
+<li>Both profiles verified.</li>
+<li>Public venue only.</li>
+<li>Guardian name and contact present.</li>
+<li>Host and guest both confirmed.</li>
+</ol>
+<p>The server recomputes <code>safety_complete</code> after each action. The UI cannot simply toggle it.</p>
+<h3 id="guardian">Guardian</h3>
+<p>A guardian receives a tokenized link:</p>
+<pre><code class="language-text">/guardian/{token}
+</code></pre>
+<p>It shows:</p>
+<ul>
+<li>Plan title</li>
+<li>Public venue</li>
+<li>Date/time</li>
+<li>First names</li>
+<li>Verification badges</li>
+<li>Safety-gate status</li>
+<li>Check-in status</li>
+</ul>
+<p>It does not expose live location tracking, phone numbers, or the other person’s private data.</p>
+<h3 id="check-in">Check-in</h3>
+<p>The date card supports:</p>
+<ul>
+<li>“I’m here”</li>
+<li>“I’m safe”</li>
+</ul>
+<p>Check-in is only allowed after safety-gate completion.</p>
+<h3 id="reports-and-suspension">Reports and suspension</h3>
+<ul>
+<li>Reports are stored and surfaced in admin.</li>
+<li>Admin can mark reports resolved.</li>
+<li>Admin can suspend/restore accounts.</li>
+<li>Suspended accounts cannot log in and cannot use existing sessions.</li>
+</ul>
+<h3 id="product-claims">Product claims</h3>
+<p>The product says:</p>
+<ul>
+<li>“ID verified,” not “background checked.”</li>
+<li>“Safety-designed,” not “guaranteed safe.”</li>
+<li>“Human review,” not “AI decides who is dangerous.”</li>
+</ul>
+<hr />
+<h2 id="14-admin-trust-desk">14. Admin trust desk</h2>
+<p>Route: <code>/admin</code></p>
+<p>Capabilities:</p>
+<ul>
+<li>View marketplace stats</li>
+<li>Review pending verification</li>
+<li>Verify or unverify a user</li>
+<li>Review and resolve reports</li>
+<li>Suspend/restore accounts</li>
+<li>Inspect plans and request counts</li>
+</ul>
+<p>The admin UI is role-gated and uses server-side admin checks.</p>
+<hr />
+<h2 id="15-design-system">15. Design system</h2>
+<h3 id="modern-romantic-palette">Modern Romantic palette</h3>
+<table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Hex</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deep Wine</td>
+<td><code>#24121C</code></td>
+<td>Dark sections, primary navigation, premium cards</td>
+</tr>
+<tr>
+<td>Warm Ivory</td>
+<td><code>#F8F1E7</code></td>
+<td>Main backgrounds</td>
+</tr>
+<tr>
+<td>Berry Pink</td>
+<td><code>#C43D68</code></td>
+<td>Primary actions, active states, accents</td>
+</tr>
+<tr>
+<td>Soft Blush</td>
+<td><code>#E8B9C5</code></td>
+<td>Decorative hearts, secondary accents</td>
+</tr>
+<tr>
+<td>Muted Sand</td>
+<td><code>#D9CBB9</code></td>
+<td>Borders, warm secondary surfaces</td>
+</tr>
+<tr>
+<td>Pure White</td>
+<td><code>#FFFFFF</code></td>
+<td>Cards and inputs</td>
+</tr>
+<tr>
+<td>Sage Green</td>
+<td><code>#71816A</code></td>
+<td>Verified/complete states</td>
+</tr>
+</tbody>
+</table>
+<h3 id="typography">Typography</h3>
+<ul>
+<li><strong>Fraunces</strong> for display and editorial headings</li>
+<li><strong>Manrope</strong> for body, navigation, labels, buttons, and forms</li>
+</ul>
+<h3 id="components">Components</h3>
+<ul>
+<li>Rounded cards with soft shadows</li>
+<li>Berry primary buttons</li>
+<li>Deep-wine secondary actions</li>
+<li>White/transparent tertiary actions</li>
+<li>Sand borders</li>
+<li>Consistent focus rings</li>
+<li>Sage verification badges</li>
+<li>Subtle heart pattern in the background</li>
+<li>Responsive mobile navigation</li>
+</ul>
+<h3 id="motion">Motion</h3>
+<ul>
+<li>Gentle hover elevation on cards</li>
+<li>Button translate and shadow transitions</li>
+<li>Pulse/loading states in AI surfaces</li>
+<li>Subtle rise animation on page sections</li>
+<li>No aggressive or distracting animation</li>
+</ul>
+<hr />
+<h2 id="16-local-development">16. Local development</h2>
+<p>Requirements:</p>
+<ul>
+<li>Node.js 22+</li>
+<li>npm</li>
+</ul>
+<p>Install and run:</p>
+<pre><code class="language-bash">cd /Users/ayushikashyap07/Documents/plusone
+npm install
+npm run dev
+</code></pre>
+<p>Open:</p>
+<pre><code class="language-text">http://localhost:3000
+</code></pre>
+<p>The app creates <code>data/plusone.db</code> automatically and seeds demo data on the first request.</p>
+<p>Reset local data:</p>
+<pre><code class="language-bash"># Stop the dev server first
+npm run db:reset
+npm run dev
+</code></pre>
+<p>Build:</p>
+<pre><code class="language-bash">npm run build
+npm start
+</code></pre>
+<hr />
+<h2 id="17-environment-variables">17. Environment variables</h2>
+<p>Copy the template:</p>
+<pre><code class="language-bash">cp .env.example .env.local
+</code></pre>
+<h3 id="required-for-a-vercel-deployment">Required for a Vercel deployment</h3>
+<pre><code class="language-env">AUTH_SECRET=&lt;long-random-string&gt;
+COOKIE_SECURE=true
+DEMO_MODE=true
+NEXT_PUBLIC_APP_URL=https://your-project.vercel.app
+TURSO_DATABASE_URL=libsql://...
+TURSO_AUTH_TOKEN=...
+</code></pre>
+<h3 id="optional-ai-provider">Optional AI provider</h3>
+<pre><code class="language-env">OPENAI_API_KEY=
+GROQ_API_KEY=
+AI_MODEL=
+</code></pre>
+<p>If these are empty, Plan Copilot uses the free Pollinations endpoint.</p>
+<h3 id="notes">Notes</h3>
+<ul>
+<li><code>AUTH_SECRET</code> must be a secure random string in production.</li>
+<li><code>COOKIE_SECURE=true</code> on HTTPS.</li>
+<li><code>DEMO_MODE=true</code> enables <code>/demo</code> resets and one-click demo entry.</li>
+<li><code>DEMO_MODE=false</code> disables those shortcuts. Seeded password accounts still work.</li>
+<li>Never commit <code>.env</code> or <code>.env.local</code>.</li>
+<li><code>TURSO_AUTH_TOKEN</code> is a secret.</li>
+</ul>
+<p>Generate a secret:</p>
+<pre><code class="language-bash">openssl rand -base64 32
+</code></pre>
+<hr />
+<h2 id="18-vercel-deployment">18. Vercel deployment</h2>
+<h3 id="1-create-turso-database">1. Create Turso database</h3>
+<ol>
+<li>Create a free Turso account.</li>
+<li>Create a database named <code>plusone</code>.</li>
+<li>Copy the database URL.</li>
+<li>Create an auth token.</li>
+</ol>
+<h3 id="2-import-repository">2. Import repository</h3>
+<ol>
+<li>Go to Vercel → New Project.</li>
+<li>Import <code>ayushikashyap1207/plusone</code>.</li>
+<li>Framework preset: Next.js.</li>
+</ol>
+<h3 id="3-add-environment-variables">3. Add environment variables</h3>
+<p>Add to Production, Preview, and Development:</p>
+<pre><code class="language-env">AUTH_SECRET=...
+COOKIE_SECURE=true
+DEMO_MODE=true
+NEXT_PUBLIC_APP_URL=https://your-project.vercel.app
+TURSO_DATABASE_URL=...
+TURSO_AUTH_TOKEN=...
+</code></pre>
+<h3 id="4-deploy">4. Deploy</h3>
+<p>Click deploy. The schema and seed data are created on the first request.</p>
+<h3 id="5-set-the-final-url">5. Set the final URL</h3>
+<p>After deploy, update:</p>
+<pre><code class="language-env">NEXT_PUBLIC_APP_URL=https://your-actual-vercel-url.vercel.app
+</code></pre>
+<p>Then redeploy.</p>
+<h3 id="6-verify">6. Verify</h3>
+<pre><code class="language-text">https://your-project.vercel.app/api/health
+</code></pre>
+<p>Expected:</p>
+<pre><code class="language-json">{
+  &quot;ok&quot;: true,
+  &quot;database&quot;: &quot;turso&quot;,
+  &quot;chat&quot;: &quot;polling&quot;
+}
+</code></pre>
+<h3 id="do-not-use-vercel-with-local-sqlite">Do not use Vercel with local SQLite</h3>
+<p>Vercel Functions do not provide a persistent local filesystem. The local libSQL file is for development only. Turso is required for production persistence.</p>
+<hr />
+<h2 id="19-public-demo-mode">19. Public demo mode</h2>
+<p>Demo route:</p>
+<pre><code class="language-text">/demo
+</code></pre>
+<p>When <code>DEMO_MODE=true</code>:</p>
+<ul>
+<li>Anyone can start as Aarav, Meera, or Admin.</li>
+<li>Starting a role resets the shared demo database to a clean state.</li>
+<li>The header shows a demo account switcher.</li>
+<li>The login page shows one-click demo buttons.</li>
+</ul>
+<p>Demo accounts:</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Email</th>
+<th>Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aarav</td>
+<td><code>aarav@demo.com</code></td>
+<td><code>demo1234</code></td>
+</tr>
+<tr>
+<td>Meera</td>
+<td><code>meera@demo.com</code></td>
+<td><code>demo1234</code></td>
+</tr>
+<tr>
+<td>Admin</td>
+<td><code>admin@demo.com</code></td>
+<td><code>demo1234</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="demo-reset">Demo reset</h3>
+<p><code>POST /api/demo/reset</code>:</p>
+<ul>
+<li>Only works when demo mode is enabled.</li>
+<li>Resets demo data and reseeds it.</li>
+<li>Logs the visitor into Aarav, Meera, or Admin.</li>
+</ul>
+<p><strong>Warning:</strong> reset affects the shared database for every visitor. Use this for evaluation, not production.</p>
+<hr />
+<h2 id="20-api-reference">20. API reference</h2>
+<h3 id="authentication_1">Authentication</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/signup</code></td>
+<td>Create an account and session</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/login</code></td>
+<td>Email/password login</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/demo</code></td>
+<td>Passwordless demo login</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/auth/logout</code></td>
+<td>Clear session</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/demo/reset</code></td>
+<td>Reset and reseed demo data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="plans-and-requests">Plans and requests</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/plans</code></td>
+<td>Create a plan</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/plans/[id]/request</code></td>
+<td>Request to join</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/requests/[id]/respond</code></td>
+<td>Host accepts/declines</td>
+</tr>
+</tbody>
+</table>
+<h3 id="chat">Chat</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/conversations/[id]/messages</code></td>
+<td>Fetch messages</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/conversations/[id]/messages</code></td>
+<td>Send a message</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dates-and-safety">Dates and safety</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/dates</code></td>
+<td>Create a safety-gated date</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/dates/[id]</code></td>
+<td>Confirm, add guardian, check in, feedback</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/reports</code></td>
+<td>Report a user/plan</td>
+</tr>
+</tbody>
+</table>
+<h3 id="same-page">Same Page</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/game/answers</code></td>
+<td>Save game deck answers</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/game/sessions</code></td>
+<td>Start a guess round</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/game/sessions/[id]/guess</code></td>
+<td>Submit guesses</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ai">AI</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/ai/plan</code></td>
+<td>Generate validated plan ideas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="admin">Admin</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POST</td>
+<td><code>/api/admin/verify</code></td>
+<td>Verify/unverify a user</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/admin/reports</code></td>
+<td>Resolve/reopen a report</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/api/admin/suspend</code></td>
+<td>Suspend/restore a user</td>
+</tr>
+</tbody>
+</table>
+<h3 id="health">Health</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Endpoint</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/api/health</code></td>
+<td>Database/provider health</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="21-verification-and-testing">21. Verification and testing</h2>
+<h3 id="build">Build</h3>
+<pre><code class="language-bash">npm run build
+</code></pre>
+<h3 id="health_1">Health</h3>
+<pre><code class="language-bash">curl http://localhost:3000/api/health
+</code></pre>
+<h3 id="manual-demo-test">Manual demo test</h3>
+<ol>
+<li>Open <code>/demo</code>.</li>
+<li>Enter as Aarav.</li>
+<li>Open Meera’s pottery plan.</li>
+<li>Send a request.</li>
+<li>Switch to Meera.</li>
+<li>Accept.</li>
+<li>Chat.</li>
+<li>Open safety gate.</li>
+<li>Add guardian.</li>
+<li>Switch to Aarav, confirm, and check in.</li>
+<li>Open admin as Admin.</li>
+</ol>
+<h3 id="ai-test">AI test</h3>
+<p>Valid prompt:</p>
+<pre><code class="language-text">Something creative and low pressure near Indiranagar under ₹500
+</code></pre>
+<p>Invalid prompt:</p>
+<pre><code class="language-text">93i489834785983745983475983475
+</code></pre>
+<p>Expected invalid response: HTTP <code>422</code> with a clarification message.</p>
+<h3 id="demo-reset-test">Demo reset test</h3>
+<pre><code class="language-text">POST /api/demo/reset
+</code></pre>
+<p>Expected reset state:</p>
+<ul>
+<li>10 demo users</li>
+<li>10 plans</li>
+<li>3 requests</li>
+<li>1 seeded conversation</li>
+<li>1 seeded date</li>
+<li>1 seeded game session</li>
+<li>0 game guesses</li>
+<li>Meera’s pottery plan open</li>
+</ul>
+<hr />
+<h2 id="22-known-limitations">22. Known limitations</h2>
+<p>This is a working demo, not a production dating platform.</p>
+<ul>
+<li>ID verification is a simulated/manual workflow.</li>
+<li>Plus payment is simulated.</li>
+<li>Chat uses 3-second polling, not WebSockets.</li>
+<li>The safety coach currently uses deterministic keyword rules; a trained classifier is roadmap work.</li>
+<li>No real guardian emails are sent.</li>
+<li>No block-list table yet.</li>
+<li>No admin audit log yet.</li>
+<li>No automated end-to-end browser test suite yet.</li>
+<li>Demo reset is shared by all visitors.</li>
+<li>Session revocation is limited to suspension.</li>
+<li>No real user verification vendor, payments, or incident-response team.</li>
+<li>Profile photos are not uploaded in the demo.</li>
+<li>AI Plan Copilot depends on a free external provider; fallback keeps it usable.</li>
+</ul>
+<hr />
+<h2 id="23-roadmap">23. Roadmap</h2>
+<h3 id="ai-engineering">AI engineering</h3>
+<ul>
+<li>Move Plan Copilot into a Python FastAPI AI service.</li>
+<li>Add a safety classifier with precision/recall evaluation.</li>
+<li>Add an AI Quality Console:</li>
+<li>plan validity</li>
+<li>hallucinated venue rate</li>
+<li>budget adherence</li>
+<li>safety precision/recall</li>
+<li>p95 latency</li>
+<li>fallback rate</li>
+<li>cost per plan</li>
+<li>Add Hinglish onboarding and voice input.</li>
+<li>Add explainable matching reasons.</li>
+<li>Add prompt versioning, traces, and error analysis.</li>
+</ul>
+<h3 id="trust-and-safety">Trust and safety</h3>
+<ul>
+<li>Real ID verification vendor.</li>
+<li>Blocked-user/device ban system.</li>
+<li>Guardian email/SMS invitations.</li>
+<li>Scheduled check-in reminders and escalation.</li>
+<li>Admin audit logs and 2FA.</li>
+<li>Human moderation SLAs.</li>
+<li>Safety advisory board.</li>
+</ul>
+<h3 id="product-and-business">Product and business</h3>
+<ul>
+<li>Real payments and venue partnerships.</li>
+<li>Group plans and group first dates.</li>
+<li>Venue booking and check-in QR.</li>
+<li>City launch waitlists and ambassador tools.</li>
+<li>PWA installability and push notifications.</li>
+<li>Corporate new-city membership, opt-in only.</li>
+</ul>
+<hr />
+<h2 id="24-submission-checklist">24. Submission checklist</h2>
+<ul>
+<li>[x] Public GitHub repository</li>
+<li>[x] Working local app</li>
+<li>[x] Product walkthrough PPTX</li>
+<li>[x] PDF version of deck</li>
+<li>[x] Demo accounts</li>
+<li>[x] Demo reset</li>
+<li>[x] AI Plan Copilot</li>
+<li>[x] Safety gate</li>
+<li>[x] Admin trust desk</li>
+<li>[x] Mobile responsive views</li>
+<li>[x] README setup instructions</li>
+<li>[x] Architecture and limitations documented</li>
+<li>[ ] Public Vercel URL (requires deployment)</li>
+<li>[ ] Vercel environment variables (requires accounts)</li>
+</ul>
+<hr />
+<h2 id="25-troubleshooting">25. Troubleshooting</h2>
+<h3 id="apihealth-returns-503"><code>/api/health</code> returns 503</h3>
+<ul>
+<li>Check <code>TURSO_DATABASE_URL</code> and <code>TURSO_AUTH_TOKEN</code>.</li>
+<li>Confirm the Turso database is running.</li>
+<li>Confirm the token belongs to that database.</li>
+<li>Redeploy after changing env variables.</li>
+</ul>
+<h3 id="demo-says-demo-mode-is-disabled"><code>/demo</code> says demo mode is disabled</h3>
+<p>Set:</p>
+<pre><code class="language-env">DEMO_MODE=true
+</code></pre>
+<p>and redeploy.</p>
+<h3 id="login-works-locally-but-not-on-https">Login works locally but not on HTTPS</h3>
+<p>Set:</p>
+<pre><code class="language-env">COOKIE_SECURE=true
+</code></pre>
+<p>If testing over HTTP locally, use <code>COOKIE_SECURE=false</code>.</p>
+<h3 id="ai-returns-curated-fallback">AI returns “Curated fallback”</h3>
+<p>The free AI provider may be rate-limited or unavailable. The product is intentionally falling back. Add <code>OPENAI_API_KEY</code> or <code>GROQ_API_KEY</code> for a better provider, or retry later.</p>
+<h3 id="ai-rejects-a-prompt">AI rejects a prompt</h3>
+<p>The prompt guard rejected it as unintelligible. Use a mood, activity, area, or budget:</p>
+<pre><code class="language-text">“Quiet bookstore date near Church Street under ₹300.”
+</code></pre>
+<h3 id="demo-data-looks-changed">Demo data looks changed</h3>
+<p>Open <code>/demo</code> and click <strong>Reset demo to starting point</strong>.</p>
+<h3 id="fonts-look-wrong">Fonts look wrong</h3>
+<p>Ensure the build is running on Node 22+. Fonts are loaded through <code>next/font</code>.</p>
+<h3 id="vercel-build-fails">Vercel build fails</h3>
+<ul>
+<li>Confirm the repository root is the project root.</li>
+<li>Confirm <code>npm run build</code> passes locally.</li>
+<li>Confirm all Vercel env variables exist.</li>
+<li>Check the Vercel function logs.</li>
+</ul>
+<hr />
+<h2 id="assets-and-links">Assets and links</h2>
+<ul>
+<li><strong>Repository:</strong> https://github.com/ayushikashyap1207/plusone</li>
+<li><strong>Walkthrough PPTX:</strong> <code>deliverables/PlusOne-Product-Walkthrough.pptx</code></li>
+<li><strong>Walkthrough PDF:</strong> <code>deliverables/PlusOne-Product-Walkthrough.pdf</code></li>
+<li><strong>Screenshots:</strong> <code>deck-assets/</code></li>
+<li><strong>Date imagery:</strong> <code>public/date-types/</code></li>
+<li><strong>Local app:</strong> http://localhost:3000</li>
+<li><strong>Public demo route:</strong> http://localhost:3000/demo</li>
+</ul>
+<hr />
+<p><strong>PlusOne — Romance without clichés. Technology without complexity. Safety without compromise.</strong></p></main></body></html>

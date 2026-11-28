@@ -10,6 +10,12 @@ The core loop is a real two-user flow:
 
 This version is prepared for a **Vercel + Turso** deployment. It keeps a local SQLite fallback so the demo runs with zero setup.
 
+## Documentation
+
+- **Full documentation:** [DOCUMENTATION.md](DOCUMENTATION.md)
+- **PDF documentation:** [PlusOne-Documentation.pdf](deliverables/PlusOne-Documentation.pdf)
+- **Product walkthrough deck:** [PlusOne-Product-Walkthrough.pptx](deliverables/PlusOne-Product-Walkthrough.pptx)
+
 ## Demo accounts
 
 | Role | Email | Password |
