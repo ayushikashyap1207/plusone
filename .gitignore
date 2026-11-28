@@ -7,3 +7,9 @@ data/*.db-*
 .DS_Store
 *.log
 tsconfig.tsbuildinfo
+
+# Python AI service
+__pycache__/
+*.pyc
+ai-service/.venv/
+ai-service/.pytest_cache/

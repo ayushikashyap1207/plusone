@@ -58,6 +58,13 @@ export function ChatPanel({
   const [sending, setSending] = useState(false);
   const [creatingDate, setCreatingDate] = useState(false);
   const [error, setError] = useState("");
+  const [aiSafety, setAiSafety] = useState<{
+    label?: string;
+    severity?: string;
+    risk_score?: number;
+    explanation?: string;
+    suggested_action?: string;
+  } | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const timer = setInterval(async () => {
@@ -74,6 +81,29 @@ export function ChatPanel({
   }, [messages.length]);
 
   const showSafetyWarning = messages.some((message) => riskyPattern.test(message.body));
+
+  useEffect(() => {
+    const last = messages[messages.length - 1];
+    if (!last) {
+      setAiSafety(null);
+      return;
+    }
+    let cancelled = false;
+    fetch("/api/ai/safety", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: last.body }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.available) return;
+        setAiSafety(data.severity === "safe" || data.severity === "low" ? null : data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [messages]);
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -153,12 +183,14 @@ export function ChatPanel({
             <p className="mt-1 text-[11px] text-ink-500">{planVenue} · {formatDate(planStartsAt)} · {formatTime(planStartsAt)}</p>
           </div>
 
-          {showSafetyWarning && (
+          {(aiSafety || showSafetyWarning) && (
             <div className="mx-auto mb-5 max-w-xl rounded-2xl border border-gold-300 bg-gold-100 p-4">
               <p className="flex items-center gap-2 text-xs font-bold text-[#7A5A43]"><ShieldAlert className="h-4 w-4" /> Safety coach</p>
-              <p className="mt-1.5 text-[11px] leading-5 text-[#7A5A43]/80">
-                Something here mentions private information or money. Do not share an OTP, bank details, your home address, or a phone number before you are ready. You can report this conversation.
+              <p className="mt-1.5 text-[12px] leading-6 text-[#7A5A43]/80">
+                {aiSafety?.explanation || "Something here mentions private information or money. Do not share an OTP, bank details, your home address, or a phone number before you are ready."}
               </p>
+              {aiSafety?.suggested_action ? <p className="mt-2 text-[11px] font-bold text-[#7A5A43]">{aiSafety.suggested_action}</p> : null}
+              {aiSafety?.risk_score ? <p className="mt-1 text-[9px] text-[#7A5A43]/60">Risk signal: {Math.round(Number(aiSafety.risk_score) * 100)}% · human review {aiSafety.severity === "high" ? "recommended" : "available"}</p> : null}
             </div>
           )}
 

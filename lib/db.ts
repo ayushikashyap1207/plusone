@@ -174,10 +174,21 @@ async function migrateAndSeed(client: Client) {
       value TEXT NOT NULL
     );
 
+    CREATE TABLE IF NOT EXISTS preference_events (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      event_type TEXT NOT NULL,
+      category TEXT NOT NULL,
+      area TEXT,
+      budget INTEGER,
+      created_at TEXT NOT NULL
+    );
+
     CREATE INDEX IF NOT EXISTS idx_plans_city_starts ON plans(city, starts_at, status);
     CREATE INDEX IF NOT EXISTS idx_requests_plan ON requests(plan_id, status);
     CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_reports_status ON reports(status, created_at);
+    CREATE INDEX IF NOT EXISTS idx_preference_events_user ON preference_events(user_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_game_answers_user ON game_answers(user_id);
     CREATE INDEX IF NOT EXISTS idx_game_sessions_host ON game_sessions(host_id, status);
     CREATE INDEX IF NOT EXISTS idx_game_sessions_guest ON game_sessions(guest_id, status);

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { dbGet, dbRun } from "@/lib/db";
+import { recordPreferenceEvent } from "@/lib/preferences";
 import type { DateRecord } from "@/lib/types";
 
 const schema = z.discriminatedUnion("action", [
@@ -90,6 +91,19 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         : "UPDATE dates SET guest_meet_again = ? WHERE id = ?",
       [parsed.data.meetAgain ? 1 : 0, id],
     );
+    const plan = await dbGet<{ category: string; area: string; budget: number }>(
+      "SELECT category, area, budget FROM plans WHERE id = ?",
+      [date.plan_id],
+    );
+    if (plan) {
+      await recordPreferenceEvent({
+        userId: user.id,
+        category: plan.category,
+        area: plan.area,
+        budget: plan.budget,
+        eventType: parsed.data.meetAgain ? "date_feedback_positive" : "date_feedback_negative",
+      });
+    }
   }
 
   const updated = await recomputeSafety(id);

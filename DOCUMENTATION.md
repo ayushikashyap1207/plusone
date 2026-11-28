@@ -509,6 +509,106 @@ They were generated with an AI text-to-image workflow from category-specific edi
 
 ---
 
+### 11.1 Python AI service and evaluation
+
+A standalone FastAPI service lives in `ai-service/`.
+
+```text
+ai-service/
+  main.py
+  recommendation.py
+  safety.py
+  safety_data.py
+  catalog.py
+  evals/
+    plan_queries.json
+    run_evals.py
+    latest_results.json
+```
+
+**Recommendation pipeline**
+
+- BM25 lexical retrieval
+- BGE-small dense embeddings
+- Reciprocal Rank Fusion
+- Cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`)
+- Category preference boost from feedback events
+- LLM plan generation
+- Server-side venue/budget validation
+
+**Preference memory**
+
+Next.js records preference events in `preference_events` when a user:
+
+- selects an AI-generated plan
+- creates a plan
+- requests a plan
+- leaves positive/negative date feedback
+
+The AI route aggregates recent positive categories and sends them to the Python service. Negative feedback is subtracted when building the preference profile.
+
+**Safety classifier**
+
+- TF-IDF + logistic regression baseline trained on synthetic examples
+- Contextual signals: account age, verification, report count
+- Rule layer for OTP, payment, address, off-platform, coercion, and harassment patterns
+- Explainable output: label, severity, risk score, evidence, suggested action
+- Human review remains required for high-risk cases
+
+**AI Quality Console**
+
+Admin route:
+
+```text
+/admin/ai
+```
+
+It reads `ai-service/evals/latest_results.json` and displays:
+
+- Hybrid vs BM25 Hit@3/MRR
+- Safety precision/recall/F1
+- Per-label safety metrics
+- Venue validity and budget adherence
+- Retrieval latency
+
+Run evaluation:
+
+```bash
+cd ai-service
+python3 evals/run_evals.py
+```
+
+**Current evaluation results**
+
+- Hybrid Hit@3: 100%
+- BM25-only Hit@3: 90.48%
+- Hybrid MRR: 1.0
+- Safety precision: 91.47%
+- Safety recall: 86.79%
+- Safety F1: 87.04%
+- Retrieval latency: 347 ms
+
+These are synthetic, demo-scale results—not a production safety claim.
+
+**Local AI service**
+
+```bash
+cd ai-service
+python3 -m pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Set in `.env.local`:
+
+```env
+AI_SERVICE_URL=http://127.0.0.1:8000
+AI_SERVICE_TOKEN=
+```
+
+The Next.js app falls back to the TypeScript Plan Copilot and keyword safety coach if the service is unavailable.
+
+---
+
 ## 12. Same Page game
 
 ### Deck
@@ -991,7 +1091,7 @@ This is a working demo, not a production dating platform.
 - ID verification is a simulated/manual workflow.
 - Plus payment is simulated.
 - Chat uses 3-second polling, not WebSockets.
-- The safety coach currently uses deterministic keyword rules; a trained classifier is roadmap work.
+- The Python safety classifier is trained on synthetic examples and is a baseline. The UI keeps a keyword fallback when the AI service is unavailable.
 - No real guardian emails are sent.
 - No block-list table yet.
 - No admin audit log yet.
@@ -1000,7 +1100,8 @@ This is a working demo, not a production dating platform.
 - Session revocation is limited to suspension.
 - No real user verification vendor, payments, or incident-response team.
 - Profile photos are not uploaded in the demo.
-- AI Plan Copilot depends on a free external provider; fallback keeps it usable.
+- AI Plan Copilot depends on a free external LLM provider; the TypeScript fallback keeps it usable.
+- The Python AI service runs separately from Vercel and requires a persistent Python host for production.
 
 ---
 

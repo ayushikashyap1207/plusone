@@ -1,0 +1,128 @@
+[
+  {
+    "prompt": "creative pottery class low pressure near Indiranagar under 500",
+    "expected_category": "Creative",
+    "area": "Indiranagar",
+    "budget": 500
+  },
+  {
+    "prompt": "quiet bookstore and chai under 250",
+    "expected_category": "Books",
+    "area": "Church Street",
+    "budget": 250
+  },
+  {
+    "prompt": "board games and pizza playful evening under 600",
+    "expected_category": "Games",
+    "area": "HSR Layout",
+    "budget": 600
+  },
+  {
+    "prompt": "morning walk in a park and breakfast under 300",
+    "expected_category": "Outdoors",
+    "area": "Mavalli",
+    "budget": 300
+  },
+  {
+    "prompt": "comedy open mic or live music in Koramangala under 400",
+    "expected_category": "Music",
+    "area": "Koramangala",
+    "budget": 400
+  },
+  {
+    "prompt": "indie film screening and coffee under 300",
+    "expected_category": "Film",
+    "area": "Banashankari",
+    "budget": 300
+  },
+  {
+    "prompt": "street food walk in Jayanagar under 500",
+    "expected_category": "Food",
+    "area": "Jayanagar",
+    "budget": 500
+  },
+  {
+    "prompt": "art gallery and filter coffee quiet afternoon",
+    "expected_category": "Creative",
+    "area": "Domlur",
+    "budget": 250
+  },
+  {
+    "prompt": "bookstore event and chai under 300",
+    "expected_category": "Books",
+    "area": "Koramangala",
+    "budget": 300
+  },
+  {
+    "prompt": "arcade games and street food in Indiranagar",
+    "expected_category": "Games",
+    "area": "Indiranagar",
+    "budget": 500
+  },
+  {
+    "prompt": "long brunch with dessert in Koramangala",
+    "expected_category": "Food",
+    "area": "Koramangala",
+    "budget": 800
+  },
+  {
+    "prompt": "farmers market morning walk under 300",
+    "expected_category": "Outdoors",
+    "area": "Jayanagar",
+    "budget": 300
+  },
+  {
+    "prompt": "sketching in Cubbon Park, free and low pressure",
+    "expected_category": "Creative",
+    "area": "Cubbon Park",
+    "budget": 0
+  },
+  {
+    "prompt": "filter coffee crawl in Indiranagar under 350",
+    "expected_category": "Food",
+    "area": "Indiranagar",
+    "budget": 350
+  },
+  {
+    "prompt": "comedy show in Koramangala with a small crowd",
+    "expected_category": "Music",
+    "area": "Koramangala",
+    "budget": 400
+  },
+  {
+    "prompt": "I want to make something with my hands and then drink a warm beverage",
+    "expected_category": "Creative",
+    "area": "Indiranagar",
+    "budget": 500
+  },
+  {
+    "prompt": "A low-key outing with shelves, stories, and a warm cup",
+    "expected_category": "Books",
+    "area": "Church Street",
+    "budget": 250
+  },
+  {
+    "prompt": "A playful indoor activity where we can compete",
+    "expected_category": "Games",
+    "area": "HSR Layout",
+    "budget": 600
+  },
+  {
+    "prompt": "A gentle morning outside before the city gets noisy",
+    "expected_category": "Outdoors",
+    "area": "Mavalli",
+    "budget": 300
+  },
+  {
+    "prompt": "A small stage, a microphone, and a few laughs",
+    "expected_category": "Music",
+    "area": "Koramangala",
+    "budget": 400
+  },
+  {
+    "prompt": "A dark room, a story on screen, and coffee afterward",
+    "expected_category": "Film",
+    "area": "Banashankari",
+    "budget": 300
+  }
+]

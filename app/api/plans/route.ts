@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { dbRun } from "@/lib/db";
+import { recordPreferenceEvent } from "@/lib/preferences";
 
 const schema = z.object({
   title: z.string().trim().min(5).max(90),
@@ -50,6 +51,14 @@ export async function POST(request: Request) {
       new Date().toISOString(),
     ],
   );
+
+  await recordPreferenceEvent({
+    userId: user.id,
+    category: data.category,
+    area: data.area,
+    budget: data.budget,
+    eventType: "plan_created",
+  });
 
   return NextResponse.json({ ok: true, planId: id });
 }

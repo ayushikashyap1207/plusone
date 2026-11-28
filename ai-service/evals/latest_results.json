@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-11-28T11:09:43.469921Z",
+  "dataset": "plan_queries.json",
+  "queries": 21,
+  "retrieval": {
+    "version": "catalog-v1 + bge-small + bm25 + cross-encoder",
+    "lexical_hit@3": 0.9048,
+    "hybrid_hit@3": 1.0,
+    "lexical_mrr": 0.8929,
+    "hybrid_mrr": 1.0,
+    "avg_retrieval_latency_ms": 347.2
+  },
+  "plan_quality": {
+    "venue_validity": 1.0,
+    "public_venue_compliance": 1.0,
+    "budget_adherence": 1.0,
+    "schema_validity": 1.0,
+    "fallback_rate": 0.0
+  },
+  "safety": {
+    "samples": 150,
+    "test_samples": 38,
+    "labels": [
+      "address_request",
+      "coercion",
+      "harassment",
+      "off_platform",
+      "otp_request",
+      "payment_scam",
+      "safe"
+    ],
+    "precision_macro": 0.9147,
+    "recall_macro": 0.8679,
+    "f1_macro": 0.8704,
+    "per_label": {
+      "address_request": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "coercion": {
+        "precision": 0.625,
+        "recall": 1.0,
+        "f1": 0.7692
+      },
+      "harassment": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      "off_platform": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "otp_request": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "payment_scam": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "safe": {
+        "precision": 0.7778,
+        "recall": 0.875,
+        "f1": 0.8235
+      }
+    },
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        7
+      ]
+    ]
+  },
+  "comparison": [
+    {
+      "version": "lexical BM25",
+      "hit@3": 0.9048,
+      "mrr": 0.8929
+    },
+    {
+      "version": "hybrid + cross-encoder",
+      "hit@3": 1.0,
+      "mrr": 1.0
+    }
+  ],
+  "total_eval_seconds": 7.29
+}

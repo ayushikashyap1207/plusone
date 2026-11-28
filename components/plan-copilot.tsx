@@ -32,6 +32,15 @@ export function PlanCopilot({
   const [error, setError] = useState("");
   const [result, setResult] = useState<AiPlanResponse | null>(null);
 
+  function usePlan(idea: AiPlanIdea) {
+    void fetch("/api/ai/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ category: idea.category, area: idea.area, budget: idea.budget }),
+    });
+    onUse(idea);
+  }
+
   async function ask(value = prompt) {
     if (!value.trim()) return;
     setPrompt(value);
@@ -132,7 +141,7 @@ export function PlanCopilot({
               <button
                 key={idea.id}
                 type="button"
-                onClick={() => onUse(idea)}
+                onClick={() => usePlan(idea)}
                 className="group overflow-hidden rounded-xl border border-ink-950/10 bg-white text-left transition hover:-translate-y-0.5 hover:border-ink-950/25"
               >
                 <div className="relative h-16 overflow-hidden bg-paper-200">

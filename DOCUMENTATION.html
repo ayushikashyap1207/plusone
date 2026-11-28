@@ -1,30 +1,4 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><title>PlusOne Documentation</title>
-<style>
-@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
-* { box-sizing: border-box; }
-body { font-family: 'Manrope', -apple-system, sans-serif; color: #24121C; background: #F8F1E7; font-size: 10.5pt; line-height: 1.6; margin: 0; }
-main { max-width: 900px; margin: 0 auto; padding: 20px 26px 40px; background: #fff; }
-h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; color: #24121C; letter-spacing: -0.02em; }
-h1 { font-size: 32pt; line-height: 1.05; margin: 0 0 14px; }
-h2 { font-size: 21pt; margin-top: 30px; margin-bottom: 10px; border-top: 1px solid #D9CBB9; padding-top: 18px; }
-h3 { font-size: 14pt; margin-top: 20px; }
-p { margin: 7px 0; }
-a { color: #C43D68; text-decoration: none; }
-code { font-family: Menlo, monospace; background: #F1E5D7; padding: 1px 5px; border-radius: 4px; font-size: 8.5pt; }
-pre { background: #24121C; color: #F8F1E7; padding: 12px; border-radius: 8px; overflow-wrap: break-word; white-space: pre-wrap; font-size: 8pt; }
-pre code { background: transparent; color: inherit; padding: 0; }
-table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 8.5pt; }
-th, td { border: 1px solid #D9CBB9; padding: 6px 8px; text-align: left; vertical-align: top; }
-th { background: #F1E5D7; }
-blockquote { border-left: 3px solid #C43D68; margin: 12px 0; padding: 8px 14px; background: #F1E5D7; }
-img { max-width: 100%; height: auto; display: block; margin: 12px auto 4px; border-radius: 8px; border: 1px solid #D9CBB9; }
-p em { color: #765264; }
-hr { border: 0; border-top: 1px solid #D9CBB9; margin: 20px 0; }
-ul, ol { padding-left: 20px; }
-li { margin: 3px 0; }
-@media print { body { background: #fff; } main { padding: 0; max-width: none; } h2 { break-after: avoid; } table, pre, img { break-inside: avoid; } }
-</style></head><body><main><h1 id="plusone-complete-project-documentation">PlusOne — Complete Project Documentation</h1>
+<!doctype html><html><head><meta charset="utf-8"><style>@page { size: A4; margin: 18mm 16mm; } *{box-sizing:border-box} body{font-family:'Manrope',-apple-system,sans-serif;color:#24121C;background:#F8F1E7;font-size:10pt;line-height:1.6;margin:0} main{max-width:900px;margin:0 auto;padding:20px 26px;background:#fff} h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:#24121C;letter-spacing:-.02em} h1{font-size:32pt;line-height:1.05;margin:0 0 14px} h2{font-size:20pt;margin:28px 0 10px;border-top:1px solid #D9CBB9;padding-top:16px} h3{font-size:13pt;margin:18px 0 8px} p{margin:6px 0} a{color:#C43D68;text-decoration:none} code{font-family:Menlo,monospace;background:#F1E5D7;padding:1px 5px;border-radius:4px;font-size:8.5pt} pre{background:#24121C;color:#F8F1E7;padding:12px;border-radius:8px;white-space:pre-wrap;font-size:8pt} pre code{background:transparent;color:inherit;padding:0} table{border-collapse:collapse;width:100%;margin:10px 0;font-size:8pt} th,td{border:1px solid #D9CBB9;padding:6px;text-align:left;vertical-align:top} th{background:#F1E5D7} blockquote{border-left:3px solid #C43D68;margin:10px 0;padding:8px 14px;background:#F1E5D7} img{max-width:100%;height:auto;display:block;margin:12px auto 4px;border-radius:8px;border:1px solid #D9CBB9} p em{color:#765264} hr{border:0;border-top:1px solid #D9CBB9;margin:18px 0} ul,ol{padding-left:20px} li{margin:2px 0} @media print{body{background:#fff} main{padding:0;max-width:none} h2{break-after:avoid} table,pre,img{break-inside:avoid}}</style></head><body><main><h1 id="plusone-complete-project-documentation">PlusOne — Complete Project Documentation</h1>
 <p><strong>Version:</strong> 1.0<br />
 <strong>Product:</strong> PlusOne — plan-first dating with a safety gate and AI-assisted planning<br />
 <strong>Current demo:</strong> <code>http://localhost:3000</code><br />
@@ -550,6 +524,84 @@ AI_MODEL=
 <li>It does not replace the safety gate.</li>
 <li>It does not rank people by attractiveness, college, income, or status.</li>
 </ul>
+<hr />
+<h3 id="111-python-ai-service-and-evaluation">11.1 Python AI service and evaluation</h3>
+<p>A standalone FastAPI service lives in <code>ai-service/</code>.</p>
+<pre><code class="language-text">ai-service/
+  main.py
+  recommendation.py
+  safety.py
+  safety_data.py
+  catalog.py
+  evals/
+    plan_queries.json
+    run_evals.py
+    latest_results.json
+</code></pre>
+<p><strong>Recommendation pipeline</strong></p>
+<ul>
+<li>BM25 lexical retrieval</li>
+<li>BGE-small dense embeddings</li>
+<li>Reciprocal Rank Fusion</li>
+<li>Cross-encoder reranking (<code>ms-marco-MiniLM-L-6-v2</code>)</li>
+<li>Category preference boost from feedback events</li>
+<li>LLM plan generation</li>
+<li>Server-side venue/budget validation</li>
+</ul>
+<p><strong>Preference memory</strong></p>
+<p>Next.js records preference events in <code>preference_events</code> when a user:</p>
+<ul>
+<li>selects an AI-generated plan</li>
+<li>creates a plan</li>
+<li>requests a plan</li>
+<li>leaves positive/negative date feedback</li>
+</ul>
+<p>The AI route aggregates recent positive categories and sends them to the Python service. Negative feedback is subtracted when building the preference profile.</p>
+<p><strong>Safety classifier</strong></p>
+<ul>
+<li>TF-IDF + logistic regression baseline trained on synthetic examples</li>
+<li>Contextual signals: account age, verification, report count</li>
+<li>Rule layer for OTP, payment, address, off-platform, coercion, and harassment patterns</li>
+<li>Explainable output: label, severity, risk score, evidence, suggested action</li>
+<li>Human review remains required for high-risk cases</li>
+</ul>
+<p><strong>AI Quality Console</strong></p>
+<p>Admin route:</p>
+<pre><code class="language-text">/admin/ai
+</code></pre>
+<p>It reads <code>ai-service/evals/latest_results.json</code> and displays:</p>
+<ul>
+<li>Hybrid vs BM25 Hit@3/MRR</li>
+<li>Safety precision/recall/F1</li>
+<li>Per-label safety metrics</li>
+<li>Venue validity and budget adherence</li>
+<li>Retrieval latency</li>
+</ul>
+<p>Run evaluation:</p>
+<pre><code class="language-bash">cd ai-service
+python3 evals/run_evals.py
+</code></pre>
+<p><strong>Current evaluation results</strong></p>
+<ul>
+<li>Hybrid Hit@3: 100%</li>
+<li>BM25-only Hit@3: 90.48%</li>
+<li>Hybrid MRR: 1.0</li>
+<li>Safety precision: 91.47%</li>
+<li>Safety recall: 86.79%</li>
+<li>Safety F1: 87.04%</li>
+<li>Retrieval latency: 347 ms</li>
+</ul>
+<p>These are synthetic, demo-scale results—not a production safety claim.</p>
+<p><strong>Local AI service</strong></p>
+<pre><code class="language-bash">cd ai-service
+python3 -m pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000
+</code></pre>
+<p>Set in <code>.env.local</code>:</p>
+<pre><code class="language-env">AI_SERVICE_URL=http://127.0.0.1:8000
+AI_SERVICE_TOKEN=
+</code></pre>
+<p>The Next.js app falls back to the TypeScript Plan Copilot and keyword safety coach if the service is unavailable.</p>
 <hr />
 <h2 id="12-same-page-game">12. Same Page game</h2>
 <h3 id="deck">Deck</h3>
@@ -1122,7 +1174,7 @@ TURSO_AUTH_TOKEN=...
 <li>ID verification is a simulated/manual workflow.</li>
 <li>Plus payment is simulated.</li>
 <li>Chat uses 3-second polling, not WebSockets.</li>
-<li>The safety coach currently uses deterministic keyword rules; a trained classifier is roadmap work.</li>
+<li>The Python safety classifier is trained on synthetic examples and is a baseline. The UI keeps a keyword fallback when the AI service is unavailable.</li>
 <li>No real guardian emails are sent.</li>
 <li>No block-list table yet.</li>
 <li>No admin audit log yet.</li>
@@ -1131,7 +1183,8 @@ TURSO_AUTH_TOKEN=...
 <li>Session revocation is limited to suspension.</li>
 <li>No real user verification vendor, payments, or incident-response team.</li>
 <li>Profile photos are not uploaded in the demo.</li>
-<li>AI Plan Copilot depends on a free external provider; fallback keeps it usable.</li>
+<li>AI Plan Copilot depends on a free external LLM provider; the TypeScript fallback keeps it usable.</li>
+<li>The Python AI service runs separately from Vercel and requires a persistent Python host for production.</li>
 </ul>
 <hr />
 <h2 id="23-roadmap">23. Roadmap</h2>

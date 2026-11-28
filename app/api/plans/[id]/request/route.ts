@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getCurrentUser } from "@/lib/auth";
 import { dbGet, dbRun } from "@/lib/db";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { recordPreferenceEvent } from "@/lib/preferences";
 import type { Plan } from "@/lib/types";
 
 const schema = z.object({ note: z.string().trim().max(240).optional().default("") });
@@ -44,6 +45,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     "INSERT INTO requests (id, plan_id, requester_id, note, status, created_at) VALUES (?, ?, ?, ?, 'pending', ?)",
     [`r_${randomUUID()}`, id, user.id, parsed.data.note, new Date().toISOString()],
   );
+  await recordPreferenceEvent({
+    userId: user.id,
+    category: plan.category,
+    area: plan.area,
+    budget: plan.budget,
+    eventType: "plan_requested",
+  });
 
   return NextResponse.json({ ok: true });
 }

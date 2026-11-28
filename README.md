@@ -101,6 +101,10 @@ Set:
 ```env
 TURSO_DATABASE_URL=libsql://...
 TURSO_AUTH_TOKEN=...
+
+# Optional Python AI service
+AI_SERVICE_URL=
+AI_SERVICE_TOKEN=
 ```
 
 The schema and demo data are created automatically on the first request. The seed is protected by a database-level lock for concurrent cold starts.
@@ -115,6 +119,10 @@ NEXT_PUBLIC_APP_URL=https://your-project.vercel.app
 
 TURSO_DATABASE_URL=libsql://...
 TURSO_AUTH_TOKEN=...
+
+# Optional Python AI service
+AI_SERVICE_URL=
+AI_SERVICE_TOKEN=
 ```
 
 - `AUTH_SECRET` must be long and random. Never use the local fallback in production.
@@ -152,6 +160,64 @@ It returns:
 | `NEXT_PUBLIC_APP_URL` | Production | Guardian link base URL |
 | `TURSO_DATABASE_URL` | Vercel | Remote libSQL database |
 | `TURSO_AUTH_TOKEN` | Vercel | Turso auth token |
+| `AI_SERVICE_URL` | Optional | Python AI service URL |
+| `AI_SERVICE_TOKEN` | Optional | Internal AI service token |
+
+## AI system
+
+The product now supports a standalone Python AI service:
+
+```text
+ai-service/
+  main.py                 FastAPI endpoints
+  recommendation.py       BM25 + BGE embeddings + RRF + cross-encoder
+  safety.py               TF-IDF logistic baseline + contextual rules
+  evals/                  plan queries, evaluation runner, latest results
+```
+
+Start it locally:
+
+```bash
+cd ai-service
+python3 -m pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Then set in `.env.local`:
+
+```env
+AI_SERVICE_URL=http://127.0.0.1:8000
+AI_SERVICE_TOKEN=
+```
+
+If the service is unavailable, Next.js falls back to the TypeScript Plan Copilot and regex safety warnings. The product remains usable.
+
+Endpoints:
+
+- `POST /plan` — hybrid retrieval + cross-encoder + LLM + validation
+- `POST /safety/classify` — explainable risk classification
+- `GET /metrics` — evaluation results
+- `GET /health`
+
+Admin evaluation page:
+
+```text
+/admin/ai
+```
+
+The page reads `ai-service/evals/latest_results.json` and shows retrieval comparison, safety precision/recall/F1, venue validity, and latency.
+
+### Current evaluation
+
+- Hybrid retrieval Hit@3: **100%**
+- BM25-only Hit@3: **90.48%**
+- Hybrid MRR: **1.0**
+- Safety precision: **91.47%**
+- Safety recall: **86.79%**
+- Safety F1: **87.04%**
+- Retrieval latency: **347 ms**
+
+These are synthetic, demo-scale evaluation results. They are not a production safety claim.
 
 ## Visual system
 
@@ -191,6 +257,7 @@ Next.js App Router on Vercel
   ├── Route Handlers → auth, plans, requests, chat, safety, admin
   ├── Chat → 3-second polling
   ├── Guardian → copyable tokenized link
+  ├── Optional Python AI service → hybrid RAG, safety classifier, metrics
   └── Local fallback → data/plusone.db via libSQL file mode
 ```
 

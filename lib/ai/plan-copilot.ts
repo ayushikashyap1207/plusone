@@ -143,7 +143,7 @@ const usefulWords = new Set([
   "romantic", "cosy", "cozy", "indoor", "outdoor", "weekday", "sunday", "saturday",
 ]);
 
-function isMeaningfulPlanPrompt(value: string) {
+export function isMeaningfulPlanPrompt(value: string) {
   const prompt = value.trim();
   if (!prompt) return false;
   const letters = (prompt.match(/[a-z]/gi) || []).length;

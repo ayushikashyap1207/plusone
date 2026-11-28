@@ -25,7 +25,10 @@ export default async function AdminPage() {
               <p className="text-[10px] text-ink-500">Human review · demo environment</p>
             </div>
           </div>
-          <Link href="/app" className="btn-secondary btn-sm">Back to app</Link>
+          <div className="flex items-center gap-2">
+            <Link href="/admin/ai" className="btn-secondary btn-sm">AI quality</Link>
+            <Link href="/app" className="btn-secondary btn-sm">Back to app</Link>
+          </div>
         </div>
       </div>
 
