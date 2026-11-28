@@ -4,6 +4,8 @@ import { getCurrentUser } from "@/lib/auth";
 import { callAiService } from "@/lib/ai/service";
 import { dbGet } from "@/lib/db";
 
+export const maxDuration = 30;
+
 const schema = z.object({
   message: z.string().trim().min(1).max(2000),
 });

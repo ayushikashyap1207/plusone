@@ -10,6 +10,8 @@ import { callAiService } from "@/lib/ai/service";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { getPreferenceCategories } from "@/lib/preferences";
 
+export const maxDuration = 60;
+
 const schema = z.object({
   prompt: z.string().trim().min(3).max(300),
   area: z.string().trim().max(60).optional(),
