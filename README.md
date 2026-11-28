@@ -18,9 +18,17 @@ This version is prepared for a **Vercel + Turso** deployment. It keeps a local S
 | Meera — host with a plan | `meera@demo.com` | `demo1234` |
 | Admin — trust desk | `admin@demo.com` | `demo1234` |
 
-The login page has one-click demo buttons when `DEMO_MODE=true`. The header also has a demo account switcher.
+The public demo route is:
 
-For a public deployment, set `DEMO_MODE=false` so the one-click admin shortcut is disabled. The seeded password accounts still work.
+```text
+/demo
+```
+
+It resets the shared demo database to a clean starting point and logs you in as **Aarav**, **Meera**, or the **Admin**. The header also has a demo account switcher.
+
+The login page has one-click demo buttons when `DEMO_MODE=true`.
+
+For a public evaluation demo, set `DEMO_MODE=true` so `/demo` can reset and log in visitors. For a production launch, set `DEMO_MODE=false`; the seeded password accounts still work, but the reset shortcut is disabled.
 
 ## What is implemented
 

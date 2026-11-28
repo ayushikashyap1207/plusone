@@ -119,7 +119,7 @@ export default function HomePage() {
               <Link href="/signup" className="btn-coral px-7 py-3.5">
                 Find your next plan <ArrowUpRight className="h-4 w-4" />
               </Link>
-              <Link href="/login" className="btn-secondary px-6 py-3.5">
+              <Link href="/demo" className="btn-secondary px-6 py-3.5">
                 Try the live demo <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -441,7 +441,7 @@ export default function HomePage() {
           <p className="relative mx-auto mt-5 max-w-[520px] text-sm leading-6 text-white/80">Find a plan worth showing up for. Then find the person.</p>
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/signup" className="btn bg-ink-950 text-paper-50 hover:bg-ink-800">Create your profile <ArrowUpRight className="h-4 w-4" /></Link>
-            <Link href="/login" className="btn border border-white/30 bg-white/10 text-white hover:bg-white/20">See the demo <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/demo" className="btn border border-white/30 bg-white/10 text-white hover:bg-white/20">See the demo <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="relative mt-8 flex flex-wrap justify-center gap-5 text-[11px] font-bold uppercase tracking-[0.12em] text-white/60">
             <span className="inline-flex items-center gap-1.5"><Coffee className="h-3.5 w-3.5" /> Real plans</span>

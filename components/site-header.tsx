@@ -25,7 +25,7 @@ export function SiteHeader() {
           </Link>
         </nav>
         <div className="flex items-center gap-2">
-          <Link href="/login" className="btn-secondary btn-sm hidden sm:inline-flex">
+          <Link href="/demo" className="btn-secondary btn-sm hidden sm:inline-flex">
             Explore demo
           </Link>
           <Link href="/signup" className="btn-primary btn-sm">
