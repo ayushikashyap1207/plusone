@@ -126,7 +126,7 @@ export function LoginForm() {
         />
       </Field>
       {error ? <p className="rounded-xl bg-coral-500/10 px-3 py-2 text-xs font-semibold text-coral-600">{error}</p> : null}
-      <button className="btn-primary mt-2 w-full" disabled={pending}>
+      <button className="btn-coral mt-2 w-full" disabled={pending}>
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
         {pending ? "Opening your account" : "Log in"}
       </button>
@@ -242,7 +242,7 @@ export function SignupForm() {
         <textarea className="textarea" value={form.bio} onChange={(e) => update("bio", e.target.value)} placeholder="New to the city, looking for the best filter coffee and someone to try a pottery class with." required />
       </Field>
       {error ? <p className="rounded-xl bg-coral-500/10 px-3 py-2 text-xs font-semibold text-coral-600">{error}</p> : null}
-      <button className="btn-primary mt-2 w-full" disabled={pending}>
+      <button className="btn-coral mt-2 w-full" disabled={pending}>
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
         {pending ? "Creating your profile" : "Create profile and enter"}
       </button>

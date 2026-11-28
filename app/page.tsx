@@ -26,8 +26,8 @@ const demoPlans = [
     area: "Indiranagar",
     when: "Sun, 4:00 pm",
     price: "₹450",
-    tint: "bg-[#f0d9d1]",
-    accent: "text-[#9e1f43]",
+    tint: "bg-[#F1E5D7]",
+    accent: "text-[#A92C55]",
     emoji: "◌",
     category: "Creative",
   },
@@ -37,8 +37,8 @@ const demoPlans = [
     area: "Koramangala",
     when: "Fri, 7:30 pm",
     price: "₹300",
-    tint: "bg-[#f0d9df]",
-    accent: "text-[#9e1f43]",
+    tint: "bg-[#F3D9E2]",
+    accent: "text-[#A92C55]",
     emoji: "♫",
     category: "Music",
   },
@@ -48,8 +48,8 @@ const demoPlans = [
     area: "Church Street",
     when: "Sat, 5:00 pm",
     price: "₹200",
-    tint: "bg-[#eadbc0]",
-    accent: "text-[#623744]",
+    tint: "bg-[#F1E5D7]",
+    accent: "text-[#5B3548]",
     emoji: "▤",
     category: "Books",
   },
@@ -65,8 +65,8 @@ function PlanMock({
   return (
     <div className={`card w-[310px] p-5 ${className}`}>
       <div className="flex items-start justify-between gap-4">
-        <span className={`flex h-11 w-11 items-center justify-center rounded-2xl text-xl ${plan.tint} ${plan.accent}`}>
-          {plan.emoji}
+        <span className="relative h-11 w-11 overflow-hidden rounded-xl bg-paper-200">
+          <img src={dateTypeImage(plan.category)} alt="" className="h-full w-full object-cover" loading="lazy" />
         </span>
         <span className="pill text-[10px]">{plan.price}</span>
       </div>
@@ -77,7 +77,7 @@ function PlanMock({
       </div>
       <div className="mt-5 flex items-center justify-between border-t border-ink-950/10 pt-4">
         <span className="flex items-center gap-2 text-xs font-semibold text-ink-700">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#e7a3af] to-[#9e1f43] text-[9px] text-white">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#E8B9C5] to-[#A92C55] text-[9px] text-white">
             {plan.host[0]}
           </span>
           {plan.host} <BadgeCheck className="h-3.5 w-3.5 text-sage-700" />
@@ -218,6 +218,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="ai" className="border-y border-sand-300/70 bg-white/55 py-24">
+        <div className="container-page grid items-center gap-14 lg:grid-cols-[.88fr_1.12fr]">
+          <div>
+            <p className="kicker">The AI wingman</p>
+            <h2 className="display-lg mt-4 text-balance">A little AI.<br /><span className="text-coral-500">A lot less admin.</span></h2>
+            <p className="mt-6 max-w-[470px] text-[15px] leading-7 text-ink-600">
+              Plan Copilot turns a vague idea into three real, public date plans. It retrieves from a curated catalogue, validates every venue, and falls back gracefully when the model cannot help.
+            </p>
+            <div className="mt-8 grid gap-3 text-sm font-semibold text-ink-700">
+              {[
+                "Retrieval over a curated Bengaluru date catalogue",
+                "Structured plans, budget checks, and public-venue validation",
+                "No invented venues. No AI deciding who is safe.",
+              ].map((line) => (
+                <span key={line} className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-coral-500/10 text-coral-600"><Check className="h-3 w-3" strokeWidth={3} /></span>
+                  {line}
+                </span>
+              ))}
+            </div>
+            <Link href="/app/plans/new" className="btn-coral mt-8">Try Plan Copilot <ArrowUpRight className="h-4 w-4" /></Link>
+          </div>
+
+          <div className="relative overflow-hidden rounded-[32px] border border-sand-300 bg-paper-100 p-5 shadow-lift sm:p-8">
+            <div className="flex items-center justify-between">
+              <span className="pill"><Sparkles className="h-3.5 w-3.5 text-coral-500" /> Plan Copilot</span>
+              <span className="rounded-full bg-sage-100 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-sage-700">AI-assisted</span>
+            </div>
+            <div className="mt-5 rounded-2xl bg-white p-4 shadow-card">
+              <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink-500">You said</p>
+              <p className="mt-2 text-sm leading-6 text-ink-800">“Something creative and low pressure near Indiranagar under ₹500.”</p>
+            </div>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3">
+              {demoPlans.map((plan) => (
+                <div key={plan.title} className="overflow-hidden rounded-2xl border border-sand-300 bg-white">
+                  <img src={dateTypeImage(plan.category)} alt="" className="h-24 w-full object-cover" loading="lazy" />
+                  <div className="p-3">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-ink-500">{plan.category}</p>
+                    <p className="mt-1 text-xs font-bold leading-4">{plan.title}</p>
+                    <p className="mt-2 text-[10px] font-semibold text-coral-600">{plan.area} · {plan.price}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-sand-300/70 pt-4">
+              <span className="text-[10px] font-semibold text-ink-500">Retrieved from the venue catalogue · validated</span>
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-sage-700"><Check className="h-3 w-3" /> Human chooses</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="safety" className="relative overflow-hidden bg-ink-950 py-24 text-paper-50">
         <div className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-coral-500/20 blur-3xl" />
         <div className="container-page relative grid items-center gap-14 lg:grid-cols-[.9fr_1.1fr]">
@@ -279,7 +331,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="relative rounded-[36px] border border-ink-950/10 bg-gradient-to-br from-paper-200 via-paper-100 to-[#f0d9df] p-5 sm:p-8">
+          <div className="relative rounded-[36px] border border-ink-950/10 bg-gradient-to-br from-paper-200 via-paper-100 to-[#F3DDE4] p-5 sm:p-8">
             <div className="card p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <span className="pill"><span className="h-1.5 w-1.5 rounded-full bg-sage-500" /> This weekend in Bengaluru</span>

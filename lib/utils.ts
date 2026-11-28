@@ -58,29 +58,29 @@ export function initials(name: string) {
 }
 
 export const avatarStyles: Record<string, string> = {
-  sunset: "from-[#e7a3af] via-[#da6c81] to-[#bf2b54]",
-  ocean: "from-[#d9c7c2] via-[#b68b8a] to-[#7b505b]",
-  meadow: "from-[#e2e0c6] via-[#bfc1a2] to-[#5e654e]",
-  clay: "from-[#e6b7a2] via-[#cf897b] to-[#9e1f43]",
-  night: "from-[#c7a4b0] via-[#8e5b6c] to-[#3b1b27]",
-  rose: "from-[#f0bcc5] via-[#da6c81] to-[#9e1f43]",
-  sand: "from-[#f0dfc0] via-[#d8b98a] to-[#8a6a4b]",
-  forest: "from-[#d7d8c5] via-[#9ba083] to-[#5e654e]",
-  sky: "from-[#d8d0d0] via-[#b39a9e] to-[#6f4453]",
-  lilac: "from-[#e3ced6] via-[#bf97a9] to-[#7b505b]",
+  sunset: "from-[#E8B9C5] via-[#C43D68] to-[#A92C55]",
+  ocean: "from-[#D9CBB9] via-[#B0929F] to-[#5B3548]",
+  meadow: "from-[#E7ECE4] via-[#B7C2B0] to-[#52604C]",
+  clay: "from-[#E8B9C5] via-[#C98F98] to-[#A92C55]",
+  night: "from-[#CBB4BE] via-[#765264] to-[#24121C]",
+  rose: "from-[#F1D3DA] via-[#C43D68] to-[#A92C55]",
+  sand: "from-[#F1E5D7] via-[#D9CBB9] to-[#B89463]",
+  forest: "from-[#E7ECE4] via-[#A9B8A2] to-[#52604C]",
+  sky: "from-[#E8DDE2] via-[#B0929F] to-[#5B3548]",
+  lilac: "from-[#EBD9E1] via-[#C9A6B7] to-[#765264]",
 };
 
 export const avatarStyleFor = (photo: string) =>
-  avatarStyles[photo] || "from-[#e3ced6] via-[#bf97a9] to-[#7b505b]";
+  avatarStyles[photo] || "from-[#EBD9E1] via-[#C9A6B7] to-[#765264]";
 
 export const categoryMeta: Record<string, { emoji: string; tint: string; label: string }> = {
-  Food: { emoji: "☕", tint: "bg-[#f0d9d1] text-[#9e1f43]", label: "Food & coffee" },
-  Creative: { emoji: "◌", tint: "bg-[#f3dce0] text-[#bf2b54]", label: "Creative" },
-  Outdoors: { emoji: "↟", tint: "bg-[#ecebdc] text-[#5e654e]", label: "Outdoors" },
-  Books: { emoji: "▤", tint: "bg-[#eadbc0] text-[#623744]", label: "Books" },
-  Music: { emoji: "♫", tint: "bg-[#f0d9df] text-[#9e1f43]", label: "Music & comedy" },
-  Games: { emoji: "◈", tint: "bg-[#e5e0d2] text-[#4d2633]", label: "Games" },
-  Film: { emoji: "▷", tint: "bg-[#e7d7c9] text-[#623744]", label: "Film" },
+  Food: { emoji: "☕", tint: "bg-[#F1E5D7] text-[#A92C55]", label: "Food & coffee" },
+  Creative: { emoji: "◌", tint: "bg-[#F3DDE4] text-[#C43D68]", label: "Creative" },
+  Outdoors: { emoji: "↟", tint: "bg-[#E7ECE4] text-[#52604C]", label: "Outdoors" },
+  Books: { emoji: "▤", tint: "bg-[#F1E5D7] text-[#5B3548]", label: "Books" },
+  Music: { emoji: "♫", tint: "bg-[#F3D9E2] text-[#A92C55]", label: "Music & comedy" },
+  Games: { emoji: "◈", tint: "bg-[#EDE6DC] text-[#442434]", label: "Games" },
+  Film: { emoji: "▷", tint: "bg-[#E8DFD5] text-[#5B3548]", label: "Film" },
 };
 
 export const categoryMetaFor = (category: string) =>

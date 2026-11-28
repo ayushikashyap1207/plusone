@@ -57,7 +57,7 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
                   {plan.status === "completed" && <span className="rounded-full bg-white/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-ink-700">Completed</span>}
                 </div>
                 <h1 className="display-lg mt-5 max-w-[720px] text-balance">{plan.title}</h1>
-                <p className="mt-4 max-w-[650px] text-sm leading-7 text-ink-700">{plan.description}</p>
+                <p className="mt-4 max-w-[650px] text-[15px] leading-7 text-ink-700">{plan.description}</p>
               </div>
             </div>
 
@@ -65,14 +65,14 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
               <div className="flex items-start gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-paper-200 text-ink-700"><CalendarDays className="h-4 w-4" /></span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-500">When</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">When</p>
                   <p className="mt-1 text-sm font-bold">{formatDate(plan.starts_at)} · {formatTime(plan.starts_at)}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-paper-200 text-ink-700"><MapPin className="h-4 w-4" /></span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-500">Where</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Where</p>
                   <p className="mt-1 text-sm font-bold">{plan.venue}</p>
                   <p className="mt-0.5 text-[11px] text-ink-500">{plan.area}, {plan.city}</p>
                 </div>
@@ -80,14 +80,14 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
               <div className="flex items-start gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-paper-200 text-ink-700"><Wallet className="h-4 w-4" /></span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-500">Budget</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Budget</p>
                   <p className="mt-1 text-sm font-bold">{money(plan.budget)} per person</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-paper-200 text-ink-700"><Users className="h-4 w-4" /></span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-500">Format</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">Format</p>
                   <p className="mt-1 text-sm font-bold">1:1 plan</p>
                 </div>
               </div>
@@ -138,8 +138,8 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
                   const [label, ...rest] = prompt.split(":");
                   return (
                     <div key={prompt} className="rounded-2xl bg-paper-200/70 p-4">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-500">{label}</p>
-                      <p className="mt-2 text-xs leading-5 text-ink-700">{rest.join(":").trim()}</p>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-ink-500">{label}</p>
+                      <p className="mt-2 text-[13px] leading-6 text-ink-700">{rest.join(":").trim()}</p>
                     </div>
                   );
                 })}
@@ -166,13 +166,13 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
                           <p className="text-[10px] text-ink-500">{request.requester_age} · {request.requester_verified ? "Verified" : "Not verified"}</p>
                         </div>
                       </div>
-                      <p className="mt-3 text-xs leading-5 text-ink-600">“{request.note}”</p>
+                      <p className="mt-3 text-[13px] leading-6 text-ink-600">“{request.note}”</p>
                       <div className="mt-3"><RequestActions requestId={request.id} /></div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="mt-3 text-xs leading-5 text-ink-600">No requests yet. Plans with a clear activity and a specific time get more yeses.</p>
+                <p className="mt-3 text-[13px] leading-6 text-ink-600">No requests yet. Plans with a clear activity and a specific time get more yeses.</p>
               )}
               <Link href="/app/requests" className="btn-secondary btn-sm mt-4 w-full">View all requests</Link>
             </div>
@@ -182,7 +182,7 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
                 <p className="text-sm font-bold">{isAccepted ? "You’re matched" : "Join this plan"}</p>
                 <span className="pill text-[9px]">{formatDate(plan.starts_at)}</span>
               </div>
-              <p className="mt-2 text-xs leading-5 text-ink-600">
+              <p className="mt-2 text-[13px] leading-6 text-ink-600">
                 {isAccepted
                   ? "The host accepted. Sort the details in chat, then pass the safety gate before you meet."
                   : "A request is a small yes. The host sees your note and can accept or decline."}

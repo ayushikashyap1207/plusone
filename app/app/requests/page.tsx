@@ -78,7 +78,7 @@ export default async function RequestsPage() {
                       ? "bg-sage-100 text-sage-700"
                       : request.status === "declined"
                         ? "bg-paper-200 text-ink-500"
-                        : "bg-gold-100 text-[#7a5a1f]"
+                        : "bg-gold-100 text-[#7A5A43]"
                   }`}>
                     {request.status}
                   </span>

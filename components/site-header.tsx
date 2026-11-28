@@ -11,6 +11,9 @@ export function SiteHeader() {
           <a href="#how-it-works" className="transition hover:text-ink-950">
             How it works
           </a>
+          <a href="#ai" className="transition hover:text-ink-950">
+            AI
+          </a>
           <a href="#safety" className="transition hover:text-ink-950">
             Safety
           </a>

@@ -13,7 +13,7 @@ export function VerifyRequestButton({ status }: { status: string }) {
   }
 
   if (status === "pending") {
-    return <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-3 py-1.5 text-[10px] font-bold text-[#7a5a1f]"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Verification pending</span>;
+    return <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-3 py-1.5 text-[10px] font-bold text-[#7A5A43]"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Verification pending</span>;
   }
 
   async function requestVerification() {

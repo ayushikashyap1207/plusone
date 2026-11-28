@@ -39,7 +39,7 @@ export default async function GameRoundPage({ params }: { params: Promise<{ id: 
 
       {session.waiting && !session.complete && (
         <div className="card mt-7 flex flex-col items-center px-6 py-16 text-center">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-100 text-[#7a5a1f]"><Clock3 className="h-6 w-6" /></span>
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-100 text-[#7A5A43]"><Clock3 className="h-6 w-6" /></span>
           <h2 className="mt-5 display-md">Your guesses are in.</h2>
           <p className="mt-2 max-w-md text-sm leading-6 text-ink-600">
             Waiting for {session.otherName} to finish their five guesses. Switch to their demo account to complete the round, or check back later.

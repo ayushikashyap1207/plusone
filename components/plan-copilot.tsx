@@ -68,10 +68,10 @@ export function PlanCopilot({
           <Sparkles className="h-4 w-4 text-coral-600" />
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-ink-600">Plan Copilot</p>
-            <p className="text-[9px] font-bold uppercase tracking-[0.1em] text-ink-400">AI-assisted · you choose</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-ink-400">AI-assisted · you choose</p>
           </div>
         </div>
-        <span className="rounded-full bg-white px-2.5 py-1 text-[9px] font-bold text-ink-500">Beta</span>
+        <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-ink-500">Beta</span>
       </div>
 
       <p className="mt-2 text-xs leading-5 text-ink-600">
@@ -107,7 +107,7 @@ export function PlanCopilot({
       </div>
 
       {error ? (
-        <div className="mt-3 flex gap-2 rounded-xl bg-coral-500/10 p-3 text-[10px] leading-4 text-coral-600">
+        <div className="mt-3 flex gap-2 rounded-xl bg-coral-500/10 p-3 text-[11px] leading-5 text-coral-600">
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {error}
         </div>
@@ -123,7 +123,7 @@ export function PlanCopilot({
 
       {result && !pending ? (
         <div className="mt-4">
-          <div className="flex items-center justify-between text-[9px] font-semibold text-ink-500">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-ink-500">
             <span>{providerLabel(result.provider, result.fallback)}</span>
             <span>{(result.latencyMs / 1000).toFixed(1)}s</span>
           </div>
@@ -138,25 +138,25 @@ export function PlanCopilot({
                 <div className="relative h-16 overflow-hidden bg-paper-200">
                   <img src={dateTypeImage(idea.category)} alt="" className="h-full w-full object-cover" loading="lazy" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink-950/30 to-transparent" />
-                  <span className="absolute bottom-2 left-2 rounded-full bg-paper-50/90 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-ink-800">
+                  <span className="absolute bottom-2 left-2 rounded-full bg-paper-50/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.08em] text-ink-800">
                     {idea.category}
                   </span>
                 </div>
                 <div className="p-3">
-                  <p className="text-[11px] font-bold leading-4">{idea.title}</p>
-                  <p className="mt-1 line-clamp-2 text-[9px] leading-4 text-ink-500">{idea.why}</p>
-                  <div className="mt-1.5 flex items-center justify-between text-[9px] font-semibold text-ink-500">
+                  <p className="text-[12px] font-bold leading-5">{idea.title}</p>
+                  <p className="mt-1 line-clamp-2 text-[10px] leading-5 text-ink-500">{idea.why}</p>
+                  <div className="mt-1.5 flex items-center justify-between text-[10px] font-semibold text-ink-500">
                     <span>{idea.venue} · {idea.area}</span>
                     <span>{idea.budget ? `₹${idea.budget}` : "Free"}</span>
                   </div>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[9px] font-bold text-coral-600">
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold text-coral-600">
                     <Check className="h-3 w-3" /> Use this plan
                   </span>
                 </div>
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[9px] leading-4 text-ink-500">AI suggestions are validated against the venue catalogue. You still edit and publish the plan.</p>
+          <p className="mt-2 text-[10px] leading-5 text-ink-500">AI suggestions are validated against the venue catalogue. You still edit and publish the plan.</p>
         </div>
       ) : null}
     </div>

@@ -198,7 +198,7 @@ export function CreatePlanForm({
               type="checkbox"
               checked={form.isPublic}
               onChange={(event) => setForm((current) => ({ ...current, isPublic: event.target.checked }))}
-              className="mt-0.5 h-4 w-4 accent-[#4b6b54]"
+              className="mt-0.5 h-4 w-4 accent-[#71816A]"
             />
             <span>
               <span className="block text-xs font-bold text-sage-700">This is a public place</span>

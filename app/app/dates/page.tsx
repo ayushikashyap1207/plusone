@@ -44,7 +44,7 @@ export default async function DatesPage() {
                 </p>
                 <p className="mt-1 text-[10px] font-semibold text-ink-500">with {date.other_name}</p>
               </div>
-              <span className={`hidden rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] sm:block ${date.safety_complete ? "bg-sage-100 text-sage-700" : "bg-gold-100 text-[#7a5a1f]"}`}>
+              <span className={`hidden rounded-full px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] sm:block ${date.safety_complete ? "bg-sage-100 text-sage-700" : "bg-gold-100 text-[#7A5A43]"}`}>
                 {date.safety_complete ? <span className="inline-flex items-center gap-1"><Check className="h-3 w-3" /> Gate complete</span> : "Gate open"}
               </span>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-400 transition group-hover:text-coral-600" />

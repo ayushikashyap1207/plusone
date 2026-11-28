@@ -95,7 +95,7 @@ export default async function PlayPage({
                       {complete ? "Reveal ready" : waiting ? "Waiting for their guesses" : "Your turn to guess"}
                     </p>
                   </div>
-                  <span className={`rounded-full px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em] ${complete ? "bg-sage-100 text-sage-700" : waiting ? "bg-gold-100 text-[#7a5a1f]" : "bg-coral-500/10 text-coral-600"}`}>
+                  <span className={`rounded-full px-2 py-1 text-[9px] font-bold uppercase tracking-[0.08em] ${complete ? "bg-sage-100 text-sage-700" : waiting ? "bg-gold-100 text-[#7A5A43]" : "bg-coral-500/10 text-coral-600"}`}>
                     {complete ? "Reveal" : waiting ? "Waiting" : "Play"}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-ink-400 transition group-hover:text-coral-600" />

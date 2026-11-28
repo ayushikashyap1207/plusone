@@ -135,7 +135,7 @@ export function ChatPanel({
             <Avatar name={otherName} photo={otherPhoto} size="md" verified={otherVerified} />
             <div className="min-w-0">
               <p className="truncate text-sm font-bold">{otherName}</p>
-              <p className="mt-0.5 flex items-center gap-1 text-[10px] text-ink-500">
+              <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-500">
                 <LockKeyhole className="h-3 w-3" /> Private conversation
                 <span className="mx-1 text-ink-300">·</span>
                 <RefreshCw className="h-3 w-3 text-ink-400" />
@@ -155,8 +155,8 @@ export function ChatPanel({
 
           {showSafetyWarning && (
             <div className="mx-auto mb-5 max-w-xl rounded-2xl border border-gold-300 bg-gold-100 p-4">
-              <p className="flex items-center gap-2 text-xs font-bold text-[#7a5a1f]"><ShieldAlert className="h-4 w-4" /> Safety coach</p>
-              <p className="mt-1.5 text-[11px] leading-5 text-[#7a5a1f]/80">
+              <p className="flex items-center gap-2 text-xs font-bold text-[#7A5A43]"><ShieldAlert className="h-4 w-4" /> Safety coach</p>
+              <p className="mt-1.5 text-[11px] leading-5 text-[#7A5A43]/80">
                 Something here mentions private information or money. Do not share an OTP, bank details, your home address, or a phone number before you are ready. You can report this conversation.
               </p>
             </div>
@@ -174,7 +174,7 @@ export function ChatPanel({
                 return (
                   <div key={message.id} className={cn("flex", own ? "justify-end" : "justify-start")}>
                     <div className={cn(
-                      "max-w-[82%] rounded-2xl px-4 py-3 text-[13px] leading-5",
+                      "max-w-[82%] rounded-2xl px-4 py-3 text-[14px] leading-6",
                       own ? "rounded-br-md bg-ink-950 text-paper-50" : "rounded-bl-md border border-ink-950/10 bg-white text-ink-800",
                     )}>
                       <p>{message.body}</p>
@@ -202,14 +202,14 @@ export function ChatPanel({
               {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
             </button>
           </form>
-          <p className="mt-2 text-center text-[9px] text-ink-500">No unsolicited photos. Report anything that feels off. The trust desk can review this conversation.</p>
+          <p className="mt-2 text-center text-[10px] text-ink-500">No unsolicited photos. Report anything that feels off. The trust desk can review this conversation.</p>
         </div>
       </section>
 
       <aside className="space-y-4">
         <div className="rounded-[26px] border border-ink-950/10 bg-ink-950 p-5 text-paper-50">
           <p className="flex items-center gap-2 text-xs font-bold"><ShieldCheck className="h-4 w-4 text-sage-300" /> Ready to meet?</p>
-          <p className="mt-2 text-[11px] leading-5 text-paper-200/65">
+          <p className="mt-2 text-[12px] leading-6 text-paper-200/65">
             The safety gate checks verification, a public venue, a guardian, and mutual confirmation before the date is locked.
           </p>
           {dateId ? (
@@ -224,7 +224,7 @@ export function ChatPanel({
 
         <div className="rounded-[26px] border border-ink-950/10 bg-paper-200/70 p-5">
           <p className="text-xs font-bold">Keep it human</p>
-          <div className="mt-3 grid gap-2 text-[11px] leading-5 text-ink-600">
+          <div className="mt-3 grid gap-2 text-[12px] leading-6 text-ink-600">
             <span>Don’t share an OTP, bank details, or your home address.</span>
             <span>Don’t let anyone rush you into a meeting.</span>
             <span>You can leave this chat at any time.</span>

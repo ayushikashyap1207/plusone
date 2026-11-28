@@ -131,7 +131,7 @@ export function SafetyGate({
               <p className="kicker">The safety gate</p>
               <h2 className="display-md mt-2">Four checks. No shortcut.</h2>
             </div>
-            <span className={cn("rounded-full px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.08em]", complete ? "bg-sage-100 text-sage-700" : "bg-gold-100 text-[#7a5a1f]")}>
+            <span className={cn("rounded-full px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.08em]", complete ? "bg-sage-100 text-sage-700" : "bg-gold-100 text-[#7A5A43]")}>
               {complete ? "Complete" : "In progress"}
             </span>
           </div>

@@ -43,7 +43,7 @@ export function GameDeck({ initialAnswers = {} }: { initialAnswers?: Record<stri
 
   return (
     <div className="mx-auto max-w-[760px]">
-      <div className="mb-4 flex items-center justify-between text-[11px] font-bold text-ink-500">
+      <div className="mb-4 flex items-center justify-between text-[12px] font-bold text-ink-500">
         <span>Same Page deck</span>
         <span>{answered}/{GAME_QUESTIONS.length} answered</span>
       </div>
@@ -55,7 +55,7 @@ export function GameDeck({ initialAnswers = {} }: { initialAnswers?: Record<stri
         <div className="border-b border-ink-950/10 p-5 sm:p-8">
           <p className="kicker">Card {index + 1} of {GAME_QUESTIONS.length}</p>
           <h2 className="display-md mt-3">{question.prompt}</h2>
-          <p className="mt-2 text-sm leading-6 text-ink-600">{question.helper}</p>
+          <p className="mt-2 text-[15px] leading-6 text-ink-600">{question.helper}</p>
         </div>
 
         <div className="grid gap-3 p-5 sm:grid-cols-2 sm:p-8">
@@ -74,7 +74,7 @@ export function GameDeck({ initialAnswers = {} }: { initialAnswers?: Record<stri
                 )}
               >
                 <span className="text-2xl">{option.emoji}</span>
-                <span className="flex-1 text-sm font-bold">{option.label}</span>
+                <span className="flex-1 text-[15px] font-bold">{option.label}</span>
                 <span className={cn("flex h-6 w-6 items-center justify-center rounded-full border", selected ? "border-coral-500 bg-coral-500 text-white" : "border-ink-950/15")}>
                   {selected ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
                 </span>
@@ -112,7 +112,7 @@ export function GameDeck({ initialAnswers = {} }: { initialAnswers?: Record<stri
       </div>
 
       {error ? <p className="mt-3 rounded-xl bg-coral-500/10 px-3 py-2 text-xs font-semibold text-coral-600">{error}</p> : null}
-      <p className="mt-4 text-center text-[10px] leading-5 text-ink-500">
+      <p className="mt-4 text-center text-[11px] leading-5 text-ink-500">
         There are no right answers. This is a low-stakes way to find a better first plan, not a personality test.
       </p>
     </div>

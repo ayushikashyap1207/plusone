@@ -141,11 +141,21 @@ It returns:
 
 ## Visual system
 
-The interface uses the supplied palette:
+The interface uses the **Modern Romantic** palette:
 
-- **Grapefruit** `#da6c81`
-- **Vanilla** `#f5e9d0`
-- **Raspberry** `#bf2b54`
+- **Deep Wine** `#24121C`
+- **Warm Ivory** `#F8F1E7`
+- **Berry Pink** `#C43D68`
+- **Soft Blush** `#E8B9C5`
+- **Muted Sand** `#D9CBB9`
+- **Sage Green** `#71816A`
+
+Typography:
+
+- **Fraunces** for display and editorial headings
+- **Manrope** for body, navigation, forms, and interface text
+
+The background uses a subtle, low-opacity heart pattern in the brand palette.
 
 Date cards and date plans use one of seven category covers in `public/date-types/`:
 
@@ -232,6 +242,8 @@ lib/                 db, seed, auth, queries, rate limits, game logic
 data/                local libSQL database (ignored by git)
 public/              icon
 Dockerfile           optional container deployment
+deliverables/        product walkthrough PPTX + PDF
+deck-assets/         screenshots used in the deck
 ```
 
 ## Current limitations
