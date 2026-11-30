@@ -1,3 +1,13 @@
+---
+title: PlusOne AI
+emoji: 💘
+colorFrom: pink
+colorTo: red
+sdk: docker
+app_port: 8000
+pinned: false
+---
+
 # PlusOne AI Service
 
 A standalone Python service for PlusOne's AI layer.
@@ -26,6 +36,25 @@ AI_SERVICE_TOKEN=
 ```
 
 If the service is unavailable, the Next.js app uses its existing TypeScript Plan Copilot and regex safety fallback.
+
+## Deploy as a Hugging Face Docker Space
+
+The folder is ready to run as a Docker Space:
+
+1. Create a new Space at huggingface.co/new-space and choose **Docker**.
+2. Push this `ai-service/` folder to the Space repository.
+3. Add a Space secret named `AI_SERVICE_TOKEN` with a long random value.
+4. Copy the Space URL (for example `https://your-name-plusone-ai.hf.space`).
+5. In Vercel, set:
+
+```env
+AI_SERVICE_URL=https://your-name-plusone-ai.hf.space
+AI_SERVICE_TOKEN=the-same-random-value
+```
+
+The Space builds from the included `Dockerfile`. The first request downloads the embedding and reranker models, so expect a slow cold start.
+
+The free CPU tier is enough for this demo catalogue. It is not sized for production traffic.
 
 ## Endpoints
 

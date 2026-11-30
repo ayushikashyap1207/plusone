@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlusOne — Project Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 17mm 16mm 18mm; }
+* { box-sizing: border-box; }
+html { background: #EFE3D3; }
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #2B141D;
+  background: #FFF9EF;
+  font-size: 9.55pt;
+  line-height: 1.62;
+  margin: 0;
+}
+main { max-width: 860px; margin: 0 auto; padding: 34px 42px 48px; }
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', Georgia, serif;
+  color: #2B141D;
+  letter-spacing: -0.018em;
+  line-height: 1.12;
+}
+h1 { font-size: 30pt; margin: 0 0 10px; }
+h1 + p { font-size: 13pt; color: #BF2B54; font-weight: 700; letter-spacing: 0.01em; margin: 0 0 26px; }
+h2 {
+  font-size: 18.5pt;
+  margin: 30px 0 10px;
+  padding-top: 15px;
+  border-top: 1px solid #DDCBB6;
+  break-after: avoid;
+}
+h3 { font-size: 12.2pt; margin: 19px 0 7px; break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 14px 0 5px; break-after: avoid; }
+p { margin: 6px 0; }
+a { color: #BF2B54; text-decoration: none; }
+strong { color: #2B141D; }
+em { color: #765264; }
+code {
+  font-family: 'SFMono-Regular', Menlo, monospace;
+  background: #F3E6D6;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 8.1pt;
+  color: #6E2439;
+}
+pre {
+  background: #24121C;
+  color: #FFF6E9;
+  padding: 13px 15px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 7.7pt;
+  line-height: 1.5;
+  break-inside: avoid;
+  border-left: 4px solid #BF2B54;
+}
+pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0 14px;
+  font-size: 7.9pt;
+  break-inside: avoid;
+  background: #FFFDF8;
+}
+th, td {
+  border: 1px solid #DDCBB6;
+  padding: 6px 7px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #F3E3D3; font-weight: 800; color: #4D2633; }
+tr:nth-child(even) td { background: #FBF4EA; }
+blockquote {
+  border-left: 3px solid #BF2B54;
+  margin: 12px 0;
+  padding: 8px 14px;
+  background: #F7E9DA;
+  color: #4D2633;
+}
+hr { border: 0; border-top: 1px solid #DDCBB6; margin: 24px 0; }
+ul, ol { padding-left: 19px; margin: 7px 0; }
+li { margin: 3px 0; }
+img { max-width: 100%; height: auto; border-radius: 8px; }
+@media print {
+  html, body { background: #FFF9EF; }
+  main { padding: 0; max-width: none; }
+  h2 { break-after: avoid; }
+  table, pre, blockquote { break-inside: avoid; }
+}
+</style>
+</head>
+<body><main>
+<div style="padding:14px 0 8px;">
+  <div style="font-size:8pt;letter-spacing:.16em;font-weight:800;color:#BF2B54;text-transform:uppercase;">Product &amp; Engineering Documentation</div>
+</div>
+<h1 id="plusone-project-documentation">PlusOne — Project Documentation</h1>
+<p><strong>Don't swipe. Do something.</strong></p>
+<p>PlusOne is a plan-first dating product for early-career India. Instead of starting with a face and a chat, it starts with a real plan: a public place, a specific time, a budget, and a reason to leave home. AI helps people create and choose plans, a safety layer governs the transition from chat to meeting, and an evaluation console makes the AI quality visible.</p>
+<hr />
+<h2 id="1-executive-summary">1. Executive summary</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product</strong></td>
+<td>Plan-first dating with AI-assisted planning, safety intelligence, and a measurable quality layer</td>
+</tr>
+<tr>
+<td><strong>Primary user</strong></td>
+<td>22–30 year olds who moved to a new city for their first job and want to meet people without another swipe feed</td>
+</tr>
+<tr>
+<td><strong>Core loop</strong></td>
+<td>Discover a plan → request to join → chat → pass the safety gate → meet → check in → leave private feedback</td>
+</tr>
+<tr>
+<td><strong>AI layer</strong></td>
+<td>Hybrid retrieval, cross-encoder reranking, preference memory, LLM plan generation, safety classification</td>
+</tr>
+<tr>
+<td><strong>Application stack</strong></td>
+<td>Next.js 15, React 19, TypeScript, Tailwind CSS, Turso/libSQL, Vercel</td>
+</tr>
+<tr>
+<td><strong>AI stack</strong></td>
+<td>Python, FastAPI, BM25, BGE-small embeddings, RRF, cross-encoder, TF-IDF + logistic regression</td>
+</tr>
+<tr>
+<td><strong>Public demo</strong></td>
+<td><code>/demo</code> resets the Aarav/Meera/Admin story and logs a visitor in without setup</td>
+</tr>
+<tr>
+<td><strong>Admin surface</strong></td>
+<td><code>/admin/ai</code> shows retrieval, safety, venue validity, latency, and model-comparison metrics</td>
+</tr>
+</tbody>
+</table>
+<p>The product is deliberately narrow. It does not try to be a social network, a payments product, or a general-purpose chatbot. It does one loop well, keeps trust decisions deterministic where possible, and uses AI as a bounded planning and assistance layer.</p>
+<hr />
+<h2 id="2-the-problem-and-the-product-thesis">2. The problem and the product thesis</h2>
+<h3 id="the-problem">The problem</h3>
+<p>Most dating products optimise for matching. They give people a stack of faces, a chat box, and very little help with the part that actually causes anxiety:</p>
+<ul>
+<li>What do we do?</li>
+<li>Where do we meet?</li>
+<li>How much will it cost?</li>
+<li>Is this place public and easy to leave?</li>
+<li>How do I know the other person is who they say they are?</li>
+<li>What happens if the conversation turns unsafe?</li>
+</ul>
+<p>For someone who has just moved to a new city, the app can create more work than it removes. Safety is usually bolted on after the fact, and the burden of risk management falls disproportionately on women.</p>
+<h3 id="the-insight">The insight</h3>
+<p><strong>The date is the product. AI is the planning layer.</strong></p>
+<p>A concrete plan lowers the pressure of a first meeting. It gives the conversation a job, makes the venue public by default, and creates a natural checkpoint before anyone meets. If the plan is good, the match has something to react to. If the plan is bad, the user can see that before spending an evening on it.</p>
+<h3 id="product-principles">Product principles</h3>
+<ol>
+<li><strong>Plan before match.</strong> The feed is built around things worth leaving home for, not a stack of profiles.</li>
+<li><strong>Safety is infrastructure.</strong> Verification, public venues, guardian links, check-in, reporting, and mutual confirmation are part of the flow, not a settings page.</li>
+<li><strong>AI is bounded.</strong> AI can suggest, retrieve, rewrite, and classify. It cannot invent a venue, bypass validation, or make the final safety decision.</li>
+<li><strong>Measure the machine.</strong> Every AI surface should be explainable, testable, and safe to fail.</li>
+<li><strong>Free-tier honesty.</strong> The demo runs on a zero-cost stack. The product does not claim production-scale safety or moderation.</li>
+</ol>
+<hr />
+<h2 id="3-what-the-product-does">3. What the product does</h2>
+<h3 id="31-discover">3.1 Discover</h3>
+<p>The authenticated home feed shows real plans near the user: category, public venue, neighbourhood, budget, date, host, and a short reason for the plan. Users can filter by category, budget, and search text.</p>
+<p>Why: a plan-first feed changes the first question from “Do I like this photo?” to “Would I actually do this?”</p>
+<h3 id="32-create-a-plan">3.2 Create a plan</h3>
+<p>A user publishes:</p>
+<ul>
+<li>a specific plan title and description</li>
+<li>a category</li>
+<li>a budget per person</li>
+<li>a public venue and neighbourhood</li>
+<li>a day and time</li>
+<li>the reason the plan is worth doing</li>
+<li>a confirmation that the venue is public</li>
+</ul>
+<p>The server validates the input and requires the public-place acknowledgement. The venue and safety details are shared only after a request is accepted.</p>
+<h3 id="33-ai-plan-copilot">3.3 AI Plan Copilot</h3>
+<p>The user describes a mood, budget, and neighbourhood. The Copilot returns three public plan ideas. The user chooses one, then edits and publishes it themselves.</p>
+<p>The Copilot is not allowed to publish. It is a planning assistant, not an autonomous host. Every suggestion is validated against the curated venue catalogue, and the user remains the author of the final plan.</p>
+<h3 id="34-requests">3.4 Requests</h3>
+<p>A request is a short note, not an application. The host can accept or decline. Accepted requests unlock the conversation and the plan details.</p>
+<h3 id="35-chat">3.5 Chat</h3>
+<p>Chat exists to sort out the plan, not to become a pen-pal thread. Messages are persisted in the database and the client polls every three seconds. The chat surface includes a safety coach that detects OTP requests, payment scams, address requests, off-platform pressure, coercion, and harassment.</p>
+<h3 id="36-the-safety-gate">3.6 The safety gate</h3>
+<p>Both people must complete the same server-enforced checks before a date is confirmed:</p>
+<ol>
+<li>Both accounts are verified.</li>
+<li>The venue is public.</li>
+<li>A guardian contact has been added.</li>
+<li>Both people confirm the date.</li>
+</ol>
+<p>No single client action can bypass the gate. The server checks the state of the date and both participants.</p>
+<h3 id="37-guardian-view">3.7 Guardian view</h3>
+<p>A trusted contact opens a read-only, tokenized page with the plan, venue, people, and check-in state. The link is copy-only in this version; no real email is sent.</p>
+<h3 id="38-dates-check-in-and-feedback">3.8 Dates, check-in, and feedback</h3>
+<p>Confirmed dates have a place and time. Users can check in at the venue and leave private feedback after the date. Positive and negative feedback becomes preference memory for future AI planning.</p>
+<h3 id="39-same-page-game">3.9 Same Page game</h3>
+<p>Two people answer five low-stakes questions, guess each other's answers, and get a reveal with a compatibility score and shared plan ideas. The game is a conversation opener, not a personality test.</p>
+<h3 id="310-trust-desk">3.10 Trust desk</h3>
+<p>Admins can review verification requests, reports, users, and plan moderation. High-risk safety signals are routed to human review rather than auto-punished.</p>
+<h3 id="311-ai-quality-console">3.11 AI Quality Console</h3>
+<p><code>/admin/ai</code> is an admin-only evaluation page. It shows:</p>
+<ul>
+<li>hybrid retrieval vs BM25-only retrieval</li>
+<li>Hit@3 and MRR</li>
+<li>safety precision, recall, and F1</li>
+<li>per-label safety performance</li>
+<li>venue validity, public-venue compliance, budget adherence, and schema validity</li>
+<li>retrieval latency</li>
+<li>the model/index version and evaluation date</li>
+</ul>
+<p>The page reads a committed evaluation file, so the numbers are real measurements from the evaluation set rather than decorative dashboard values.</p>
+<h3 id="312-public-demo">3.12 Public demo</h3>
+<p><code>/demo</code> resets the shared demo database to a clean Aarav/Meera/Admin starting point, then logs the visitor in. The demo is intentionally resettable so anyone can follow the same story:</p>
+<ol>
+<li>Aarav finds Meera's pottery plan and sends a request.</li>
+<li>Meera accepts and opens the chat.</li>
+<li>They pass the safety gate and add a guardian.</li>
+<li>Aarav checks in and leaves feedback.</li>
+<li>The visitor can try Plan Copilot, Same Page, and the trust desk.</li>
+</ol>
+<hr />
+<h2 id="4-technology-stack-and-why">4. Technology stack and why</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Why this choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Framework</strong></td>
+<td>Next.js 15 App Router</td>
+<td>One deployable codebase for the landing page, authenticated product, API routes, admin, and public guardian views. Server Components keep data reads close to the database; Route Handlers keep writes and auth checks explicit.</td>
+</tr>
+<tr>
+<td><strong>UI runtime</strong></td>
+<td>React 19</td>
+<td>The product is interaction-heavy: chat polling, the Same Page game, date gates, and the Copilot. React keeps those flows componentised.</td>
+</tr>
+<tr>
+<td><strong>Language</strong></td>
+<td>TypeScript</td>
+<td>The product has many cross-cutting states: users, plans, requests, dates, safety checks, and AI responses. Types catch contract mistakes before deploy.</td>
+</tr>
+<tr>
+<td><strong>Styling</strong></td>
+<td>Tailwind CSS 3.4</td>
+<td>A small design system can be expressed as reusable utility classes and components without a heavy UI dependency.</td>
+</tr>
+<tr>
+<td><strong>Typography</strong></td>
+<td>Fraunces + Manrope</td>
+<td>Fraunces gives the product an editorial, romantic voice; Manrope keeps forms, budgets, and safety labels readable. The pairing is the core of the “Modern Romantic” identity.</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>Turso / libSQL</td>
+<td>SQLite semantics and a simple SQL data model, but with remote persistence that works across Vercel serverless instances. Local development can use a plain libSQL file.</td>
+</tr>
+<tr>
+<td><strong>Auth</strong></td>
+<td>Custom HMAC session cookie + bcrypt</td>
+<td>No external auth vendor, no per-user cost, and a flow that is easy to audit. The session is an HttpOnly, SameSite cookie signed with <code>AUTH_SECRET</code>.</td>
+</tr>
+<tr>
+<td><strong>Validation</strong></td>
+<td>Zod</td>
+<td>Every external boundary — signup, plans, requests, messages, reports, AI output — is parsed and rejected with a clear error before it reaches the database.</td>
+</tr>
+<tr>
+<td><strong>AI provider</strong></td>
+<td>Pollinations by default; OpenAI or Groq optional</td>
+<td>The demo needs a working AI path without a paid key. The provider is isolated behind one function so a paid model can be enabled with an environment variable.</td>
+</tr>
+<tr>
+<td><strong>Recommendation</strong></td>
+<td>BM25 + BGE-small embeddings + RRF + cross-encoder</td>
+<td>Lexical retrieval is strong for exact plan vocabulary; dense retrieval handles paraphrases; RRF fuses both; a cross-encoder reranks the top candidates for relevance.</td>
+</tr>
+<tr>
+<td><strong>Safety NLP</strong></td>
+<td>TF-IDF + logistic regression + contextual rules</td>
+<td>A transparent baseline that runs on CPU, returns probabilities, and is easy to evaluate. Rules cover high-precision patterns such as OTP and payment requests.</td>
+</tr>
+<tr>
+<td><strong>AI service</strong></td>
+<td>Python + FastAPI</td>
+<td>The retrieval and evaluation ecosystem lives in Python. A separate service keeps model loading and inference out of the Next.js request path and gives the product a graceful fallback if the service is offline.</td>
+</tr>
+<tr>
+<td><strong>Chat</strong></td>
+<td>Persisted messages + 3-second polling</td>
+<td>Simple, reliable, and free-tier friendly. No Pusher or WebSocket service to operate.</td>
+</tr>
+<tr>
+<td><strong>Deployment</strong></td>
+<td>Vercel + Turso</td>
+<td>The app deploys as a standard Next.js project; the database is remote and serverless-safe. The AI service can run separately on a Docker host such as Hugging Face Spaces.</td>
+</tr>
+<tr>
+<td><strong>Local fallback</strong></td>
+<td>libSQL file database</td>
+<td>The demo can run with zero cloud setup. <code>data/plusone.db</code> is used when <code>TURSO_DATABASE_URL</code> is empty.</td>
+</tr>
+<tr>
+<td><strong>Quality</strong></td>
+<td>Build checks, API smoke tests, manual two-user flow, offline AI evaluation</td>
+<td>The product is validated at the build, API, UI, and model levels.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="why-not-a-single-all-in-next-ai-layer">Why not a single all-in-Next AI layer?</h3>
+<p>The TypeScript Plan Copilot remains as a fallback, but the full AI layer lives in Python because:</p>
+<ul>
+<li>the retrieval stack (BM25, embeddings, cross-encoder) is mature in Python;</li>
+<li>model loading is expensive and should not compete with page rendering;</li>
+<li>the AI service can fail independently without taking down auth, plans, chat, or safety;</li>
+<li>evaluation can run offline against a committed dataset.</li>
+</ul>
+<h3 id="why-no-pusher-or-resend">Why no Pusher or Resend?</h3>
+<p>Both add paid or account-bound dependencies for features the demo does not need:</p>
+<ul>
+<li>chat uses authenticated polling every three seconds;</li>
+<li>guardian links are copy-only and do not send email.</li>
+</ul>
+<p>Removing them keeps the stack free-tier and makes the local demo reproducible.</p>
+<h3 id="why-ai-does-not-own-the-safety-gate">Why AI does not own the safety gate</h3>
+<p>The safety gate is deterministic on purpose. Verification, public venue, guardian, and mutual confirmation are database checks. AI can warn, classify, and prioritise a human review, but it cannot confirm a date or punish a user on its own.</p>
+<hr />
+<h2 id="5-system-architecture">5. System architecture</h2>
+<pre><code class="language-text">┌──────────────────────────────────────────────────────────────┐
+│ Browser                                                      │
+│ Landing · Demo · Auth · Discover · Plan · Chat · Dates       │
+│ Same Page · Guardian · Admin                                 │
+└───────────────────────────┬──────────────────────────────────┘
+                            │ HTTPS
+┌───────────────────────────▼──────────────────────────────────┐
+│ Next.js 15 on Vercel                                         │
+│                                                              │
+│  Server Components ──► lib/queries.ts ──► Turso / libSQL     │
+│  Route Handlers   ──► auth + Zod + rate limits               │
+│  Safety gate      ──► deterministic server checks            │
+│  Admin            ──► trust desk + AI quality console        │
+└───────────────┬──────────────────────────────┬───────────────┘
+                │                              │
+                │ optional AI calls            │ public token
+┌───────────────▼──────────────────┐   ┌───────▼───────────────┐
+│ Python FastAPI AI service        │   │ Guardian read-only     │
+│                                  │   │ date view              │
+│  /plan                           │   └───────────────────────┘
+│    BM25 + BGE + RRF              │
+│    cross-encoder rerank          │
+│    LLM generation + validation   │
+│                                  │
+│  /safety/classify                │
+│    TF-IDF + logistic regression  │
+│    contextual risk rules         │
+│                                  │
+│  /metrics                        │
+│    committed evaluation results  │
+└───────────────┬──────────────────┘
+                │
+┌───────────────▼──────────────────┐
+│ Pollinations / OpenAI / Groq      │
+│ optional LLM provider             │
+└──────────────────────────────────┘
+</code></pre>
+<h3 id="request-lifecycle">Request lifecycle</h3>
+<ul>
+<li><strong>Reads:</strong> Server Components call query functions and render data on the server.</li>
+<li><strong>Writes:</strong> Route Handlers authenticate the session, validate the payload with Zod, enforce rate limits, and write to Turso.</li>
+<li><strong>AI planning:</strong> <code>/api/ai/plan</code> authenticates the user, applies a rate limit, gathers recent preference categories, calls the Python service, and falls back to the TypeScript Copilot if the service is unavailable.</li>
+<li><strong>Safety classification:</strong> <code>/api/ai/safety</code> adds account context and calls the Python classifier. The chat UI shows an explainable warning; the regex coach remains as a fallback.</li>
+<li><strong>Chat:</strong> The client polls the authenticated messages endpoint every three seconds.</li>
+<li><strong>Guardian:</strong> A tokenized public route reads a limited date view without a login.</li>
+</ul>
+<hr />
+<h2 id="6-ai-recommendation-system">6. AI recommendation system</h2>
+<h3 id="61-pipeline">6.1 Pipeline</h3>
+<ol>
+<li><strong>Query understanding</strong> — the user's prompt, area, budget, and learned category preferences.</li>
+<li><strong>Lexical retrieval</strong> — BM25 over a curated catalogue of public date plans.</li>
+<li><strong>Dense retrieval</strong> — BGE-small embeddings (<code>BAAI/bge-small-en-v1.5</code>) with cosine similarity.</li>
+<li><strong>Fusion</strong> — Reciprocal Rank Fusion combines the lexical and dense rankings.</li>
+<li><strong>Reranking</strong> — a cross-encoder (<code>cross-encoder/ms-marco-MiniLM-L-6-v2</code>) scores the top candidates against the query.</li>
+<li><strong>Preference boost</strong> — recent positive categories are boosted; negative feedback is subtracted.</li>
+<li><strong>Budget and area checks</strong> — plans outside the budget are filtered when enough alternatives remain.</li>
+<li><strong>LLM generation</strong> — the model may only use candidate IDs and must return structured JSON.</li>
+<li><strong>Validation</strong> — the server checks the venue, area, budget, duration, and schema before returning plans.</li>
+<li><strong>Fallback</strong> — if the provider or service fails, curated candidates are returned as plans.</li>
+</ol>
+<h3 id="62-preference-memory">6.2 Preference memory</h3>
+<p>Next.js records preference events in <code>preference_events</code> when a user:</p>
+<ul>
+<li>selects an AI-generated plan;</li>
+<li>creates a plan;</li>
+<li>requests a plan;</li>
+<li>leaves positive or negative date feedback.</li>
+</ul>
+<p>The AI route aggregates recent categories over a 90-day window. Negative feedback subtracts from the category score, so the profile can move away from plans that did not work.</p>
+<h3 id="63-guardrails">6.3 Guardrails</h3>
+<ul>
+<li>The prompt is length-limited and checked for meaning.</li>
+<li>The LLM sees only curated candidate IDs.</li>
+<li>Venue, area, price, and duration come from the catalogue, not from the model.</li>
+<li>The output must match the expected JSON shape.</li>
+<li>Unsafe or malformed plans are discarded.</li>
+<li>The TypeScript Copilot remains available if the Python service is offline.</li>
+</ul>
+<hr />
+<h2 id="7-safety-intelligence">7. Safety intelligence</h2>
+<h3 id="71-labels">7.1 Labels</h3>
+<p>The classifier detects:</p>
+<ul>
+<li>safe</li>
+<li>OTP request</li>
+<li>payment scam</li>
+<li>address request</li>
+<li>harassment</li>
+<li>off-platform request</li>
+<li>coercion</li>
+</ul>
+<h3 id="72-model-and-rules">7.2 Model and rules</h3>
+<p>The baseline is TF-IDF + logistic regression trained on synthetic examples. A rule layer covers high-precision patterns such as verification codes, money transfers, home addresses, off-platform numbers, coercion, and harassment. Contextual signals adjust the risk score:</p>
+<ul>
+<li>very new account</li>
+<li>previous reports</li>
+<li>unusually high request velocity</li>
+<li>missing verification</li>
+</ul>
+<h3 id="73-explainable-output">7.3 Explainable output</h3>
+<p>Every classification returns:</p>
+<ul>
+<li>label</li>
+<li>severity</li>
+<li>risk score</li>
+<li>confidence</li>
+<li>explanation</li>
+<li>evidence</li>
+<li>suggested action</li>
+<li>whether human review is required</li>
+</ul>
+<h3 id="74-human-in-the-loop">7.4 Human-in-the-loop</h3>
+<p>High-risk signals are routed to human review. The product does not auto-ban, auto-report, or claim that the classifier is a production moderation system. The safety gate remains deterministic.</p>
+<h3 id="75-evaluation">7.5 Evaluation</h3>
+<p>The safety evaluation uses a held-out synthetic set. The current committed results are:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Safety precision (macro)</td>
+<td style="text-align: right;">91.47%</td>
+</tr>
+<tr>
+<td>Safety recall (macro)</td>
+<td style="text-align: right;">86.79%</td>
+</tr>
+<tr>
+<td>Safety F1 (macro)</td>
+<td style="text-align: right;">87.04%</td>
+</tr>
+<tr>
+<td>Synthetic examples</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td>Held-out messages</td>
+<td style="text-align: right;">38</td>
+</tr>
+<tr>
+<td>Labels</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<p>These are demo-scale measurements, not a claim of real-world safety performance.</p>
+<hr />
+<h2 id="8-ai-quality-and-evaluation">8. AI quality and evaluation</h2>
+<h3 id="81-recommendation-evaluation">8.1 Recommendation evaluation</h3>
+<p>The evaluation set contains 21 natural-language plan queries across categories, areas, and budgets. It compares BM25-only retrieval with the hybrid pipeline.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">BM25-only</th>
+<th style="text-align: right;">Hybrid + cross-encoder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hit@3</td>
+<td style="text-align: right;">90.48%</td>
+<td style="text-align: right;"><strong>100%</strong></td>
+</tr>
+<tr>
+<td>MRR</td>
+<td style="text-align: right;">0.8929</td>
+<td style="text-align: right;"><strong>1.0</strong></td>
+</tr>
+<tr>
+<td>Average retrieval latency</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;"><strong>347 ms</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-plan-quality-checks">8.2 Plan quality checks</h3>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Venue validity</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Public-venue compliance</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Budget adherence</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Schema validity</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Fallback rate</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-what-the-console-does-not-claim">8.3 What the console does not claim</h3>
+<p>The console is an evaluation tool, not a safety certificate. The numbers are synthetic and demo-scale. A production system would need:</p>
+<ul>
+<li>real, consented evaluation data;</li>
+<li>adversarial and multilingual testing;</li>
+<li>calibration and drift monitoring;</li>
+<li>human review queues with service-level targets;</li>
+<li>red-team review before any safety claim.</li>
+</ul>
+<hr />
+<h2 id="9-data-model">9. Data model</h2>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>Account, profile, area, verification, preferences, suspension</td>
+</tr>
+<tr>
+<td><code>plans</code></td>
+<td>Public date plan, venue, budget, category, time, host</td>
+</tr>
+<tr>
+<td><code>requests</code></td>
+<td>Short note from a guest to a host, with status</td>
+</tr>
+<tr>
+<td><code>conversations</code></td>
+<td>One thread per accepted plan/request pair</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>Persisted chat messages</td>
+</tr>
+<tr>
+<td><code>dates</code></td>
+<td>Confirmed date, safety-gate state, check-in, feedback</td>
+</tr>
+<tr>
+<td><code>reports</code></td>
+<td>User reports and moderation status</td>
+</tr>
+<tr>
+<td><code>game_answers</code></td>
+<td>Same Page answers</td>
+</tr>
+<tr>
+<td><code>game_sessions</code></td>
+<td>Game state and reveal</td>
+</tr>
+<tr>
+<td><code>game_guesses</code></td>
+<td>Guesses for the reveal</td>
+</tr>
+<tr>
+<td><code>rate_limits</code></td>
+<td>Server-side request throttling</td>
+</tr>
+<tr>
+<td><code>app_meta</code></td>
+<td>Schema/seed metadata</td>
+</tr>
+<tr>
+<td><code>preference_events</code></td>
+<td>AI preference memory and feedback signals</td>
+</tr>
+</tbody>
+</table>
+<p>The data model is intentionally relational and small. Safety state lives next to the date it protects, not in a separate analytics system.</p>
+<hr />
+<h2 id="10-security-and-privacy-choices">10. Security and privacy choices</h2>
+<ul>
+<li>Session cookies are HttpOnly, SameSite, and signed with <code>AUTH_SECRET</code>.</li>
+<li>Passwords are hashed with bcrypt.</li>
+<li>Every write route re-checks the session and ownership.</li>
+<li>Zod validates request bodies and AI output.</li>
+<li>Rate limits are stored server-side.</li>
+<li>Exact addresses are not part of the public plan; the venue is public by design.</li>
+<li>Venue and safety details unlock only after a request is accepted.</li>
+<li>Guardian links are tokenized and read-only.</li>
+<li>Demo mode is gated by <code>DEMO_MODE</code>; turning it off disables one-click accounts and reset.</li>
+<li>No Pusher, no Resend, no external auth vendor.</li>
+</ul>
+<h3 id="honest-limitations">Honest limitations</h3>
+<ul>
+<li>The safety classifier is a baseline trained on synthetic data.</li>
+<li>The demo is not a production moderation system.</li>
+<li>Payments are not implemented.</li>
+<li>Guardian links are copy-only; no real email is sent.</li>
+<li>Chat is polling-based, not real-time WebSockets.</li>
+<li>The AI service is optional; the TypeScript fallback keeps the product usable.</li>
+</ul>
+<hr />
+<h2 id="11-scope-of-work-completed">11. Scope of work completed</h2>
+<table>
+<thead>
+<tr>
+<th>Workstream</th>
+<th>Delivered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product</strong></td>
+<td>Landing page, auth, discover feed, plan creation, requests, chat, safety gate, guardian view, dates, check-in, feedback, Same Page game, trust desk, premium page, public demo</td>
+</tr>
+<tr>
+<td><strong>Design</strong></td>
+<td>Modern Romantic system: Fraunces + Manrope, deep wine/ivory/berry/blush/sand/sage palette, visible heart background, responsive layouts</td>
+</tr>
+<tr>
+<td><strong>AI planning</strong></td>
+<td>Python FastAPI service, BM25 + BGE-small + RRF + cross-encoder, LLM generation, validation, preference memory, fallback</td>
+</tr>
+<tr>
+<td><strong>AI safety</strong></td>
+<td>TF-IDF/logistic baseline, contextual rules, risk scoring, explanations, human-review routing, synthetic evaluation</td>
+</tr>
+<tr>
+<td><strong>Quality</strong></td>
+<td><code>/admin/ai</code> console, retrieval comparison, safety metrics, venue/budget/schema checks, latency</td>
+</tr>
+<tr>
+<td><strong>Infrastructure</strong></td>
+<td>Turso/libSQL schema and seeds, Vercel-ready Next.js app, Dockerfile for the AI service, local file-database fallback</td>
+</tr>
+<tr>
+<td><strong>Documentation</strong></td>
+<td>Full product documentation, PDF, product walkthrough deck with AI quality slide, AI service README, deployment notes</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-running-the-project">12. Running the project</h2>
+<h3 id="nextjs-app">Next.js app</h3>
+<pre><code class="language-bash">cd plusone
+npm install
+npm run dev
+</code></pre>
+<p>Open <code>http://localhost:3000</code>.</p>
+<h3 id="python-ai-service">Python AI service</h3>
+<pre><code class="language-bash">cd plusone/ai-service
+python3 -m pip install -r requirements.txt
+uvicorn main:app --host 127.0.0.1 --port 8000
+</code></pre>
+<p>Set in <code>.env.local</code>:</p>
+<pre><code class="language-env">AI_SERVICE_URL=http://127.0.0.1:8000
+AI_SERVICE_TOKEN=
+</code></pre>
+<h3 id="evaluation">Evaluation</h3>
+<pre><code class="language-bash">cd plusone/ai-service
+python3 evals/run_evals.py
+</code></pre>
+<p>This writes <code>evals/latest_results.json</code>, which powers <code>/admin/ai</code>.</p>
+<h3 id="production-environment">Production environment</h3>
+<pre><code class="language-env">AUTH_SECRET=...
+COOKIE_SECURE=true
+DEMO_MODE=true
+NEXT_PUBLIC_APP_URL=https://plusone-taupe-seven.vercel.app
+TURSO_DATABASE_URL=libsql://...
+TURSO_AUTH_TOKEN=...
+AI_SERVICE_URL=
+AI_SERVICE_TOKEN=
+</code></pre>
+<p>The Turso token must have <strong>write</strong> permission so the app can create its schema and reset the demo.</p>
+<h3 id="ai-service-hosting">AI service hosting</h3>
+<p>The <code>ai-service/</code> folder includes a Dockerfile and is ready for a Hugging Face Docker Space on port 8000. Set <code>AI_SERVICE_TOKEN</code> in the Space and the same value in Vercel, then set <code>AI_SERVICE_URL</code> to the Space URL.</p>
+<hr />
+<h2 id="13-repository-map">13. Repository map</h2>
+<pre><code class="language-text">plusone/
+  app/
+    page.tsx                 Landing
+    demo/                    Public demo + reset
+    login/ signup/           Auth
+    app/                     Authenticated product
+      page.tsx               Discover
+      plans/                 Create, detail, Copilot
+      requests/              Incoming/outgoing
+      chats/                 Conversation list + chat
+      dates/                 Safety gate, check-in, feedback
+      play/                  Same Page
+      profile/ premium/      Account surfaces
+    admin/                   Trust desk
+    admin/ai/                AI Quality Console
+    guardian/[token]/        Read-only guardian view
+    safety/ legal/           Safety centre and legal
+    api/                     Auth, plans, requests, chat, dates,
+                             demo reset, AI proxy, admin
+  components/                UI and product components
+  lib/                       DB, auth, queries, AI client, preferences
+  ai-service/                FastAPI, retrieval, safety, evals
+  data/                      Local SQLite demo database
+  deliverables/              PDFs and deck
+  DOCUMENTATION.md           Full product documentation
+  PROJECT-DOCUMENTATION.md   This document
+</code></pre>
+<hr />
+<h2 id="14-current-status">14. Current status</h2>
+<ul>
+<li>The full product runs locally with the file database.</li>
+<li>The AI service runs locally and is evaluated offline.</li>
+<li>The Next.js app is deployed on Vercel at <code>https://plusone-taupe-seven.vercel.app</code>.</li>
+<li>The production database connection requires a Turso token with <strong>write</strong> permission; a read-only token produces <code>BLOCKED: SQL write operations are forbidden</code>.</li>
+<li>The Python AI service is optional in production. If <code>AI_SERVICE_URL</code> is unset or unreachable, the TypeScript Copilot and regex safety coach keep the product usable.</li>
+<li>All AI evaluation numbers are synthetic and demo-scale. They are not a production safety claim.</li>
+</ul>
+<hr />
+<p><em>PlusOne is a demonstration product built to show a complete plan-first dating loop, a bounded AI planning layer, a deterministic safety gate, and an honest evaluation surface.</em></p></main></body>
+</html>

@@ -12,6 +12,7 @@ This version is prepared for a **Vercel + Turso** deployment. It keeps a local S
 
 ## Documentation
 
+- **Project overview (tech stack + work):** [PROJECT-DOCUMENTATION.md](PROJECT-DOCUMENTATION.md) · [PDF](deliverables/PlusOne-Project-Documentation.pdf)
 - **Full documentation:** [DOCUMENTATION.md](DOCUMENTATION.md)
 - **PDF documentation:** [PlusOne-Documentation.pdf](deliverables/PlusOne-Documentation.pdf)
 - **Product walkthrough deck:** [PlusOne-Product-Walkthrough.pptx](deliverables/PlusOne-Product-Walkthrough.pptx)
