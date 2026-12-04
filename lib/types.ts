@@ -14,6 +14,7 @@ export type User = {
   photo: string;
   verified: number;
   verification_status: "unverified" | "pending" | "verified";
+  ph_verified: number;
   role: "user" | "admin";
   premium: number;
   suspended: number;
@@ -44,6 +45,7 @@ export type PlanWithHost = Plan & {
   host_name: string;
   host_photo: string;
   host_verified: number;
+  host_ph_verified: number;
   host_age: number;
   host_area: string;
   request_id?: string | null;

@@ -143,6 +143,7 @@ export function LoginForm() {
 export function SignupForm() {
   const router = useRouter();
   const [pending, setPending] = useState(false);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
   const [error, setError] = useState("");
   const [form, setForm] = useState({
     name: "",
@@ -168,7 +169,7 @@ export function SignupForm() {
     const res = await fetch("/api/auth/signup", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...form, age: Number(form.age) }),
+      body: JSON.stringify({ ...form, age: Number(form.age), age_confirmed: ageConfirmed }),
     });
     const data = await res.json();
     setPending(false);
@@ -241,14 +242,23 @@ export function SignupForm() {
       <Field label="A short introduction" hint="No résumé. What would you actually want someone to know?">
         <textarea className="textarea" value={form.bio} onChange={(e) => update("bio", e.target.value)} placeholder="New to the city, looking for the best filter coffee and someone to try a pottery class with." required />
       </Field>
+      <label className="flex items-start gap-2.5 rounded-xl border border-ink-950/10 bg-paper-100 p-3 text-[11px] leading-5 text-ink-600">
+        <input
+          type="checkbox"
+          checked={ageConfirmed}
+          onChange={(event) => setAgeConfirmed(event.target.checked)}
+          required
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#BF2B54]"
+        />
+        <span>
+          I confirm I am 18 or older and accept the <Link href="/legal" className="font-semibold underline">terms, privacy, and safety assumptions</Link>. This demo uses fictional seed data.
+        </span>
+      </label>
       {error ? <p className="rounded-xl bg-coral-500/10 px-3 py-2 text-xs font-semibold text-coral-600">{error}</p> : null}
       <button className="btn-coral mt-2 w-full" disabled={pending}>
         {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
         {pending ? "Creating your profile" : "Create profile and enter"}
       </button>
-      <p className="text-center text-[11px] leading-5 text-ink-500">
-        By joining you agree to the <Link href="/legal" className="underline">terms</Link> and confirm you are 18 or older. This is a demo product with fictional seed data.
-      </p>
     </form>
   );
 }

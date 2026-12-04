@@ -123,7 +123,10 @@ export default function HomePage() {
                 Try the live demo <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
-            <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-ink-500">
+            <Link href="/business" className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-bold text-coral-600 transition hover:text-coral-700">
+              For eLitmus: the business case <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-ink-500">
               <span className="inline-flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-sage-700" /> Verified people</span>
               <span className="inline-flex items-center gap-1.5"><MapPin className="h-4 w-4 text-sage-700" /> Public places only</span>
               <span className="inline-flex items-center gap-1.5"><Lock className="h-4 w-4 text-sage-700" /> No endless chat</span>
@@ -362,6 +365,21 @@ export default function HomePage() {
               less chat, more plans
             </span>
           </div>
+        </div>
+      </section>
+
+      <section className="border-y border-ink-950/10 bg-paper-100 py-12">
+        <div className="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-[720px]">
+            <p className="kicker">Distribution advantage</p>
+            <h2 className="display-md mt-3">1M+ early-career candidates. One city at a time.</h2>
+            <p className="mt-3 text-sm leading-6 text-ink-600">
+              The eLitmus base gives PlusOne a pH-verified audience and a zero-CAC launch path. Read the acquisition plan, revenue model, legal assumptions, and decision log.
+            </p>
+          </div>
+          <Link href="/business" className="btn-secondary shrink-0">
+            Read the business case <ArrowUpRight className="h-4 w-4" />
+          </Link>
         </div>
       </section>
 

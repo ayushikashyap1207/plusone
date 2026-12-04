@@ -693,6 +693,10 @@ export async function seedDatabase(client: Client) {
     );
   }
 
+  // The demo cohort carries the eLitmus pH badge. This is seeded data, not a
+  // real verification call; the UI labels it as a demo signal.
+  push("UPDATE users SET ph_verified = 1 WHERE role = 'user' AND email LIKE '%@demo.com'", []);
+
   for (const entry of gameAnswers) {
     for (const [questionId, answer] of Object.entries(entry.answers)) {
       push(

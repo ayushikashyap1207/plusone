@@ -121,6 +121,14 @@ export default async function PlanDetailPage({ params }: { params: Promise<{ id:
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="font-display text-3xl tracking-[-0.03em]">{plan.host_name}</h2>
                   <span className="text-sm text-ink-500">{plan.host_age}</span>
+                  {plan.host_ph_verified ? (
+                    <span
+                      title="eLitmus pH-verified (demo)"
+                      className="inline-flex items-center gap-1 rounded-full bg-ink-950 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-paper-50"
+                    >
+                      <BadgeCheck className="h-3 w-3" /> pH verified
+                    </span>
+                  ) : null}
                   {plan.host_verified ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-sage-100 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-sage-700">
                       <BadgeCheck className="h-3 w-3" /> ID verified

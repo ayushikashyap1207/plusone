@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check, Lock, MapPin, ShieldCheck, Sparkles, UserRoundCheck } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Check, Lock, MapPin, ShieldCheck, Sparkles, UserRoundCheck } from "lucide-react";
 import { Avatar } from "@/components/avatar";
 import { VerifyRequestButton } from "@/components/profile-actions";
 import { requireUser } from "@/lib/auth";
@@ -45,6 +45,14 @@ export default async function ProfilePage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <h2 className="font-display text-4xl tracking-[-0.04em]">{user.name}</h2>
                   <span className="text-base text-ink-500">{user.age}</span>
+                  {user.ph_verified ? (
+                    <span
+                      title="eLitmus pH-verified (demo)"
+                      className="inline-flex items-center gap-1 rounded-full bg-ink-950 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.08em] text-paper-50"
+                    >
+                      <BadgeCheck className="h-3 w-3" /> pH verified
+                    </span>
+                  ) : null}
                 </div>
                 <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-ink-500">
                   <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {user.area}, {user.city}</span>

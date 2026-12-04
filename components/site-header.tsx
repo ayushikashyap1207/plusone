@@ -7,19 +7,22 @@ export function SiteHeader() {
     <header className="relative z-20">
       <div className="container-page flex h-20 items-center justify-between">
         <Brand />
-        <nav className="hidden items-center gap-8 text-sm font-medium text-ink-700 md:flex">
-          <a href="#how-it-works" className="transition hover:text-ink-950">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-ink-700 md:flex">
+          <a href="/#how-it-works" className="transition hover:text-ink-950">
             How it works
           </a>
-          <a href="#ai" className="transition hover:text-ink-950">
+          <a href="/#ai" className="transition hover:text-ink-950">
             AI
           </a>
-          <a href="#safety" className="transition hover:text-ink-950">
+          <a href="/#safety" className="transition hover:text-ink-950">
             Safety
           </a>
-          <a href="#pricing" className="transition hover:text-ink-950">
+          <a href="/#pricing" className="transition hover:text-ink-950">
             Membership
           </a>
+          <Link href="/business" className="transition hover:text-ink-950">
+            Business
+          </Link>
           <Link href="/login" className="transition hover:text-ink-950">
             Log in
           </Link>

@@ -141,6 +141,28 @@ The page reads a committed evaluation file, so the numbers are real measurements
 4. Aarav checks in and leaves feedback.
 5. The visitor can try Plan Copilot, Same Page, and the trust desk.
 
+### 3.13 Business case and the eLitmus angle
+
+`/business` is a public page that answers the non-feature half of the brief:
+
+- why the eLitmus base is a distribution advantage;
+- the pH-verified badge and cohort matching;
+- a one-city-first cold-start plan;
+- the host and referral growth loop;
+- venue, subscription, sponsored-plan, and revenue-share models;
+- illustrative unit economics with explicit assumptions;
+- a decision log of rejected alternatives;
+- legal and compliance assumptions;
+- product metrics, AI failure modes, and the honest safety disclaimer.
+
+The page is written as a partnership proposal, not a claim that eLitmus has endorsed the product.
+
+### 3.14 pH-verified demo badge
+
+Demo users carry a `ph_verified` flag. The flag is seeded demo data, not a real eLitmus API call. It appears as a **pH verified** badge on plan cards, plan details, and the profile, alongside the existing ID-verified badge. The UI tooltip and the business page both label it as an eLitmus pH-verified demo signal.
+
+This demonstrates the proposed trust layer without pretending a real integration exists.
+
 ---
 
 ## 4. Technology stack and why
@@ -423,6 +445,7 @@ The data model is intentionally relational and small. Safety state lives next to
 | **AI planning** | Python FastAPI service, BM25 + BGE-small + RRF + cross-encoder, LLM generation, validation, preference memory, fallback |
 | **AI safety** | TF-IDF/logistic baseline, contextual rules, risk scoring, explanations, human-review routing, synthetic evaluation |
 | **Quality** | `/admin/ai` console, retrieval comparison, safety metrics, venue/budget/schema checks, latency |
+| **Business case** | `/business` page: eLitmus distribution, pH badge, cold start, growth loop, revenue model, unit economics, decision log, legal summary, AI failure modes |
 | **Infrastructure** | Turso/libSQL schema and seeds, Vercel-ready Next.js app, Dockerfile for the AI service, local file-database fallback |
 | **Documentation** | Full product documentation, PDF, product walkthrough deck with AI quality slide, AI service README, deployment notes |
 
@@ -522,6 +545,7 @@ plusone/
 
 - The full product runs locally with the file database.
 - The AI service runs locally and is evaluated offline.
+- The business case (`/business`), expanded legal page, and pH-verified demo badge are in place.
 - The Next.js app is deployed on Vercel at `https://plusone-taupe-seven.vercel.app`.
 - The production database connection requires a Turso token with **write** permission; a read-only token produces `BLOCKED: SQL write operations are forbidden`.
 - The Python AI service is optional in production. If `AI_SERVICE_URL` is unset or unreachable, the TypeScript Copilot and regex safety coach keep the product usable.

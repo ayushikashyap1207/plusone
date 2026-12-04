@@ -27,7 +27,14 @@ export function PlanCard({ plan, index = 0 }: { plan: PlanWithHost; index?: numb
           <span className="rounded-full bg-paper-50/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-ink-800 backdrop-blur">
             {meta.emoji} {meta.label}
           </span>
-          {plan.host_verified ? (
+          {plan.host_ph_verified ? (
+            <span
+              title="eLitmus pH-verified (demo)"
+              className="rounded-full bg-ink-950 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-paper-50"
+            >
+              pH verified
+            </span>
+          ) : plan.host_verified ? (
             <span className="rounded-full bg-sage-700 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-white">
               Verified
             </span>

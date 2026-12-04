@@ -38,6 +38,7 @@ const planSelect = `
     u.name AS host_name,
     u.photo AS host_photo,
     u.verified AS host_verified,
+    u.ph_verified AS host_ph_verified,
     u.age AS host_age,
     u.area AS host_area,
     r.id AS request_id,
@@ -230,7 +231,7 @@ export async function getMyDates(userId: string) {
 export async function getPublicProfile(id: string): Promise<PublicUser | undefined> {
   return dbGet<PublicUser>(
     `SELECT id, name, age, gender, interested_in, city, area, bio, prompts, intent,
-      photo, verified, verification_status, role, premium, safety_prefs, created_at
+      photo, verified, verification_status, ph_verified, role, premium, safety_prefs, created_at
      FROM users WHERE id = ?`,
     [id],
   );

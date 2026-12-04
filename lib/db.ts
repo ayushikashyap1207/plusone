@@ -54,6 +54,7 @@ async function migrateAndSeed(client: Client) {
       photo TEXT NOT NULL DEFAULT 'sunset',
       verified INTEGER NOT NULL DEFAULT 0,
       verification_status TEXT NOT NULL DEFAULT 'unverified',
+      ph_verified INTEGER NOT NULL DEFAULT 0,
       role TEXT NOT NULL DEFAULT 'user',
       premium INTEGER NOT NULL DEFAULT 0,
       suspended INTEGER NOT NULL DEFAULT 0,
@@ -194,7 +195,22 @@ async function migrateAndSeed(client: Client) {
     CREATE INDEX IF NOT EXISTS idx_game_sessions_guest ON game_sessions(guest_id, status);
   `);
 
+  // Additive migration for databases created before the eLitmus pH badge.
+  try {
+    await client.execute("ALTER TABLE users ADD COLUMN ph_verified INTEGER NOT NULL DEFAULT 0");
+  } catch {
+    // The column already exists on current databases.
+  }
+
   await seedDatabase(client);
+
+  try {
+    await client.execute(
+      "UPDATE users SET ph_verified = 1 WHERE role = 'user' AND email LIKE '%@demo.com'",
+    );
+  } catch (error) {
+    console.error("[PlusOne] pH-verified demo migration failed", error);
+  }
 }
 
 export async function ensureDb(): Promise<Client> {

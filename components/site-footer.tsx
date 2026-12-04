@@ -14,9 +14,10 @@ export function SiteFooter() {
         <div>
           <p className="kicker mb-4">Product</p>
           <div className="grid gap-3 text-sm text-ink-600">
-            <a href="#how-it-works" className="hover:text-ink-950">How it works</a>
-            <a href="#safety" className="hover:text-ink-950">Safety gate</a>
-            <a href="#pricing" className="hover:text-ink-950">Membership</a>
+            <a href="/#how-it-works" className="hover:text-ink-950">How it works</a>
+            <a href="/#safety" className="hover:text-ink-950">Safety gate</a>
+            <a href="/#pricing" className="hover:text-ink-950">Membership</a>
+            <Link href="/business" className="hover:text-ink-950">Business case</Link>
           </div>
         </div>
         <div>

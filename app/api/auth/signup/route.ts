@@ -17,6 +17,7 @@ const schema = z.object({
   area: z.string().trim().min(2).max(60),
   intent: z.string().trim().min(2).max(80),
   bio: z.string().trim().min(10).max(600),
+  age_confirmed: z.literal(true),
 });
 
 const photos = ["sunset", "ocean", "meadow", "clay", "night", "rose", "sand", "forest", "sky", "lilac"];
