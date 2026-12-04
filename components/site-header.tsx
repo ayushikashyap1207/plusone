@@ -7,7 +7,7 @@ export function SiteHeader() {
     <header className="relative z-20">
       <div className="container-page flex h-20 items-center justify-between">
         <Brand />
-        <nav className="hidden items-center gap-6 text-sm font-medium text-ink-700 md:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-ink-700 lg:flex">
           <a href="/#how-it-works" className="transition hover:text-ink-950">
             How it works
           </a>

@@ -21,7 +21,7 @@ export default async function SignupPage() {
               <p className="kicker">Your first city</p>
               <h2 className="display-lg mt-5 text-balance">A profile with a little more life in it.</h2>
               <p className="mt-6 text-base leading-7 text-ink-700">
-                No résumé. No college filter. Tell people what you actually want to do on a Sunday.
+                No résumé. No popularity contest. Tell people what you actually want to do on a Sunday.
               </p>
             </div>
           </div>
